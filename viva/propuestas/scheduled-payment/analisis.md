@@ -367,6 +367,8 @@ valor; se elige porque no tiene el límite de 5 horas y da 10 veces el uso de Pr
 licencias: USD 600, según la [página de precios de Claude](https://claude.com/pricing) al 2026-11-18. Al cliente no se le muestran fechas: el plazo cuenta desde el arranque que defina Viva. Supuesto interno:
 arranque el 30 de noviembre de 2026, con festivos el 8 y el 25 de diciembre y el 1 de enero.
 
+**Versión 4 de la propuesta (2026-11-27):** sin pruebas de QA ni end-to-end, y sin compromiso de corrección de fallos. Entregamos el código pasando los gates de validación del pipeline de Viva; Viva lo integra en TEST en máximo 30 minutos y evidencia fallos end-to-end en las 2 horas posteriores a la entrega, o el tiempo adicional se cobra aparte. Precondición: ambiente de desarrollo en AWS con acceso a Datadog; sin él no se puede hacer el monitoreo. El plazo se mantiene en 5 semanas. Equipo: líder técnico al 100 %, sin tester. Valor USD 11.900 y soporte recomendado de 2 semanas por USD 4.600, mes vencido.
+
 En la propuesta los prerrequisitos se piden sin semanas (decisión del 2026-11-19): los contratos de integración definidos y lo necesario para construir, antes de arrancar; las integraciones implementadas en TEST (Generic API con reservas `VTUP`, Navitaire, Adyen y SendGrid de prueba), antes de probar. La última columna dice cuándo los usa el plan interno.
 
 | Semana | Foco | Hitos que cubre | Prerrequisitos antes de arrancarla |
