@@ -150,7 +150,7 @@ S.append(slide(f'Plan de {hl("5 semanas")} de implementación', '<div class="row
     wk(2, "", "Identificador de cobros pendientes", ["Scheduled event, fechas por bundle y manifiestos de Navitaire.", "Filtro de reservas con <code>VTUP</code>, deduplicación y encolado en SQS.", "Cliente de Adyen Checkout y mocks.", "Pipeline con promoción a TEST."], "Identificador funcionando en TEST.") +
     wk(3, "", "Procesador de cobros", ["Revalidación de la reserva, tarjeta y monto por pasajero.", "Cobro con compensating transaction: autorizar, registrar en Navitaire y capturar o cancelar.", "Queue de notificaciones y Lambda que envía el correo por SendGrid, con retries y DLQ.", "Alerta de nota o tarjeta inválida."], "Cobro completo en TEST con mocks.") +
     wk(4, "", "Monitoreo en Datadog", ["Métricas de los servicios y logs con criterio de costo.", "Dashboard y 10 monitores, en Terraform.", "Conciliación interna diaria contra Navitaire."], "Operación visible en Datadog.") +
-    wk(5, "", "Pruebas de Viva y entrega", ["Entregas que pasan los gates del pipeline.", "Viva integra en TEST en 30 minutos y prueba en las 2 horas siguientes.", "Entrega del código fuente."], "Entrega en TEST.") +
+    wk(5, "", "Pruebas de Viva y entrega", ["Entregas que pasan los gates del pipeline.", "Viva integra en TEST en 30 minutos y prueba en las 2 horas siguientes.", "Corrección de fallos reportados, sin plazo comprometido.", "Entrega del código fuente."], "Entrega en TEST.") +
     '</div>' + note('Las 5 semanas cuentan desde la fecha de arranque que defina Viva y son semanas hábiles: si caen festivos, el plazo se recorre esos días. La salida a Producción la hace Viva con la misma IaC; el acompañamiento posterior se cotiza aparte.'), extra="big"))
 
 # 10b · Monitoreo en Datadog (parte del alcance)
@@ -177,7 +177,7 @@ def comp(role, title, val, items):
     dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in items)
     r = f'<div {ROLE}>{role}</div>' if role else ''
     return f'<div {CARD}>{r}<h3 {H3}>{title}</h3><p class="val">{val}</p><dl class="kvl">{dl}</dl></div>'
-S.append(slide(f'Qué construimos y entregamos {hl("en TEST")}', '<div class="itd itd3">' +
+S.append(slide(f'Qué construimos {hl("y entregamos")}', '<div class="itd itd3">' +
     comp("", "Identificador de cobros pendientes", "Encuentra cada día las reservas con pago programado a las que les toca cobro.", [
         ("Se construye", "Scheduled event en EventBridge, fechas de cobro por bundle, búsqueda de vuelos y manifiesto de SSR por leg, filtro de reservas con <code>VTUP</code>, deduplicación por reserva y encolado en SQS; re-ejecución por fecha."),
         ("Operación", "Alerta si no corrió, re-ejecución por fecha y traceability por <code>recordLocator</code>."),
@@ -194,7 +194,7 @@ S.append(slide(f'Qué construimos y entregamos {hl("en TEST")}', '<div class="it
 # 11 · Lo que entregamos
 S.append(slide(f'Entregables {hl("del servicio")}', '<div class="tc">' +
     card("Código e infraestructura", ["Identificador y Procesador en NestJS, contenerizados en ECS Fargate, con las reglas de fecha y cargo configurables, y la Lambda de notificación.", "IaC en Terraform por módulos, parametrizada por ambiente, sobre la cuenta y la red de Viva.", "Pipelines de build, IaC y promoción, con rollback."], 1) +
-    card("Validación en el pipeline", ["Código que pasa los gates de validación del pipeline de Viva, incluido el análisis en su Sonar.", "Viva lo integra en TEST y lo prueba en los tiempos de la lámina 11.", "Sin pruebas de QA ni end-to-end: las hace Viva."], 2) +
+    card("Validación en el pipeline", ["Código que pasa los gates de validación del pipeline de Viva.", "Viva lo integra en TEST y lo prueba en los tiempos de la lámina 11.", "Corregimos los fallos que Viva reporte, sin plazo comprometido.", "Sin pruebas de QA ni end-to-end: las hace Viva."], 2) +
     card("Seguridad", ["Sin datos de tarjeta en el servicio: solo referencias y tokens de Adyen.", "Secrets en Secrets Manager y cifrado con KMS; sin endpoints expuestos a Internet.", "Corrección de los hallazgos de la revisión de seguridad de Viva, un ciclo."], 3) +
     card("Operación", ["Dashboard y 10 monitores en Datadog, incluidas las alertas del requerimiento (láminas 5 y 6).", "Traceability por reserva y por cobro.", "Conciliación interna diaria."], 4) +
     card("Entregables", ["<b>Código fuente</b> de los dos servicios, la IaC y los pipelines, en el repositorio de Viva.", "<b>Listo para integrar en TEST</b>, pasando los gates de validación del pipeline de Viva."], 5) +
@@ -206,7 +206,7 @@ TC_BODY = '''<div class="opts">
   <div class="opt sel" style="background-color: var(--lighter-violet); color: var(--black)">
     <div class="role" style="color: var(--violet-accent)">Tiempo</div>
     <div class="opt-h" style="color: var(--dark-violet)"><b>5 semanas</b><span>de implementación</span></div>
-    <p>Desde la <b>fecha de arranque que defina Viva</b>, con los dos servicios entregados e integrados en TEST.</p>
+    <p>Desde la <b>fecha de arranque que defina Viva</b>, con los dos servicios entregados para que Viva los integre en TEST.</p>
     <ul>
       <li>Semanas hábiles: si caen festivos, el plazo se recorre esos días.</li>
       <li>Cuenta desde que están definidos los contratos de integración y listos los prerrequisitos de arranque (lámina 10).</li>
@@ -237,7 +237,7 @@ S.append(slide(f'Prerrequisitos y {hl("control de cambios")}',
     pre("Antes de arrancar", "Navitaire", ["Búsqueda de vuelos, paginación y límites confirmados.", "Registro del pago: campos de <code>paymentAdd</code> y cargo de <code>VTUA</code> por pasajero."]) +
     pre("Antes de arrancar", "SendGrid y Datadog", ["<b>Ambiente de desarrollo en AWS con acceso a Datadog:</b> sin esos accesos no se puede desarrollar el monitoreo propuesto.", "Integración de AWS en Datadog, API keys, canal de avisos y umbrales.", "ID de plantillas de SendGrid, o una de prueba."]) +
     pre("Antes de las pruebas de Viva", "Integraciones y equipo de pruebas", ["<b>Generic API</b> generando reservas con <code>VTUP</code> en los tres escenarios.", "<b>Navitaire, Adyen y SendGrid</b> de prueba según los contratos.", "<b>Equipo de Viva</b> que integra cada entrega en TEST en máximo 30 minutos y la prueba en las 2 horas siguientes."]) +
-    pre("Durante el proyecto", "Para no perder ritmo", ["<b>Liberar en TEST sin interrupciones:</b> sin ventanas de aprobación ni ambientes bloqueados.", "Patrocinador y un responsable por prerrequisito.", "Respuesta a dudas en 2 días hábiles.", "Revisión de seguridad de Viva, si aplica, con hallazgos en 3 días hábiles."]) +
+    pre("Durante el proyecto", "Para no perder ritmo", ["<b>Integrar en TEST sin bloqueos:</b> sin ventanas de aprobación ni ambientes bloqueados.", "Patrocinador y un responsable por prerrequisito.", "Respuesta a dudas en 2 días hábiles.", "Revisión de seguridad de Viva, si aplica, con hallazgos en 3 días hábiles."]) +
     '</div>'))
 
 # 12 · Calidad
@@ -245,7 +245,7 @@ S.append(slide(f'Validación: {hl("gates del pipeline y pruebas de Viva")}',
     '<p class="flead">Entregamos el código pasando los gates de validación del pipeline de Viva. Viva lo integra en TEST en máximo 30 minutos y lo prueba en las 2 horas siguientes a la entrega, para mantener la continuidad del desarrollo.</p><div class="row4">' +
     card("Código que pasa los gates", ["Cada entrega pasa los gates de validación del pipeline de Viva, como unit tests y Sonar, si los exige.", "Queda lista para integrar en TEST."], role="Tech and Solve") +
     card("Integración en máximo 30 minutos", ["Viva integra en TEST los cambios entregados en máximo 30 minutos.", "Así se garantiza la continuidad del desarrollo."], role="Viva") +
-    card("Pruebas en las 2 horas siguientes", ["Dentro de las 2 horas posteriores a la entrega, Viva evidencia si hay fallos end-to-end en TEST.", "Así las falencias se identifican a tiempo."], role="Viva") +
+    card("Pruebas en las 2 horas siguientes", ["Dentro de las 2 horas posteriores a la entrega, Viva evidencia si hay fallos end-to-end en TEST.", "Corregimos los fallos reportados, sin un plazo comprometido."], role="Viva") +
     card("Tiempo adicional aparte", ["Si la integración o las pruebas se retrasan, el tiempo adicional se cobra aparte.", "Esta propuesta no incluye pruebas de QA ni end-to-end."], role="Si hay retrasos") +
     '</div><div class="who4">' +
     '<div style="background-color: var(--lighter-violet); color: var(--black)"><b>Desarrollo</b>Diseño, construcción, IaC y pipeline.</div>' +
@@ -256,7 +256,7 @@ S.append(slide(f'Validación: {hl("gates del pipeline y pruebas de Viva")}',
 
 # 13 · Dudas
 S.append(slide(f'Dudas {hl("a resolver")}', '<div class="dq">' +
-    f'<div {CARD}><h3 {H3}>{NUM(1)}¿Dónde y con qué se construye?</h3>' + ul(["¿Qué cuenta AWS, qué red y qué equipo la administra?", "¿Qué CI/CD usa Viva, y hay módulos o plantillas de Terraform obligatorios?", "¿Hay lineamientos de Viva para SQS y DynamoDB?"]) + '</div>' +
+    f'<div {CARD}><h3 {H3}>{NUM(1)}¿Dónde y con qué se construye?</h3>' + ul(["¿Qué cuenta AWS, qué red y qué equipo la administra?", "¿Qué CI/CD usa Viva, y hay módulos o plantillas de Terraform obligatorios?", "¿Qué gates de validación tiene el pipeline (unit tests, cobertura, Sonar)?", "¿Hay lineamientos de Viva para SQS y DynamoDB?"]) + '</div>' +
     f'<div {CARD}><h3 {H3}>{NUM(2)}¿Cómo se registra el cobro en Navitaire?</h3>' + ul(["¿Con qué campos se hace <code>paymentAdd</code> de un pago autorizado fuera de su gateway?", "¿Cómo queda el cargo de <code>VTUA</code> por pasajero y journey?"]) + '</div>' +
     f'<div {CARD}><h3 {H3}>{NUM(3)}¿Qué decide producto?</h3>' + ul(["Texto del correo cuando el cobro no se puede procesar.", "Tras un cobro no procesado, ¿se borra la tarjeta de un solo uso (escenario 1)?", "Si la reserva no tiene el comentario de TUA, ¿se avisa al cliente? El requerimiento no lo define; mientras tanto se trata como la nota inválida: no se cobra y se alerta."]) + '</div>' +
     '</div>' + note('<b>Otras dudas abiertas.</b> Con Adyen: vigencia del token de un solo uso en la bóveda. Con Generic API: cuándo habrá reservas con <code>VTUP</code> en TEST, si quita <code>VTUP</code> al cambiar journeys o pasajeros, y si el escenario 1 lleva el <code>basketId</code> solo o como <code>TUA-{basketId}</code>. Con Navitaire: si existe una búsqueda directa de reservas por SSR (<code>VTUP</code>), y paginación y límites del manifiesto.')))
@@ -264,10 +264,10 @@ S.append(slide(f'Dudas {hl("a resolver")}', '<div class="dq">' +
 # 14 · Términos y condiciones
 S.append(slide("Términos y condiciones", '<div class="tc">' +
     card("Alcance", ["Solo reservas con pago programado (<code>VTUP</code>).", "Los dos servicios y lo de la lámina 8, entregados en TEST.", "No incluye Generic API, el frontend, Producción, pruebas de QA y end-to-end, ni pruebas de seguridad o de penetración: las hace Viva; corregimos los hallazgos de seguridad, un ciclo."], 1) +
-    card("Ambientes", ["Trabajamos en desarrollo y TEST, en la cuenta AWS que defina Viva, con el pipeline entregado.", "Viva da permisos y accesos suficientes para desarrollar, configurar, integrar y desplegar, y mantiene desarrollo y TEST homologados (misma configuración salvo parámetros y secrets) y estables. Los ajustes por diferencias entre ambientes se cobran aparte.", "Liberamos en TEST sin interrupciones; las interrupciones se cobran aparte.", "TEST cuenta con Navitaire, Adyen y SendGrid de prueba. Desarrollo en AWS con acceso a Datadog: sin él no se puede hacer el monitoreo.", "Producción la despliega Viva con la misma IaC."], 2) +
+    card("Ambientes", ["Trabajamos en desarrollo y TEST, en la cuenta AWS que defina Viva, con el pipeline entregado.", "Viva da permisos y accesos suficientes para desarrollar, configurar, integrar y desplegar, y mantiene desarrollo y TEST homologados (misma configuración salvo parámetros y secrets) y estables. Los ajustes por diferencias entre ambientes se cobran aparte.", "Entregamos sin interrupciones; las interrupciones se cobran aparte.", "TEST cuenta con Navitaire, Adyen y SendGrid de prueba. Desarrollo en AWS con acceso a Datadog: sin él no se puede hacer el monitoreo.", "Producción la despliega Viva con la misma IaC."], 2) +
     card("Contratos y cambios", ["Los contratos de integración se entregan al inicio y quedan congelados (lámina 10).", "Los cambios posteriores en esos contratos son <b>control de cambios</b> y se cobran aparte.", "Los cambios o fallas de componentes externos que afecten la implementación se cobran aparte."], 3) +
     card("Tiempos", ["Tiempo y precio fijos sobre este alcance.", "5 semanas hábiles desde el arranque que defina Viva, con los contratos definidos y los prerrequisitos listos.", "Si un prerrequisito o una integración en TEST no está cuando se necesita, la fecha se corre lo mismo y ese tiempo se cobra aparte.", "Cambios de reglas, como que el cliente elija la fecha, se estiman aparte."], 4) +
-    card("Pruebas y aceptación", ["Entregamos el código pasando los gates del pipeline; QA y end-to-end los hace Viva.", "<b>Viva integra cada entrega en TEST en máximo 30 minutos</b> y evidencia si hay fallos end-to-end en las 2 horas posteriores, para dar continuidad al desarrollo y corregir a tiempo. Si se retrasa, el tiempo adicional se cobra aparte.", "Viva acepta la entrega en 2 días hábiles."], 5) +
+    card("Pruebas y aceptación", ["<b>Viva integra cada entrega en TEST en máximo 30 minutos</b> y evidencia si hay fallos end-to-end en las 2 horas posteriores, para dar continuidad al desarrollo. Si se retrasa, el tiempo adicional se cobra aparte.", "Corregimos los fallos que Viva reporte, sin un plazo comprometido.", "Viva acepta la entrega en 2 días hábiles."], 5) +
     f'<div {CARD}><h3 {H3}>{NUM(6)}Inversión</h3><ul><li>Valor del proyecto: <b>USD 11.900</b>, precio fijo.</li><li>Forma de pago: <b>mes vencido</b>.</li><li>Soporte recomendado después de la entrega: 2 semanas, <b>USD 4.600</b>, aparte del valor del proyecto.</li></ul></div>' +
     '</div>'))
 
