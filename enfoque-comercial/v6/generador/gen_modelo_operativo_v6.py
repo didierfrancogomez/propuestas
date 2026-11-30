@@ -333,12 +333,29 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
     <p class="fine r" style="--d:3s;text-align:center">{COSTO13} {H} {P}</p>'''))
 
 B.append(slide("Ejemplo del caso 1 · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
-B.append(slide("Qué falta definir · Reconformación", "Para reconformar los equipos, <em>quedan estas definiciones</em>",
+B.append(slide("Cómo arrancamos", "Ofrecer el servicio <em>con menos personas</em>",
+f'''    <div class="cg">
+      <div class="card r" style="--d:.5s"><div class="t">1 · Se define el servicio</div><h3>Un servicio con menos personas</h3><p>El equipo transversal define el perfil y los conocimientos que exige.</p></div>
+      <div class="ar r" style="--d:.9s">%%ARROW%%</div>
+      <div class="card hot r" style="--d:1.1s"><div class="t">2 · Se elige cómo conformarlo</div><h3>Talento senior de Tech o talento nuevo</h3><p>Según disponibilidad, perfil requerido, tiempo y costo.</p></div>
+      <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
+      <div class="card win r" style="--d:1.7s"><div class="t">3 · Arranca con harness</div><h3>El equipo recibe su harness</h3><p>Con el contexto, las buenas prácticas y una breve inducción.</p></div>
+    </div>
+    <div class="row c2 r" style="--d:2.2s;margin-top:1.4cqw">
+      <div class="card win"><div class="t">Opción A · Talento senior disponible en Tech</div>
+        <ul class="sm"><li>Ya conoce la compañía y sus prácticas</li><li>Arranca más rápido</li><li>Depende de que haya personas libres, y puede dejar un vacío en otros proyectos</li></ul></div>
+      <div class="card"><div class="t">Opción B · Contratar talento nuevo</div>
+        <ul class="sm"><li>Perfil a la medida del servicio</li><li>Amplía la capacidad de la compañía</li><li>Requiere tiempo de contratación, inducción y costo adicional</li></ul></div>
+    </div>
+    <p class="fine r" style="--d:2.8s">Las dos opciones y sus pros y contras son un punto de partida; la decisión depende de cada servicio. {H}</p>'''))
+
+B.append(slide("Qué falta definir · Reconformación", "Para reconformar, <em>quedan estas definiciones</em>",
 f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
       <tbody>
         <tr><td>Perfiles</td><td>¿Qué perfiles y conocimientos exige cada tipo de servicio con IA?</td><td>{P}</td></tr>
         <tr><td>Tamaño</td><td>¿Con cuántas personas se presta cada tipo de servicio?</td><td>{P}</td></tr>
+        <tr><td>Talento</td><td>¿Qué personas senior hay disponibles en Tech para cada servicio y cuándo conviene contratar talento nuevo?</td><td>{P}</td></tr>
         <tr><td>Costos</td><td>¿Cuáles son las tarifas reales por rol, el costo de las licencias de IA y la TRM de referencia?</td><td>{P}</td></tr>
         <tr><td>Harness</td><td>¿Quién crea, mantiene y versiona cada harness, y con qué skills base?</td><td>{P}</td></tr>
         <tr><td>Calidad</td><td>¿Cómo garantizamos calidad y continuidad con equipos más pequeños?</td><td>{P}</td></tr>

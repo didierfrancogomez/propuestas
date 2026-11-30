@@ -491,3 +491,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Auditoría y correcciones (v6, 30 nov 2026)
 - Ver sección 25 de `v6/vision-equipo-transversal-v6.md`. Deck de 23 slides; costo de referencia $55,2 M vs $37,3 M mensual (tarifas por validar).
+
+- Slide "Cómo arrancamos" en la sección de reconformación (24 slides): menos personas, con talento senior de Tech o talento nuevo.

@@ -194,3 +194,7 @@ Se auditaron las slides (desbordes por paso y coherencia de contenido) y se corr
 - Teclado: en las slides con recorrido, las flechas avanzan pasos y al terminar pasan a la siguiente slide.
 - Portada y slide 3 actualizadas; slide 4 con el harness híbrido; el caso 1 apunta al ejemplo de Viva.
 - Estructura: nueva slide "Qué falta definir · Reconformación"; el conocimiento del cliente pasó a su propia sección (portada + propuesta + servicio) con títulos unificados. El deck tiene 23 slides.
+
+## 26. Cómo arrancamos: reducción de equipo [Didier]
+
+Slide 15 del modelo operativo: ofrecer el servicio con menos personas y elegir cómo conformarlo, con talento senior disponible en Tech o contratando talento nuevo. Los pros y contras de cada opción son propuesta de Claude. Se agregó la definición "Talento" a las pendientes de reconformación. El deck tiene 24 slides.
