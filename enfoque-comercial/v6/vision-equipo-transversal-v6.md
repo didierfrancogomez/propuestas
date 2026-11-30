@@ -215,3 +215,10 @@ Los cinco casos genéricos y la slide "Qué hace el equipo" se absorbieron en se
 Quedaron cinco, en el orden de las secciones del deck: 1 operación ligera y con talento (fusiona operación ligera y productividad y talento), 2 referente en IA, 3 gobierno de IA y buenas prácticas, 4 oportunidades y conocimiento que se reutiliza, 5 dueño de la preventa técnica (atraviesa todo, por eso va al final). Se quitó el pie sobre adiciones propuestas.
 
 **Ajuste de textos (slide 3):** "Referente" pasó a "Posicionamiento · Expertos reconocidos en IA", atado a personas certificadas y modelo de madurez. Los cinco textos ahora describen lo que el equipo hace, con la misma estructura: verbo de acción más resultado.
+
+## 29. Costos del ejemplo (slide 8) [Didier]
+
+Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`): un mes de trabajo, equipo de 5 ($55.170.072) frente a equipo compacto ($37.268.000), $17.902.072 menos al mes (32,4 
+## 29. Costos del ejemplo (slide 8) [Didier]
+
+Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`): un mes de trabajo, equipo de 5 ($55.170.072) frente a equipo compacto ($37.268.000), $17.902.072 menos al mes (32,4 %). Va después del ejemplo de Viva, dentro de reconformación. Se toma del mismo generador, así que se actualiza sola si cambian las tarifas, que siguen por validar. El deck tiene 23 slides.

@@ -498,3 +498,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Se eliminaron los casos genéricos 1, 2 y 5 y la slide "Qué hace el equipo" como bloque inicial; el deck son cuatro secciones con ejemplos reales (22 slides). Ver sección 27 de `v6/vision-equipo-transversal-v6.md`.
 
 - Slide 3: propósitos fusionados a cinco y ordenados según las secciones (sección 28 de `v6/vision-equipo-transversal-v6.md`).
+
+- Slide 8 del modelo operativo: costos del ejemplo (5 personas frente a 2), reutilizada del deck de IA. 23 slides.
