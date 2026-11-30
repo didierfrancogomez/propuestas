@@ -479,3 +479,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Beneficio adicional de arquitectura agéntica como servicio: conocer al cliente de forma estratégica e identificar servicios proactivamente.
 
 - Slide 18 del modelo operativo: recorrido del servicio de arquitectura agéntica (ahora 18 slides).
+
+- Slide 19 (ahora 19 slides): conocimiento del cliente que deja cada servicio de arquitectura agéntica, análoga a la slide 15.

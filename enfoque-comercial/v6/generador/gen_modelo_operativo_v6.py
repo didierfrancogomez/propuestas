@@ -383,6 +383,22 @@ CASES["aa"] = tour([
  note="Recorrido propuesto por el equipo; alcance, modalidades y precio están por definir.")
 B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento a <em>la oportunidad</em>", CASES["aa"]))
 
+CASES["ak"] = tour([
+ ("Cliente","Cada servicio nos lo deja más conocido",["cl"],[("Contexto técnico",2,2),("Contexto de negocio",3,3),("Hacia dónde se mueve",4,4)]),
+ ("Expertos certificados","Acompañan las decisiones del cliente",["tx","tx"],[("Perfil actualizado",5,5),("Consulta el RAG",7,7)]),
+ ("RAG interno","Conocimiento preparado del cliente",["db"],[("Arquitectura y decisiones",5,7),("Estrategia y prioridades",5,7),("Lecciones",5,7)]),
+ ("Comercial","Recibe lo que se aprende",["co","co"],[("Oportunidades",6,7)]),
+],[
+ ("Se presta el servicio","Los expertos certificados acompañan al cliente en una decisión de arquitectura, de diseño o estratégica.",[0,1],1,[0]),
+ ("Aprendemos su contexto técnico","Su arquitectura actual, sus sistemas, sus restricciones y estándares, y qué soluciones prefiere.",[0,1],1,[0]),
+ ("Aprendemos su contexto de negocio","Sus procesos, sus dolores, sus presiones de tiempo y cómo toma decisiones.",[0,1],1,[0]),
+ ("Entendemos hacia dónde se mueve","Al estar en las decisiones estratégicas, vemos sus prioridades y su rumbo, más allá del proyecto puntual.",[0,1],1,[0]),
+ ("Queda preparado en el RAG interno","La arquitectura y las decisiones tomadas, su estrategia y prioridades, y las lecciones del servicio, cada dato con su fecha.",[1,2],2,[1]),
+ ("Comercial recibe lo aprendido","Las oportunidades detectadas pasan a comercial, que ya conoce mejor al cliente.",[2,3],3,[2]),
+ ("La próxima propuesta arranca más lejos","El equipo consulta el RAG y propone a la medida, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
+ note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
+B.append(slide("Servicio · Conocimiento del cliente", "Cada servicio <em>conoce más al cliente</em>", CASES["ak"]))
+
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
 a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")

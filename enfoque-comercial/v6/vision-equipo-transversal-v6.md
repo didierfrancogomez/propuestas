@@ -171,3 +171,7 @@ Objetivo: un servicio a ofrecer. Cómo: personas certificadas en áreas de conoc
 ## 22. Recorrido del servicio de arquitectura agéntica [Claude, por validar]
 
 Slide 18: recorrido de 7 pasos. El cliente llega a una fase de decisión; se ponen expertos a su disposición (modalidades: por horas, sesiones de revisión o acompañamiento continuo); se trabaja la arquitectura (entregables: recomendación de arquitectura, registro de decisiones, diseño refinado); el cliente decide con respaldo; conocemos su estrategia y alimenta el RAG; se detectan servicios proactivamente y pasan a comercial; nos reconocen como expertos técnicos. Pendiente: certificaciones, cuántas personas y disponibilidad, y cómo evitar conflicto entre asesor y ejecutor.
+
+## 23. Conocimiento del cliente desde el servicio [Didier]
+
+Slide 19, análoga a la 15: cada servicio presta conocimiento del cliente, y los de arquitectura agéntica dan mucho más contexto técnico y de negocio. Recorrido de 7 pasos: se presta el servicio, se aprende el contexto técnico, el de negocio, hacia dónde se mueve; queda preparado en el RAG interno; comercial recibe lo aprendido; la próxima propuesta arranca más lejos.
