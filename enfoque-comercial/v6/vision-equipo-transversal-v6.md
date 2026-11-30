@@ -1,0 +1,87 @@
+# Visión del equipo transversal (v6)
+
+Documento interno. Recoge cómo imagina Didier el equipo transversal de Tech and Solve, en sus palabras y ordenado. Es la base de la presentación `modelo-operativo-v6.html`. Todo lo que está aquí es propuesta en construcción, no decisión tomada.
+
+Marcas: **[Didier]** lo dijo Didier. **[Claude]** lo propone Claude para ordenar o completar, por validar.
+
+## 1. Qué es
+
+Un equipo transversal entre comercial y operaciones. **Es el dueño de las actividades de IA de Tech and Solve: toma la responsabilidad y las decisiones sobre ellas** [Didier]. No es un equipo de entrega: es el que sabe de IA y lleva ese conocimiento hacia adentro (operación de Tech and Solve), hacia el mercado y los clientes, y hacia las propuestas técnicas. Sus interacciones dejan ganancia a las dos partes. [Didier]
+
+## 2. Los dos usos de la IA que maneja
+
+El equipo trabaja con la IA en dos enfoques distintos. [Didier]
+
+| Uso | Qué es | Ejemplo |
+|---|---|---|
+| **IA como herramienta** | Acelera el trabajo de los equipos, sobre todo la codificación de los desarrolladores. Es lo que hacemos con harness, equipos compactos y Claude. | Un arquitecto y un QA con IA entregan lo que antes hacía un equipo de cinco. |
+| **IA como solución** | Sistemas basados en IA (soluciones agénticas) que un cliente necesita para su negocio. | Un cliente quiere un agente que atienda un proceso suyo. |
+
+Hay un caso intermedio que Didier mencionó: clientes que **no saben cómo llevar un modelo de gobierno** sobre todo lo que desarrollan con IA. Ahí el equipo ofrece el gobierno de IA como servicio, no solo como práctica interna. [Didier]
+
+## 3. Los tres enfoques del equipo
+
+Didier pidió validar si estos son los frentes correctos. Su descripción cae en tres. [Didier, ordenado por Claude]
+
+### Enfoque A: hacia adentro, la operación de Tech and Solve
+
+Dar el lineamiento de cómo trabajar adecuadamente con IA en el día a día, para los distintos roles de servicio que tenemos.
+
+- Lineamientos de uso de IA por rol.
+- Gobierno de IA y buenas prácticas (harness).
+- Modelos de adopción.
+- Capacitaciones internas y dojos.
+- Ajustes en los conocimientos y la definición de los roles, para ofrecer servicios que incluyen IA.
+
+### Enfoque B: hacia el mercado y los clientes
+
+Entender qué está necesitando el mercado y preparar a Tech and Solve para ofrecerlo; apoyar la actividad de ventas.
+
+- Entender el mercado y lo que demanda.
+- Preparar a la compañía: certificaciones, capacitaciones internas.
+- Proyectar nuevas iniciativas de negocio para vender a los clientes.
+- Conocer a los clientes y sus necesidades tecnológicas, para identificar posibles propuestas comerciales.
+
+### Enfoque C: la propuesta técnica
+
+Orientar la propuesta técnica que acompaña al comercial para operar un servicio.
+
+- Soporte técnico a cada propuesta: alcance, arquitectura, equipo.
+- Cubre los dos usos de IA: cómo se usa IA para desarrollar y cómo llega una solución de IA al cliente.
+- Define qué roles y conocimientos exige el servicio con IA.
+- Parte de lo que ya sabemos y hemos implementado, para proponer más rápido.
+
+## 4. Conocimiento que se reutiliza
+
+Tech and Solve se queda con el conocimiento de cómo se hace: con qué arquitecturas y herramientas. Ese conocimiento acelera propuestas comerciales y las implementaciones se reutilizan en otros clientes. [Didier]
+
+## 5. Cómo se conectan los tres enfoques [Claude]
+
+- B detecta qué necesita el mercado y el cliente. Eso alimenta a C, que lo convierte en propuesta técnica.
+- C, al ver qué exige el servicio, dice qué hay que cambiar en roles y conocimientos. Eso alimenta a A.
+- A prepara a los equipos (capacitación, certificaciones). Eso permite que B ofrezca con respaldo.
+- Lo que se implementa en clientes vuelve a las tres: queda como conocimiento reutilizable.
+
+## 6. Dudas y propuestas de Claude
+
+1. **¿Son tres los enfoques correctos?** Mi lectura: sí, pero hay solapes. «Certificaciones y capacitaciones» aparece en A (para operar) y en B (para poder ofrecer). Propongo dejarlo en B cuando el objetivo es poder vender un servicio nuevo, y en A cuando es mejorar cómo se trabaja hoy.
+2. **¿El gobierno de IA para clientes es un servicio aparte?** Lo trato como oferta que nace del enfoque A (lo que ya hacemos adentro) y se vende por B y C. ¿Estás de acuerdo?
+3. **¿Qué decide el equipo por sí mismo?** Si es el dueño de la IA, falta fijar su mandato: qué decide, a quién reporta y qué escala.
+4. **¿Quién define los roles con IA?** Lo puse en A y C. ¿Lo decide este equipo o recursos humanos y operaciones con su insumo?
+5. **¿Hay soluciones de IA para clientes ya implementadas?** El Orbe no forma parte de este modelo. ¿Hay clientes con soluciones agénticas en producción que sirvan como primer catálogo?
+6. **¿Cuántas personas y con qué perfiles?** Los tres enfoques son mucho para un solo equipo pequeño; ¿se atienden en paralelo o por etapas?
+
+## 7. Primer alcance: reconformar los equipos de desarrollo [Didier]
+
+Pasar de equipos grandes (como en la presentación IA Tech) a equipos pequeños con roles mixtos, apoyados en un harness que el equipo transversal entrega a quien implementa. Recorrido (slide 5 del modelo operativo, interactiva):
+
+1. El cliente tiene una necesidad: un nuevo modelo de desarrollo o una solución.
+2. El equipo transversal la identifica, junto con el comercial de la cuenta.
+3. Propuesta de alcance, tiempo y costo al cliente, con el equipo y los conocimientos necesarios.
+4. Insumos al equipo que implementa: arquitectura y diseño de solución ya hechos para la propuesta, harness e inducción breve.
+5. Diseño técnico y claridad sobre qué se vendió y qué no.
+6. Un equipo pequeño de roles mixtos implementa con el harness.
+7. El equipo transversal revisa la adopción del harness e identifica gaps de conocimiento.
+8. Entrega a operación.
+
+Pedido de formato: gráficos orientados a la interacción (personas, recorrido guiado con tooltips) para mostrar todo en una sola slide.
