@@ -368,6 +368,21 @@ f'''    <div class="cg">
     <p class="line r" style="--d:2.4s;text-align:center">Ofrecer la capacidad nos hace <em>referente y nos abre nuevas oportunidades</em>.</p>
     <p class="fine r" style="--d:2.8s;text-align:center">Servicio propuesto por el equipo; su alcance, modalidad y precio están por definir. {H}</p>'''))
 
+CASES["aa"] = tour([
+ ("Cliente","En una fase donde debe decidir",["cl"],[("Definición de arquitectura",1,3),("Decisión con respaldo",4,7)]),
+ ("Expertos certificados","Personas certificadas en IA, del equipo transversal",["tx","tx"],[("Modalidades",2,2),("Recomendación · Decisiones · Diseño",3,3),("Estrategia del cliente",5,5),("Conocimiento al RAG",5,7)]),
+ ("Comercial","Recibe las oportunidades",["co","co"],[("Oportunidad detectada",6,7)]),
+],[
+ ("El cliente llega a una fase de decisión","Define su arquitectura agéntica, refina un diseño o toma una decisión estratégica sobre IA.",[0],0,[]),
+ ("Se ponen expertos a su disposición","Personas certificadas en IA acompañan al cliente. Puede ser por horas, por sesiones de revisión o como acompañamiento continuo durante un proyecto.",[0,1],1,[0]),
+ ("Se trabaja la arquitectura","El servicio deja entregables: una recomendación de arquitectura, un registro de decisiones y un diseño refinado.",[0,1],1,[0]),
+ ("El cliente decide con respaldo","Decisiones mejor sustentadas, menos riesgo en la arquitectura y criterio experto sin tener que contratar ese perfil.",[0],0,[]),
+ ("Conocemos su estrategia","Estando en las decisiones, entendemos hacia dónde se mueve el cliente. Ese conocimiento alimenta el RAG interno.",[0,1],1,[0]),
+ ("Se detectan servicios de forma proactiva","El equipo identifica posibles servicios para ofrecerle y se los pasa a comercial.",[1,2],2,[1]),
+ ("Nos reconocen como expertos técnicos","El cliente nos ve como referente en IA, y la relación pasa de proveedor a asesor.",[0,1,2],0,[0,1])],
+ note="Recorrido propuesto por el equipo; alcance, modalidades y precio están por definir.")
+B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento a <em>la oportunidad</em>", CASES["aa"]))
+
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
 a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")

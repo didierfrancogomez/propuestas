@@ -167,3 +167,7 @@ Quedan fuera de la slide, para una versión posterior: personas y decisores, est
 Objetivo: un servicio a ofrecer. Cómo: personas certificadas en áreas de conocimiento de IA puestas a disposición de los clientes en las fases de definición de arquitectura, refinamiento de diseño, toma de decisiones estratégicas, etc. Beneficio: los clientes empiezan a reconocernos como expertos técnicos. Son las slides 16 (portada de sección) y 17 del modelo operativo. Por definir: alcance, modalidad, precio y qué certificaciones.
 
 **Beneficio adicional (Didier):** al estar en las fases de decisión, conocemos al cliente desde un enfoque estratégico, entendemos hacia dónde se mueve e identificamos proactivamente servicios para ofrecerle. Se suma al beneficio de ser reconocidos como expertos técnicos (slide 17).
+
+## 22. Recorrido del servicio de arquitectura agéntica [Claude, por validar]
+
+Slide 18: recorrido de 7 pasos. El cliente llega a una fase de decisión; se ponen expertos a su disposición (modalidades: por horas, sesiones de revisión o acompañamiento continuo); se trabaja la arquitectura (entregables: recomendación de arquitectura, registro de decisiones, diseño refinado); el cliente decide con respaldo; conocemos su estrategia y alimenta el RAG; se detectan servicios proactivamente y pasan a comercial; nos reconocen como expertos técnicos. Pendiente: certificaciones, cuántas personas y disponibilidad, y cómo evitar conflicto entre asesor y ejecutor.
