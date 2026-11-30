@@ -436,3 +436,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Corrección: el equipo de implementación es de operaciones (v6, 30 nov 2026)
 - En los casos 1 y 2 del modelo operativo ya no hay una zona "Equipo de implementación" separada de "Operaciones": el equipo que implementa es parte de operaciones. Se aclara qué le entrega el equipo transversal a operaciones: diseño de solución, harness, inducción y claridad de alcance (qué se vendió y qué no), más la revisión de adopción y gaps.
+
+## Dojos y harness por caso de negocio (v6, 30 nov 2026)
+- Nueva slide 4 del modelo operativo (ahora 11 slides): dojos según los propósitos y catálogo de harness por caso (AWS, Azure, Next.js, NestJS, integración cloud native), cada uno con harness base más skills. La fila "Catálogo" de "Qué falta definir" ahora incluye harness y skills.

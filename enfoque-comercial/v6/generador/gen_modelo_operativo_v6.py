@@ -107,6 +107,14 @@ CASES[5] = tour([
  note="Caso propuesto por el equipo; las actividades concretas están por definir.")
 
 TOUR_CSS = r'''
+.hx .card{padding:1.3cqw 1.5cqw}.hx .card h3{font-size:1.5cqw;margin-bottom:.5cqw}.hx li,.hx p{font-size:1.15cqw;line-height:1.4}.hx li{margin-bottom:.4cqw}
+.hbs{display:flex;flex-wrap:wrap;gap:.6cqw;margin-bottom:1cqw}
+.hb{font:600 1.1cqw "Poppins",sans-serif;color:var(--l);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:99cqw;padding:.45cqw 1cqw;cursor:pointer;transition:all .3s}
+.hb:hover{border-color:var(--amb)}.hb.on{background:var(--amb);border-color:var(--amb);color:var(--bg)}
+.hm{font-size:1.05cqw;color:var(--mut);align-self:center;margin-left:.3cqw}
+.hp{border-top:1px solid rgba(255,184,77,.35);padding-top:.9cqw}
+.hpt{font-size:1.4cqw;font-weight:700;margin-bottom:.3cqw}
+.hpc{display:flex;flex-wrap:wrap;gap:.5cqw;align-items:center;margin-top:.7cqw}.hpc .tr-c{margin:0}.hpe{color:var(--amb);font-size:1.3cqw}.hpg{font-size:1.1cqw;font-weight:600}
 .pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
 .tour{margin-top:.2cqw}
 .tr-row{display:grid;align-items:stretch}
@@ -135,6 +143,14 @@ TOUR_CSS = r'''
 .tr-d button.cur{background:var(--c);border-color:var(--c);color:var(--bg)}
 .tr-d button.done{border-color:var(--c);color:var(--c)}
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
+'''
+HX_JS = r'''<script>
+(function(){var bs=[].slice.call(document.querySelectorAll('.hb'));if(!bs.length)return;
+function pick(b){bs.forEach(function(x){x.classList.toggle('on',x===b)});
+document.getElementById('hpt').textContent='Harness: '+b.dataset.t;
+document.getElementById('hpx').textContent='Un harness base para '+b.dataset.x+', con los skills que el equipo puede utilizar.'}
+bs.forEach(function(b){b.onclick=function(e){e.stopPropagation();pick(b)}});pick(bs[0])})();
+</script>
 '''
 TOUR_JS = r'''<script>
 (function(){
@@ -204,6 +220,17 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
     </div>
     <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) se suman a los planteados inicialmente; cada uno se ve en los casos que siguen. {H}</p>'''))
 
+B.append(slide("Qué hace el equipo", "Dojos y harness: <em>lo que el equipo entrega</em>",
+f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap:1.6cqw">
+      <div class="card win r" style="--d:.5s"><div class="t">Dojos de uso de la IA</div><h3>Según los propósitos</h3>
+        <ul><li><b>Equipos compactos con IA:</b> trabajar con roles mixtos</li><li><b>Propuestas técnicas:</b> armarlas con IA junto a comercial</li><li><b>Productividad y talento:</b> desarrollar software con IA</li><li><b>Gobierno y buenas prácticas:</b> usarla con criterio</li></ul></div>
+      <div class="card hot r" style="--d:1s"><div class="t">Harness por caso de negocio</div><h3>Elige un caso y mira lo que se entrega</h3>
+        <div class="hbs"><button class="hb" data-t="Infraestructura en AWS" data-x="crear la infraestructura en AWS">Infraestructura en AWS</button><button class="hb" data-t="Infraestructura en Azure" data-x="crear la infraestructura en Azure">Infraestructura en Azure</button><button class="hb" data-t="Aplicación web en Next.js" data-x="desarrollar una aplicación web en Next.js">Aplicación web en Next.js</button><button class="hb" data-t="API en NestJS" data-x="desarrollar una aplicación API en NestJS">API en NestJS</button><button class="hb" data-t="Integración cloud native" data-x="desarrollar una integración cloud native">Integración cloud native</button><span class="hm">y más…</span></div>
+        <div class="hp"><div class="hpt" id="hpt"></div><p id="hpx"></p>
+          <div class="hpc"><span class="tr-c on">Harness base</span><span class="tr-c on">Skills</span><span class="hpe">&#8594;</span><span class="hpg">El equipo no empieza de cero en cada proyecto</span></div></div></div>
+    </div>
+    <p class="fine r" style="--d:1.6s">Los dojos se derivan de los propósitos; los harness son los primeros casos de un catálogo que crece. {H}</p>'''))
+
 B.append(slide("Caso 1 · Equipos de desarrollo con IA", "Del cliente a la operación, <em>paso a paso</em>", CASES[1]))
 B.append(slide("Caso 2 · IA como solución", "Un cliente pide <em>una solución de IA</em>", CASES[2]))
 B.append(slide("Caso 3 · Gobierno de IA", "Un cliente no sabe <em>cómo gobernar la IA</em>", CASES[3]))
@@ -230,7 +257,7 @@ f'''    <table class="tb r" style="--d:.5s">
         <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA, a quién reporta y qué escala?</td><td>{P}</td></tr>
         <tr><td>Roles con IA</td><td>¿Quién define los roles y conocimientos: este equipo u operaciones con su insumo?</td><td>{P}</td></tr>
         <tr><td>Gobierno como servicio</td><td>¿Ofrecemos el gobierno de IA a clientes como servicio propio?</td><td>{P}</td></tr>
-        <tr><td>Catálogo</td><td>¿Qué soluciones agénticas, arquitecturas y herramientas ya tenemos y dónde se documentan?</td><td>{P}</td></tr>
+        <tr><td>Catálogo</td><td>¿Qué harness, skills, soluciones agénticas y arquitecturas ya tenemos y dónde se documentan?</td><td>{P}</td></tr>
         <tr><td>Medición</td><td>¿Cómo se miden las ganancias de cada parte?</td><td>{P}</td></tr>
         <tr><td>Datos del cliente</td><td>¿Qué se puede capturar y reutilizar de cada cliente según su contrato?</td><td>{P}</td></tr>
       </tbody>
@@ -241,7 +268,7 @@ out = src[:i] + "".join(B) + src[j:]
 a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")
 out = out[:a] + out[b:]
 out = out.replace("</style>", TOUR_CSS + "</style>", 1)
-out = out.replace("</body>", TOUR_JS + "</body>", 1)
+out = out.replace("</body>", TOUR_JS + HX_JS + "</body>", 1)
 out = out.replace("button,input,.card'", "button,input,.card,.tour'")
 out = out.replace("<title>Tech and Solve - Enfoque comercial v6</title>", "<title>Tech and Solve - Modelo operativo v6</title>")
 out = out.replace('"presentacion-ia-tech-v6.html"', '"modelo-operativo-v6.html"')

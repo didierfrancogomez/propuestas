@@ -114,3 +114,8 @@ Didier planteó cinco ("es capaz de..."). Se fusionaron los que se solapaban y s
 | 4 | Productividad y talento | Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas | Didier (4) |
 | 5 | Gobierno de IA y buenas prácticas | Uso con criterio de la IA en Tech and Solve y en clientes que no saben gobernarla | Agregado por Claude, de lo que Didier dijo antes |
 | 6 | Mercado y conocimiento que se reutiliza | Entender lo que pide el mercado y convertir lo implementado en conocimiento propio | Agregado por Claude, de lo que Didier dijo antes |
+
+## 11. Qué hace el equipo: dojos y harness [Didier]
+
+- **Dojos de uso de la IA según los propósitos.** Claude los derivó de los propósitos (equipos compactos con IA, propuestas técnicas, productividad y talento, gobierno y buenas prácticas); por validar.
+- **Harness por caso de negocio.** Se entrega al equipo implementador un harness base junto con los skills que puede utilizar, para no empezar de cero en cada proyecto. Primeros casos: infraestructura en AWS, infraestructura en Azure, aplicación web en Next.js, API en NestJS, integración cloud native, y más. Es la slide 4 del modelo operativo, con un selector por caso.
