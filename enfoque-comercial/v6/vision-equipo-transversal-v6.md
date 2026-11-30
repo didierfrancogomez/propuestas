@@ -139,3 +139,7 @@ Slide 14 del modelo operativo, con recorrido de 7 pasos. Solución de integraci�
 ## 16. Dueño de la preventa técnica [Didier]
 
 El equipo transversal es el dueño de la preventa técnica. Se refleja en el propósito 3 (slide 3, ahora "Dueño de la preventa técnica"), en la zona del equipo transversal de la primera interacción y de los casos 1 y 2, y en el ejemplo de Viva. La definición de mandato (slide 11) incluye ahora la preventa técnica.
+
+## 17. Ejemplo Viva: paso del harness en Nx [Didier]
+
+Se agregó un paso al ejemplo (ahora 8). El equipo de arquitectura plantea una arquitectura híbrida con Fargate y serverless, y se prepara un harness como solución Nx: un monorepo con todo lo necesario, skills para iniciar el servicio en local junto con LocalStack para desplegarlo también en local, y el conocimiento de las buenas prácticas de implementación para este tipo de solución y el propósito del servicio. El contexto del ejemplo se tomó de `viva/propuestas/scheduled-payment/v3` (es el pago programado de la TUA, Tarifa de Uso de Aeropuerto; dos servicios en AWS; stack NestJS/TypeScript, Lambda, Terraform y Datadog). De ahí no se tomaron cifras de precio ni plazo.

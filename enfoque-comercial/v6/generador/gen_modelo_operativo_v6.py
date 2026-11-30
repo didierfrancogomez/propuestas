@@ -112,15 +112,16 @@ CASES[5] = tour([
  note="Caso propuesto por el equipo; las actividades concretas están por definir.")
 
 CASES["ej"] = tour([
- ("Cliente · Viva","Necesita pagos programados de reservas",["cl"],[("Pagos programados",1,7),("Propuesta aceptada",4,7)]),
- ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,7)]),
- ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,9),("Harness con contexto completo",6,9)]),
+ ("Cliente · Viva","Quiere cobrar la TUA de sus reservas de forma programada",["cl"],[("Pago programado de la TUA",1,9),("Propuesta aceptada",4,7)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx",6,9),("Skills + LocalStack",6,9)]),
+ ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,9),("Harness con contexto completo",7,9)]),
 ],[
- ("Viva necesita pagos programados de reservas","Una solución de integración de pagos programados de reservas (schedule-payment).",[0],0,[]),
- ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura de la solución y la propuesta técnica que se le presenta al cliente.",[0,1],1,[0]),
+ ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado, sin doble cobro.",[0],0,[]),
+ ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura (dos servicios en AWS que identifican y cobran) y la propuesta técnica para el cliente.",[0,1],1,[0]),
  ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA.",[1,2],2,[1]),
  ("El cliente acepta la propuesta","Una vez la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
+ ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
  ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
  ("Implementa con menos preocupaciones","El software engineer y el QA se apoyan en el harness para iterar su solución.",[2],2,[])],
  note="Ejemplo basado en schedule-payment de Viva; el equipo planteado es una propuesta del equipo.")
@@ -150,8 +151,8 @@ TOUR_CSS = r'''
 .tr-ps{display:none;align-items:flex-end}.tr-ps.on{display:flex}.pp.gh{width:2.1cqw;color:var(--mut);opacity:.7}
 .tr-cap{width:100%;text-align:center;border:0!important;background:none!important;color:var(--mut)!important;font-weight:500;padding:0}
 .tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
-.tr-bw{position:relative;height:10cqw;margin-top:1.2cqw}
-.tr-bub{position:absolute;top:.9cqw;width:36cqw;background:rgba(34,208,255,.14);border:1px solid var(--c);border-radius:1cqw;padding:1cqw 1.3cqw;transition:left .5s cubic-bezier(.4,0,.2,1)}
+.tr-bw{position:relative;height:12.6cqw;margin-top:1.2cqw}
+.tr-bub{position:absolute;top:.9cqw;width:46cqw;background:rgba(34,208,255,.14);border:1px solid var(--c);border-radius:1cqw;padding:1cqw 1.3cqw;transition:left .5s cubic-bezier(.4,0,.2,1)}
 .tr-bub h4{font-size:1.45cqw;font-weight:700;color:#fff;margin-bottom:.2cqw}
 .tr-bub p{font-size:1.15cqw;color:var(--l);line-height:1.4}
 .tr-ptr{position:absolute;top:-.55cqw;width:1cqw;height:1cqw;background:#2a1a73;border-left:1px solid var(--c);border-top:1px solid var(--c);transform:rotate(45deg);margin-left:-.5cqw;transition:left .5s}

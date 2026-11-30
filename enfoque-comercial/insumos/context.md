@@ -454,3 +454,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Dueño de la preventa técnica (v6, 30 nov 2026)
 - El equipo transversal es el dueño de la preventa técnica: propósito 3, zona del equipo en la primera interacción, casos 1 y 2 y ejemplo de Viva, y fila Mandato de "Qué falta definir".
+
+## Ejemplo Viva: harness Nx (v6, 30 nov 2026)
+- El ejemplo de la slide 14 ahora tiene 8 pasos, con la arquitectura híbrida Fargate + serverless y el harness como solución Nx con LocalStack. Contexto leído de la propuesta v3 de schedule-payment (pago programado de la TUA); no se usaron sus precios ni plazos.
