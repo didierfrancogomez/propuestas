@@ -213,3 +213,5 @@ Los cinco casos genéricos y la slide "Qué hace el equipo" se absorbieron en se
 ## 28. Propósitos reordenados (slide 3) [Didier + Claude]
 
 Quedaron cinco, en el orden de las secciones del deck: 1 operación ligera y con talento (fusiona operación ligera y productividad y talento), 2 referente en IA, 3 gobierno de IA y buenas prácticas, 4 oportunidades y conocimiento que se reutiliza, 5 dueño de la preventa técnica (atraviesa todo, por eso va al final). Se quitó el pie sobre adiciones propuestas.
+
+**Ajuste de textos (slide 3):** "Referente" pasó a "Posicionamiento · Expertos reconocidos en IA", atado a personas certificadas y modelo de madurez. Los cinco textos ahora describen lo que el equipo hace, con la misma estructura: verbo de acción más resultado.
