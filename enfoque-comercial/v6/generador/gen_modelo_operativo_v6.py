@@ -9,46 +9,120 @@ H='<span class="ev h">Hipótesis</span>'; P='<span class="ev p">Por validar</spa
 def slide(k, title, body):
     return f'<section class="s">\n  {LOGO}\n  <p class="k r">{k}</p>\n  <h2 class="r" style="--d:.15s">{title}</h2>\n  <div class="grow">\n{body}\n  </div>\n</section>\n\n'
 
-# ---------- Recorrido interactivo (una sola slide) ----------
+# ---------- Recorridos interactivos por caso ----------
+import json, html as _html
 def person(cls="", mix=False):
     return f'<svg class="pp {cls}" viewBox="0 0 24 34"><use href="#{"pm" if mix else "pp0"}"/></svg>'
 ARR = '<svg viewBox="0 0 40 16"><path d="M4 8H36M4 8l5-5M4 8l5 5M36 8l-5-5M36 8l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-TOUR = f'''    <svg width="0" height="0" style="position:absolute"><defs>
+DEFS = '''    <svg width="0" height="0" style="position:absolute"><defs>
       <linearGradient id="mixg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D0FF"/><stop offset="1" stop-color="#FFB84D"/></linearGradient>
       <symbol id="pp0" viewBox="0 0 24 34"><circle cx="12" cy="7" r="6" fill="currentColor"/><path d="M2 33C2 21 7 16.5 12 16.5S22 21 22 33Z" fill="currentColor"/></symbol>
       <symbol id="pm" viewBox="0 0 24 34"><circle cx="12" cy="7" r="6" fill="url(#mixg)"/><path d="M2 33C2 21 7 16.5 12 16.5S22 21 22 33Z" fill="url(#mixg)"/></symbol>
     </defs></svg>
-    <div class="tour" id="tour">
-      <div class="tr-row">
-        <div class="tr-z" data-z="0"><div class="tr-p">{person("cl")}</div><b>Cliente</b><small>Necesita un nuevo modelo de desarrollo o una solución</small></div>
-        <div class="tr-a" data-g="0">{ARR}</div>
-        <div class="tr-z" data-z="1"><div class="tr-p">{person("tx")}{person("tx")}{person("co")}</div><b>Comercial + equipo transversal</b><small>Identifican la necesidad y arman la propuesta</small><div class="tr-cs"><span class="tr-c" data-f="3" data-t="3">Alcance · Tiempo · Costo</span></div></div>
-        <div class="tr-a" data-g="1">{ARR}</div>
-        <div class="tr-z" data-z="2"><div class="tr-p">{person("mx",True)}{person("mx",True)}{person("mx",True)}</div><b>Equipo de implementación</b><small>Pocas personas con roles mixtos, en lugar de un equipo grande por rol</small><div class="tr-cs"><span class="tr-c" data-f="4">Arquitectura</span><span class="tr-c" data-f="4">Harness</span><span class="tr-c" data-f="4">Inducción</span><span class="tr-c" data-f="5">Alcance claro</span></div></div>
-        <div class="tr-a" data-g="2">{ARR}</div>
-        <div class="tr-z" data-z="3"><div class="tr-p">{person("op")}{person("op")}</div><b>Operación</b><small>Opera la solución entregada</small></div>
-      </div>
-      <div class="tr-bw"><div class="tr-bub" id="trb"><span class="tr-ptr" id="trp"></span><h4 id="trt"></h4><p id="trx"></p></div></div>
-      <div class="tr-nav"><button id="trv" aria-label="Paso anterior">&#8249;</button><span id="trd"></span><button id="trn" aria-label="Paso siguiente">&#8250;</button><em id="trh">Avanza tú: usa las flechas o toca un paso</em></div>
+'''
+_first = [True]
+def tour(zones, steps, note="Caso propuesto por el equipo, en construcción."):
+    """zones: (label, small, [personas 'cls' o 'mx'], [(chip, desde, hasta)], ...) ; steps: (titulo, texto, [zonas activas], zona del tooltip, [flechas activas])"""
+    cols = []; z = []
+    for k, (lab, small, ppl, chips) in enumerate(zones):
+        if k: cols.append("3.6cqw"); z.append(f'<div class="tr-a" data-g="{k-1}">{ARR}</div>')
+        cols.append("1fr")
+        pe = "".join(person(c, c == "mx") for c in ppl)
+        ch = "".join(f'<span class="tr-c" data-f="{f}" data-t="{t}">{x}</span>' for x, f, t in chips)
+        z.append(f'<div class="tr-z" data-z="{k}"><div class="tr-p">{pe}</div><b>{lab}</b><small>{small}</small><div class="tr-cs">{ch}</div></div>')
+    data = _html.escape(json.dumps([list(s) for s in steps], ensure_ascii=False), quote=True)
+    d = DEFS if _first[0] else ""; _first[0] = False
+    return f'''{d}    <div class="tour" data-steps="{data}">
+      <div class="tr-row" style="grid-template-columns:{" ".join(cols)}">{"".join(z)}</div>
+      <div class="tr-bw"><div class="tr-bub"><span class="tr-ptr"></span><h4></h4><p></p></div></div>
+      <div class="tr-nav"><button class="tr-pv" aria-label="Paso anterior">&#8249;</button><span class="tr-d"></span><button class="tr-nx" aria-label="Paso siguiente">&#8250;</button><em>Avanza tú: usa las flechas o toca un paso</em></div>
     </div>
-    <p class="fine r" style="--d:1.2s">Recorrido propuesto por el equipo, en construcción. {H}</p>'''
+    <p class="fine r" style="--d:1.2s">{note} {H}</p>'''
+def ZP(*a): return list(a)
+
+CASES = {}
+CASES[1] = tour([
+ ("Cliente","Necesita un nuevo modelo de desarrollo o una solución",["cl"],[]),
+ ("Comercial + equipo transversal","Identifican la necesidad y arman la propuesta",["tx","tx","co"],[("Alcance · Tiempo · Costo",3,3)]),
+ ("Equipo de implementación","Pocas personas con roles mixtos, en lugar de un equipo grande por rol",["mx","mx","mx"],[("Arquitectura",4,8),("Harness",4,8),("Inducción",4,8),("Alcance claro",5,8)]),
+ ("Operación","Opera la solución entregada",["op","op"],[]),
+],[
+ ("El cliente tiene una necesidad","Un nuevo modelo de desarrollo, o una solución que está pidiendo.",[0],0,[]),
+ ("El equipo transversal la identifica","Junto con el comercial que lleva la cuenta, entiende lo que el cliente necesita.",[0,1],1,[0]),
+ ("Propuesta de alcance, tiempo y costo","Se la presentan al cliente, con el equipo y los conocimientos necesarios para implementarla.",[0,1],1,[0]),
+ ("Insumos para el equipo que implementa","La arquitectura y el diseño de solución ya hechos para la propuesta, un harness para implementar sobre ese diseño y una breve inducción para usarlo bien.",[1,2],2,[1]),
+ ("Claridad sobre el alcance","Entrega el diseño técnico de la solución y aclara qué se vendió y qué no se vendió.",[1,2],2,[1]),
+ ("Un equipo pequeño implementa","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]),
+ ("Se revisa la adopción del harness","El equipo transversal verifica que se use bien e identifica gaps de conocimiento en su uso.",[1,2],2,[1]),
+ ("Entrega a operación","Con el diseño técnico y el alcance claros, la operación recibe la solución para operarla.",[2,3],3,[2])])
+
+CASES[2] = tour([
+ ("Cliente","Quiere una solución de IA para un motivo de negocio",["cl"],[]),
+ ("Comercial + equipo transversal","Entienden el caso y proponen la solución",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Propuesta",3,3),("Conocimiento reutilizable",6,7)]),
+ ("Equipo de implementación","Implementa la solución agéntica con roles mixtos",["mx","mx","mx"],[("Arquitectura",4,7),("Harness",4,7),("Solución agéntica",5,7)]),
+ ("Operación","Opera la solución",["op","op"],[]),
+],[
+ ("El cliente quiere una solución de IA","Un sistema basado en inteligencia artificial para un motivo de negocio que ellos tienen.",[0],0,[]),
+ ("Se entiende el caso y lo que ya sabemos","El equipo transversal y comercial entienden el caso, y revisan qué arquitecturas y herramientas ya conocemos para algo parecido.",[0,1],1,[0]),
+ ("Propuesta de la solución","Alcance, tiempo y costo, con la arquitectura propuesta y el equipo y los conocimientos necesarios.",[0,1],1,[0]),
+ ("Insumos para el equipo","El diseño de solución, un harness y una breve inducción para implementar sobre esa arquitectura.",[1,2],2,[1]),
+ ("Se implementa la solución agéntica","El equipo pequeño de roles mixtos la lleva a producción en el cliente.",[2],2,[]),
+ ("Se captura cómo se hizo","Se documentan la arquitectura, las herramientas y las decisiones: queda como conocimiento de Tech and Solve.",[1,2],1,[1]),
+ ("Entrega a operación","La operación recibe la solución, y lo aprendido queda listo para reutilizarse con otros clientes.",[1,2,3],3,[1,2])])
+
+CASES[3] = tour([
+ ("Cliente","Desarrolla con IA sin un modelo de gobierno",["cl","cl"],[]),
+ ("Comercial + equipo transversal","Diagnostican y proponen el gobierno de IA",["tx","tx","co"],[("Diagnóstico",2,2),("Modelo de gobierno",3,6)]),
+ ("Equipos del cliente","Adoptan el modelo con capacitación y práctica",["dv","dv","dv"],[("Capacitación",4,6),("Dojos",4,6),("Buenas prácticas",4,6)]),
+],[
+ ("El cliente no sabe cómo gobernar la IA","Desarrolla con IA, pero no tiene un modelo de gobierno sobre lo que se construye.",[0],0,[]),
+ ("Se diagnostica cómo la usan hoy","El equipo transversal, con comercial, entiende qué herramientas y prácticas hay en el cliente.",[0,1],1,[0]),
+ ("Propuesta de gobierno de IA","Un modelo de gobierno y de adopción, con alcance, tiempo y costo.",[0,1],1,[0]),
+ ("Capacitación y dojos","Los equipos del cliente aprenden y practican las buenas prácticas con casos reales.",[1,2],2,[1]),
+ ("Se revisa la adopción","El equipo transversal identifica gaps de conocimiento y ajusta el acompañamiento.",[1,2],2,[1]),
+ ("El cliente opera con su gobierno","El modelo queda funcionando en el cliente y suma conocimiento para otras propuestas.",[0,2],2,[])])
+
+CASES[4] = tour([
+ ("Equipo transversal","Dueño de la IA en Tech and Solve",["tx","tx"],[("Lineamientos por rol",1,6),("Modelo de adopción",2,6)]),
+ ("Equipos de desarrollo","Equipos pequeños de roles mixtos",["mx","mx","mx"],[("Capacitación",3,6),("Dojos",3,6),("Harness",4,6)]),
+ ("Proyectos","Los proyectos de los clientes",["op","op"],[]),
+],[
+ ("Lineamientos de uso de IA por rol","El equipo transversal define cómo se trabaja bien con IA en el día a día de cada rol de servicio, con harness y buenas prácticas.",[0],0,[]),
+ ("Modelo de adopción por etapas","Define qué se espera de cada equipo en cada nivel y con qué datos del cliente se puede trabajar.",[0,1],0,[0]),
+ ("Capacitación y dojos","Formación y práctica guiada con casos reales para los distintos roles.",[0,1],1,[0]),
+ ("Los equipos aplican el harness","Los equipos de desarrollo trabajan con el harness en los proyectos.",[1,2],1,[1]),
+ ("Se mide la adopción","El equipo transversal revisa cómo se usa y detecta gaps de conocimiento.",[0,1],0,[0]),
+ ("Se ajustan roles y conocimientos","Con lo que aprende, ajusta la definición de los roles y lo que cada uno debe saber para ofrecer servicios con IA.",[0,1],1,[0])])
+
+CASES[5] = tour([
+ ("Mercado y clientes","Empiezan a pedir servicios con IA",["cl","cl","cl"],[]),
+ ("Equipo transversal","Entiende, proyecta y prepara",["tx","tx"],[("Nueva iniciativa de negocio",3,6)]),
+ ("Compañía","Se prepara para ofrecerlo",["dv","dv","dv"],[("Certificaciones",4,6),("Capacitaciones internas",4,6)]),
+ ("Comercial","Ofrece el nuevo servicio",["co","co"],[("Servicio en oferta",5,6)]),
+],[
+ ("El mercado pide algo nuevo","Los clientes y el mercado empiezan a necesitar un servicio con IA.",[0],0,[]),
+ ("Se entiende lo que necesitan","El equipo transversal conoce las necesidades tecnológicas de los clientes para identificar posibles propuestas comerciales.",[0,1],1,[0]),
+ ("Se proyecta una nueva iniciativa","Una iniciativa de negocio para vender a los clientes ese servicio.",[1],1,[]),
+ ("Se prepara a la compañía","Certificaciones y capacitaciones internas para poder ofrecerlo con respaldo.",[1,2],2,[1]),
+ ("Comercial lo ofrece","Con el servicio listo, comercial lo lleva a los clientes y el equipo transversal apoya la propuesta técnica.",[1,3],3,[2]),
+ ("Nace una propuesta concreta","Cuando un cliente lo pide, se sigue el recorrido de los casos 1 y 2.",[0,3],0,[2])],
+ note="Caso propuesto por el equipo; las actividades concretas están por definir.")
+
 TOUR_CSS = r'''
 .tour{margin-top:.2cqw}
-.tr-row{display:grid;grid-template-columns:1fr 3.6cqw 1.35fr 3.6cqw 1.35fr 3.6cqw 1fr;align-items:stretch}
+.tr-row{display:grid;align-items:stretch}
 .tr-z{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1.2cqw;padding:1.3cqw 1.2cqw 1.1cqw;text-align:center;opacity:.5;transition:all .45s;display:flex;flex-direction:column;align-items:center}
 .tr-z.on{opacity:1;border-color:var(--c);background:rgba(34,208,255,.12);transform:translateY(-.4cqw)}
 .tr-z b{font-size:1.25cqw;font-weight:700;line-height:1.25;margin-top:.5cqw}
 .tr-z small{font-size:.98cqw;color:var(--mut);line-height:1.35;margin-top:.3cqw}
 .tr-p{display:flex;gap:.5cqw;justify-content:center;align-items:flex-end;height:5.4cqw}
-.pp{width:3.2cqw;height:auto;color:var(--l)}.pp.cl{color:var(--mut)}.pp.tx{color:var(--c)}.pp.co{color:#9B8CFF}.pp.op{color:var(--mut)}.pp.mx{width:3.4cqw}
-.tr-n{position:absolute;top:-.9cqw;left:-.6cqw;width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--v);border:1px solid var(--c);color:var(--c);font:700 1.05cqw/2cqw "Poppins",sans-serif;text-align:center;font-style:normal;transition:all .4s}
-.tr-z.cur .tr-n{background:var(--c);color:var(--bg);box-shadow:0 0 0 .5cqw rgba(34,208,255,.25)}
+.pp{width:3.2cqw;height:auto;color:var(--l)}.pp.cl{color:var(--mut)}.pp.tx{color:var(--c)}.pp.co{color:#9B8CFF}.pp.op{color:var(--mut)}.pp.dv{color:var(--l)}.pp.mx{width:3.4cqw}
 .tr-a{display:flex;align-items:center;justify-content:center;color:var(--c);opacity:.18;transition:opacity .4s}
 .tr-a svg{width:100%}.tr-a.on{opacity:1}
-.tr-c{margin-top:.6cqw;font-size:.9cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
-.tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
+.tr-c{margin-top:.1cqw;font-size:.9cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
 .tr-c.on{opacity:1;transform:none}
-.tr-bw{position:relative;height:8.6cqw;margin-top:1.2cqw}
+.tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
+.tr-bw{position:relative;height:10cqw;margin-top:1.2cqw}
 .tr-bub{position:absolute;top:.9cqw;width:36cqw;background:rgba(34,208,255,.14);border:1px solid var(--c);border-radius:1cqw;padding:1cqw 1.3cqw;transition:left .5s cubic-bezier(.4,0,.2,1)}
 .tr-bub h4{font-size:1.45cqw;font-weight:700;color:#fff;margin-bottom:.2cqw}
 .tr-bub p{font-size:1.15cqw;color:var(--l);line-height:1.4}
@@ -56,45 +130,35 @@ TOUR_CSS = r'''
 .tr-nav{display:flex;align-items:center;gap:.7cqw;margin-top:.4cqw}
 .tr-nav button{width:2.4cqw;height:2.4cqw;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.5cqw;line-height:1;cursor:pointer}
 .tr-nav button:hover{border-color:var(--c)}
-#trd{display:flex;gap:.5cqw}
-#trd button{font:600 1cqw "Poppins",sans-serif;color:var(--mut)}
-#trd button.cur{background:var(--c);border-color:var(--c);color:var(--bg)}
-#trd button.done{border-color:var(--c);color:var(--c)}
+.tr-d{display:flex;gap:.5cqw}
+.tr-d button{font:600 1cqw "Poppins",sans-serif;color:var(--mut)}
+.tr-d button.cur{background:var(--c);border-color:var(--c);color:var(--bg)}
+.tr-d button.done{border-color:var(--c);color:var(--c)}
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
 '''
 TOUR_JS = r'''<script>
 (function(){
-var D=[
-["El cliente tiene una necesidad","Un nuevo modelo de desarrollo, o una solución que está pidiendo.",[0],0,[]],
-["El equipo transversal la identifica","Junto con el comercial que lleva la cuenta, entiende lo que el cliente necesita.",[0,1],1,[0]],
-["Propuesta de alcance, tiempo y costo","Se la presentan al cliente, con el equipo y los conocimientos necesarios para implementarla.",[0,1],1,[0]],
-["Insumos para el equipo que implementa","La arquitectura y el diseño de solución ya hechos para la propuesta, un harness para implementar sobre ese diseño y una breve inducción para usarlo bien.",[1,2],2,[1]],
-["Claridad sobre el alcance","Entrega el diseño técnico de la solución y aclara qué se vendió y qué no se vendió.",[1,2],2,[1]],
-["Un equipo pequeño implementa","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]],
-["Se revisa la adopción del harness","El equipo transversal verifica que se use bien e identifica gaps de conocimiento en su uso.",[1,2],2,[1]],
-["Entrega a operación","Con el diseño técnico y el alcance claros, la operación recibe la solución para operarla.",[2,3],3,[2]]];
-var root=document.getElementById('tour'),sec=root.closest('.s');
-var Z=[].slice.call(root.querySelectorAll('.tr-z')),G=[].slice.call(root.querySelectorAll('.tr-a')),C=[].slice.call(root.querySelectorAll('.tr-c'));
-var bub=document.getElementById('trb'),ptr=document.getElementById('trp'),dots=document.getElementById('trd');
-var cur=0,auto=true;
-for(var k=0;k<D.length;k++){(function(k){var b=document.createElement('button');b.textContent=k+1;b.onclick=function(e){e.stopPropagation();auto=false;go(k)};dots.appendChild(b)})(k)}
-function go(n){
-  cur=(n+D.length)%D.length;var d=D[cur];
-  Z.forEach(function(z,j){z.classList.toggle('on',d[2].indexOf(j)>-1);z.classList.toggle('cur',j===d[3])});
-  G.forEach(function(g,j){g.classList.toggle('on',d[4].indexOf(j)>-1)});
-  C.forEach(function(c){var f=+c.dataset.f,t=c.dataset.t?+c.dataset.t:99;c.classList.toggle('on',cur+1>=f&&cur+1<=t)});
-  [].forEach.call(dots.children,function(b,j){b.classList.toggle('cur',j===cur);b.classList.toggle('done',j<cur)});
-  document.getElementById('trt').textContent=(cur+1)+'. '+d[0];document.getElementById('trx').textContent=d[1];
-  var zr=Z[d[3]].getBoundingClientRect(),br=bub.parentNode.getBoundingClientRect(),bw=bub.offsetWidth,c=zr.left+zr.width/2-br.left;
-  var left=Math.max(0,Math.min(br.width-bw,c-bw/2));bub.style.left=left+'px';ptr.style.left=(c-left)+'px'}
-document.getElementById('trn').onclick=function(e){e.stopPropagation();auto=false;go(cur+1)};
-document.getElementById('trv').onclick=function(e){e.stopPropagation();auto=false;go(cur-1)};
-root.addEventListener('click',function(e){e.stopPropagation()});
-var wasOn=false;
-setInterval(function(){var on=sec.classList.contains('active');
-  if(on&&!wasOn){go(0)}else if(!on&&wasOn){go(0)}
-  wasOn=on},300);
-setTimeout(function(){go(0)},300);
+var tours=[].slice.call(document.querySelectorAll('.tour')).map(function(root){
+  var D=JSON.parse(root.dataset.steps),sec=root.closest('.s'),cur=0;
+  var Z=[].slice.call(root.querySelectorAll('.tr-z')),G=[].slice.call(root.querySelectorAll('.tr-a')),C=[].slice.call(root.querySelectorAll('.tr-c'));
+  var bub=root.querySelector('.tr-bub'),ptr=root.querySelector('.tr-ptr'),dots=root.querySelector('.tr-d');
+  D.forEach(function(_,k){var b=document.createElement('button');b.textContent=k+1;b.onclick=function(e){e.stopPropagation();go(k)};dots.appendChild(b)});
+  function go(n){
+    cur=(n+D.length)%D.length;var d=D[cur];
+    Z.forEach(function(z,j){z.classList.toggle('on',d[2].indexOf(j)>-1)});
+    G.forEach(function(g,j){g.classList.toggle('on',d[4].indexOf(j)>-1)});
+    C.forEach(function(c){var f=+c.dataset.f,t=+c.dataset.t;c.classList.toggle('on',cur+1>=f&&cur+1<=t)});
+    [].forEach.call(dots.children,function(b,j){b.classList.toggle('cur',j===cur);b.classList.toggle('done',j<cur)});
+    bub.querySelector('h4').textContent=(cur+1)+'. '+d[0];bub.querySelector('p').textContent=d[1];
+    var zr=Z[d[3]].getBoundingClientRect(),br=bub.parentNode.getBoundingClientRect(),bw=bub.offsetWidth,c=zr.left+zr.width/2-br.left;
+    var left=Math.max(0,Math.min(br.width-bw,c-bw/2));bub.style.left=left+'px';ptr.style.left=(c-left)+'px'}
+  root.querySelector('.tr-nx').onclick=function(e){e.stopPropagation();go(cur+1)};
+  root.querySelector('.tr-pv').onclick=function(e){e.stopPropagation();go(cur-1)};
+  root.addEventListener('click',function(e){e.stopPropagation()});
+  return {sec:sec,go:go,on:false}});
+setInterval(function(){tours.forEach(function(t){var on=t.sec.classList.contains('active');
+  if(on!==t.on){t.go(0);t.on=on}})},300);
+setTimeout(function(){tours.forEach(function(t){t.go(0)})},300);
 })();
 </script>
 '''
@@ -126,73 +190,25 @@ f'''    <div style="display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;
     <p class="line r" style="--d:2.4s;text-align:center">Cada interacción <em>deja ganancia a las dos partes</em>.</p>
     <p class="fine r" style="--d:2.8s;text-align:center">Modelo propuesto por el equipo, en construcción. {H}</p>'''))
 
-B.append(slide("Los tres enfoques", "El equipo trabaja en <em>tres enfoques</em>",
+
+B.append(slide("Los casos", "El equipo transversal en <em>cinco casos</em>",
 f'''    <div class="row c3">
-      <div class="card win r" style="--d:.5s"><div class="t">A · Hacia adentro</div><h3>La operación de Tech and Solve</h3><p>El lineamiento de cómo trabajar bien con IA en el día a día, para cada rol de servicio.</p></div>
-      <div class="card win r" style="--d:1s"><div class="t">B · Hacia afuera</div><h3>El mercado y los clientes</h3><p>Entender qué necesita el mercado, preparar a la compañía para ofrecerlo y detectar propuestas comerciales.</p></div>
-      <div class="card hot r" style="--d:1.5s"><div class="t">C · Hacia la propuesta</div><h3>La propuesta técnica</h3><p>Orientar la propuesta que acompaña a comercial para operar un servicio con IA.</p></div>
+      <div class="card win r" style="--d:.5s"><div class="t">Caso 1 · Equipos de desarrollo</div><h3>Un cliente pide un equipo</h3><p>Equipos pequeños de roles mixtos, con un harness del equipo transversal.</p></div>
+      <div class="card hot r" style="--d:.8s"><div class="t">Caso 2 · IA como solución</div><h3>Un cliente pide una solución de IA</h3><p>Una solución agéntica, y el conocimiento de cómo se hizo queda para reutilizarse.</p></div>
+      <div class="card hot r" style="--d:1.1s"><div class="t">Caso 3 · Gobierno de IA</div><h3>Un cliente no sabe gobernar la IA</h3><p>Un modelo de gobierno, capacitación y dojos en el cliente.</p></div>
     </div>
-    <p class="line r" style="--d:2.2s">El equipo transversal <em>toma las decisiones y la responsabilidad</em> de las actividades de IA en los tres enfoques.</p>
-    <p class="fine r" style="--d:2.6s">La división en tres enfoques es una propuesta para validar. {H}</p>'''))
+    <div class="row c2 r" style="--d:1.5s;margin-top:1.6cqw">
+      <div class="card win"><div class="t">Caso 4 · Hacia adentro</div><h3>Nuestros equipos adoptan la IA</h3><p>Lineamientos por rol, adopción, capacitación y ajuste de roles.</p></div>
+      <div class="card win"><div class="t">Caso 5 · Hacia afuera</div><h3>El mercado pide un servicio nuevo</h3><p>Entender el mercado, preparar a la compañía y apoyar a comercial.</p></div>
+    </div>
+    <p class="line r" style="--d:2s">Cada caso es <em>un recorrido guiado</em> con las personas y los pasos.</p>
+    <p class="fine r" style="--d:2.3s">Los casos son una propuesta para validar. {H}</p>'''))
 
-B.append(slide("Dos usos de la IA", "La IA se usa de <em>dos maneras</em>",
-f'''    <div class="row c2">
-      <div class="card win r" style="--d:.5s"><div class="t">Uso 1 · IA como herramienta</div><h3>Acelera el trabajo de los equipos</h3><ul><li>Acelera la codificación de los desarrolladores</li><li>Harness, buenas prácticas, dojos</li><li>Equipos compactos con IA</li></ul></div>
-      <div class="card hot r" style="--d:1s"><div class="t">Uso 2 · IA como solución</div><h3>Lo que el cliente necesita para su negocio</h3><ul><li>Soluciones agénticas para un motivo de negocio</li><li>Modelo de gobierno de la IA en la empresa cliente</li><li>Con qué arquitecturas y herramientas se llevan a producción</li></ul></div>
-    </div>
-    <p class="line r" style="--d:1.7s">El equipo debe <em>dar respuesta a las dos solicitudes</em>: cómo usar IA para desarrollar y qué solución de IA necesita el cliente.</p>
-    <p class="fine r" style="--d:2.1s">Hay clientes que no saben cómo gobernar lo que desarrollan con IA: ahí el gobierno también es un servicio. {H}</p>'''))
-
-B.append(slide("Primer alcance · Equipos de desarrollo", "Del cliente a la operación, <em>paso a paso</em>", TOUR))
-
-B.append(slide("Enfoque A · Hacia adentro", "Cómo trabajar con IA en <em>cada rol de nuestros servicios</em>",
-f'''    <div class="row c3">
-      <div class="card win r" style="--d:.5s"><div class="t">1 · Lineamientos por rol</div><h3>Cómo se usa la IA en el día a día</h3><p>Una guía para cada rol de servicio, con harness y buenas prácticas.</p></div>
-      <div class="card win r" style="--d:1s"><div class="t">2 · Gobierno y adopción</div><h3>Reglas y etapas</h3><p>Qué se usa, con qué datos y qué se espera de cada equipo en cada nivel.</p></div>
-      <div class="card win r" style="--d:1.5s"><div class="t">3 · Capacitación y dojos</div><h3>Practicar con casos reales</h3><p>Formación y práctica guiada para cubrir varios roles.</p></div>
-    </div>
-    <div class="row c2 r" style="--d:2.1s;margin-top:1.6cqw">
-      <div class="card hot"><div class="t">4 · Roles y conocimientos</div><p>Ajustar la definición de los roles y lo que cada uno debe saber para ofrecer servicios que incluyen IA.</p></div>
-      <div class="card"><div class="t">Qué recibe operaciones</div><p>Un camino para que pocas personas senior hagan más con IA.</p></div>
-    </div>
-    <p class="fine r" style="--d:2.6s">Los cuatro puntos son la definición del modelo; su contenido se detalla con operaciones. {H}</p>'''))
-
-B.append(slide("Enfoque B · Hacia afuera", "Entender el mercado y <em>preparar a Tech and Solve</em> para ofrecerlo",
-f'''    <div class="row c3">
-      <div class="step r" style="--d:.5s"><div class="n">1</div><div><h3>Entender el mercado</h3><p>Qué está necesitando y qué servicios con IA va a pedir.</p></div></div>
-      <div class="step r" style="--d:1s"><div class="n">2</div><div><h3>Preparar a la compañía</h3><p>Para ofrecer ese tipo de servicios.</p></div></div>
-      <div class="step r" style="--d:1.5s"><div class="n">3</div><div><h3>Conocer a los clientes</h3><p>Sus necesidades tecnológicas, para identificar posibles propuestas comerciales.</p></div></div>
-    </div>
-    <div class="row c2 r" style="--d:2.1s;margin-top:1.8cqw">
-      <div class="card win"><div class="t">Cómo se prepara la compañía</div><ul><li>Certificaciones</li><li>Capacitaciones internas</li><li>Proyección de nuevas iniciativas de negocio para vender a los clientes</li></ul></div>
-      <div class="card"><div class="t">Qué recibe comercial</div><p>Apoyo a la actividad de ventas: oportunidades identificadas y una compañía lista para ofrecerlas.</p></div>
-    </div>
-    <p class="fine r" style="--d:2.6s">Los tres pasos reflejan la visión del equipo; las actividades concretas son una propuesta inicial. {H}</p>'''))
-
-B.append(slide("Enfoque C · La propuesta técnica", "Soporte para <em>trabajar la propuesta técnica</em> que acompaña a comercial",
-f'''    <div class="row c3">
-      <div class="step r" style="--d:.5s"><div class="n">1</div><div><h3>Comercial identifica la oportunidad</h3><p>Una necesidad del cliente, una conversación, una renovación.</p></div></div>
-      <div class="step r" style="--d:1s"><div class="n">2</div><div><h3>El equipo trabaja la parte técnica</h3><p>Alcance, arquitectura y equipo, sea IA para desarrollar o una solución agéntica.</p></div></div>
-      <div class="step r" style="--d:1.5s"><div class="n">3</div><div><h3>La propuesta llega al cliente</h3><p>Armada más rápido, con lo que ya sabemos y ya implementamos.</p></div></div>
-    </div>
-    <div class="row c2 r" style="--d:2.1s;margin-top:1.8cqw">
-      <div class="card win"><div class="t">Qué define para operar el servicio</div><p>Los roles y conocimientos que exige un servicio con IA, y cómo se opera en el día a día.</p></div>
-      <div class="card"><div class="t">Qué incluye el soporte</div><ul><li>Arquitecturas y herramientas de soluciones agénticas ya probadas</li><li>Estimación con equipos compactos</li><li>Lo ya implementado en otros clientes</li><li>Revisión técnica antes de entregar</li></ul></div>
-    </div>
-    <p class="fine r" style="--d:2.6s">El soporte a la propuesta técnica es la definición del modelo; el detalle de lo que incluye es una propuesta inicial. {H}</p>'''))
-
-B.append(slide("Conocimiento que se queda", "Lo que se implementa <em>queda y se reutiliza</em> en otros clientes",
-f'''    <div class="flow">
-      <div class="card r" style="--d:.5s"><div class="t">1 · Un cliente</div><h3>Se implementa</h3><p>Una solución agéntica, o un proyecto trabajado con IA.</p></div>
-      <div class="ar r" style="--d:.9s">%%ARROW%%</div>
-      <div class="card win r" style="--d:1.1s"><div class="t">2 · Equipo transversal</div><h3>Captura cómo se hizo</h3><p>Arquitecturas, herramientas y decisiones, como conocimiento propio.</p></div>
-      <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
-      <div class="card r" style="--d:1.7s"><div class="t">3 · Comercial</div><h3>Propone más rápido</h3><p>Apoyado en lo que ya sabemos y en el soporte del equipo transversal.</p></div>
-      <div class="ar r" style="--d:2.1s">%%ARROW%%</div>
-      <div class="card hot r" style="--d:2.3s"><div class="t">4 · Otro cliente</div><h3>Se reutiliza</h3><p>La implementación sirve de base, sin empezar de cero.</p></div>
-    </div>
-    <p class="line r" style="--d:2.9s;text-align:center">Tech and Solve se queda con <em>el conocimiento de cómo se hace</em>.</p>
-    <p class="fine r" style="--d:3.2s;text-align:center">Flujo propuesto por el equipo, en construcción. {H}</p>'''))
+B.append(slide("Caso 1 · Equipos de desarrollo con IA", "Del cliente a la operación, <em>paso a paso</em>", CASES[1]))
+B.append(slide("Caso 2 · IA como solución", "Un cliente pide <em>una solución de IA</em>", CASES[2]))
+B.append(slide("Caso 3 · Gobierno de IA", "Un cliente no sabe <em>cómo gobernar la IA</em>", CASES[3]))
+B.append(slide("Caso 4 · Hacia adentro", "Nuestros equipos <em>adoptan la IA</em>", CASES[4]))
+B.append(slide("Caso 5 · Hacia afuera", "El mercado <em>pide un servicio nuevo</em>", CASES[5]))
 
 B.append(slide("Qué gana cada parte", "Cada interacción <em>deja ganancia a las dos partes</em>",
 f'''    <table class="tb r" style="--d:.5s">
@@ -209,7 +225,7 @@ B.append(slide("Qué falta definir", "Para empezar a operarlo, <em>quedan estas 
 f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>Enfoques</td><td>¿Son estos tres los frentes correctos, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
+        <tr><td>Casos</td><td>¿Estos cinco casos cubren lo que debe hacer el equipo, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
         <tr><td>Integrantes</td><td>¿Cuántas personas y con qué perfiles forman el equipo?</td><td>{P}</td></tr>
         <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA, a quién reporta y qué escala?</td><td>{P}</td></tr>
         <tr><td>Roles con IA</td><td>¿Quién define los roles y conocimientos: este equipo u operaciones con su insumo?</td><td>{P}</td></tr>

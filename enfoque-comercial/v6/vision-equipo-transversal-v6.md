@@ -85,3 +85,15 @@ Pasar de equipos grandes (como en la presentación IA Tech) a equipos pequeños 
 8. Entrega a operación.
 
 Pedido de formato: gráficos orientados a la interacción (personas, recorrido guiado con tooltips) para mostrar todo en una sola slide.
+
+## 8. La presentación pasa a un modelo por casos [Didier]
+
+`modelo-operativo-v6.html` (10 slides) ahora cuenta el modelo con cinco casos, cada uno un recorrido guiado e interactivo (personas, tooltip por paso, el usuario avanza):
+
+1. Un cliente pide un equipo de desarrollo (equipos pequeños de roles mixtos + harness).
+2. Un cliente pide una solución de IA (la solución agéntica y el conocimiento que queda para reutilizar).
+3. Un cliente no sabe gobernar la IA (gobierno, capacitación y dojos en el cliente).
+4. Nuestros equipos adoptan la IA (enfoque A: hacia adentro).
+5. El mercado pide un servicio nuevo (enfoque B: hacia afuera).
+
+Los textos de las slides anteriores por enfoque (A, B, C y los dos usos) ya no están en la presentación; quedan en las secciones 2 y 3 de este documento y en el historial de git.

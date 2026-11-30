@@ -423,3 +423,7 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Primer alcance: reconformar los equipos de desarrollo con IA: equipos pequeños de roles mixtos más un harness que entrega el equipo transversal. Ver sección 7 de `v6/vision-equipo-transversal-v6.md`.
 - Se pidieron gráficos interactivos. Slide 5 del modelo operativo: recorrido guiado de 8 pasos con personas y tooltip (el usuario lo itera con botones o clic por paso; empieza en el paso 1).
 - El Orbe se retiró de la presentación del modelo operativo; el equipo transversal es el dueño de las actividades de IA.
+
+## Modelo por casos (v6, 30 nov 2026)
+- Se pidió llevar toda la presentación del modelo operativo al enfoque guiado e interactivo "por casos". Ahora son 10 slides: portada, el modelo, índice de casos, cinco casos con recorrido guiado (equipos de desarrollo, solución de IA, gobierno de IA, adopción interna, mercado), qué gana cada parte y qué falta definir.
+- Supuesto de Claude: "toda la presentación" = el modelo operativo (`modelo-operativo-v6.html`), no el deck IA Tech.
