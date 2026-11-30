@@ -475,3 +475,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Sección Arquitectura agéntica como servicio (v6, 30 nov 2026)
 - Se agregaron la portada de sección y "Cómo lo hacemos" (ahora 17 slides).
+
+- Beneficio adicional de arquitectura agéntica como servicio: conocer al cliente de forma estratégica e identificar servicios proactivamente.

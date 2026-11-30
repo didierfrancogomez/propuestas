@@ -165,3 +165,5 @@ Quedan fuera de la slide, para una versión posterior: personas y decisores, est
 ## 21. Sección: arquitectura agéntica como servicio [Didier]
 
 Objetivo: un servicio a ofrecer. Cómo: personas certificadas en áreas de conocimiento de IA puestas a disposición de los clientes en las fases de definición de arquitectura, refinamiento de diseño, toma de decisiones estratégicas, etc. Beneficio: los clientes empiezan a reconocernos como expertos técnicos. Son las slides 16 (portada de sección) y 17 del modelo operativo. Por definir: alcance, modalidad, precio y qué certificaciones.
+
+**Beneficio adicional (Didier):** al estar en las fases de decisión, conocemos al cliente desde un enfoque estratégico, entendemos hacia dónde se mueve e identificamos proactivamente servicios para ofrecerle. Se suma al beneficio de ser reconocidos como expertos técnicos (slide 17).
