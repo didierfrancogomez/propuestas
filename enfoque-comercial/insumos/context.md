@@ -430,3 +430,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Primera interacción (v6, 30 nov 2026)
 - La slide 2 del modelo operativo ahora es un recorrido guiado: comercial (expectativa) ⇄ equipo transversal ⇄ operaciones (lo que se requiere), hacia un equilibrio. Reemplaza la slide estática "El modelo".
+
+## Propósitos del equipo (v6, 30 nov 2026)
+- La slide 3 del modelo operativo ahora presenta seis propósitos (cuatro de Didier, con el 1 y el 5 fusionados, más gobierno de IA y mercado y conocimiento). Reemplaza al índice de casos. Detalle en `v6/vision-equipo-transversal-v6.md`, sección 10.

@@ -109,6 +109,7 @@ CASES[5] = tour([
  note="Caso propuesto por el equipo; las actividades concretas están por definir.")
 
 TOUR_CSS = r'''
+.pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
 .tour{margin-top:.2cqw}
 .tr-row{display:grid;align-items:stretch}
 .tr-z{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1.2cqw;padding:1.3cqw 1.2cqw 1.1cqw;text-align:center;opacity:.5;transition:all .45s;display:flex;flex-direction:column;align-items:center}
@@ -193,18 +194,16 @@ INTRO = tour([
  note="Primera interacción propuesta por el equipo, en construcción.")
 B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equilibrio</em>", INTRO))
 
-B.append(slide("Los casos", "El equipo transversal en <em>cinco casos</em>",
-f'''    <div class="row c3">
-      <div class="card win r" style="--d:.5s"><div class="t">Caso 1 · Equipos de desarrollo</div><h3>Un cliente pide un equipo</h3><p>Equipos pequeños de roles mixtos, con un harness del equipo transversal.</p></div>
-      <div class="card hot r" style="--d:.8s"><div class="t">Caso 2 · IA como solución</div><h3>Un cliente pide una solución de IA</h3><p>Una solución agéntica, y el conocimiento de cómo se hizo queda para reutilizarse.</p></div>
-      <div class="card hot r" style="--d:1.1s"><div class="t">Caso 3 · Gobierno de IA</div><h3>Un cliente no sabe gobernar la IA</h3><p>Un modelo de gobierno, capacitación y dojos en el cliente.</p></div>
+B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
+f'''    <div class="row c3 pr" style="gap:1.3cqw">
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Casos 1 y 2</p></div>
+      <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Propuestas</div><h3>Propuestas que convencen</h3><p>Junto con comercial, entrega propuestas técnicas que captan la atención de los clientes.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
+      <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Caso 4</p></div>
+      <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Casos 3 y 4</p></div>
+      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Conocimiento</div><h3>Mercado y conocimiento que se reutiliza</h3><p>Entiende lo que pide el mercado y convierte lo implementado en conocimiento propio.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
     </div>
-    <div class="row c2 r" style="--d:1.5s;margin-top:1.6cqw">
-      <div class="card win"><div class="t">Caso 4 · Hacia adentro</div><h3>Nuestros equipos adoptan la IA</h3><p>Lineamientos por rol, adopción, capacitación y ajuste de roles.</p></div>
-      <div class="card win"><div class="t">Caso 5 · Hacia afuera</div><h3>El mercado pide un servicio nuevo</h3><p>Entender el mercado, preparar a la compañía y apoyar a comercial.</p></div>
-    </div>
-    <p class="line r" style="--d:2s">Cada caso es <em>un recorrido guiado</em> con las personas y los pasos.</p>
-    <p class="fine r" style="--d:2.3s">Los casos son una propuesta para validar. {H}</p>'''))
+    <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) se suman a los planteados inicialmente; cada uno se ve en los casos que siguen. {H}</p>'''))
 
 B.append(slide("Caso 1 · Equipos de desarrollo con IA", "Del cliente a la operación, <em>paso a paso</em>", CASES[1]))
 B.append(slide("Caso 2 · IA como solución", "Un cliente pide <em>una solución de IA</em>", CASES[2]))

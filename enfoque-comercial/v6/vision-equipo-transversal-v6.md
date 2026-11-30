@@ -101,3 +101,16 @@ Los textos de las slides anteriores por enfoque (A, B, C y los dos usos) ya no e
 ## 9. La primera interacción [Didier]
 
 Entre comercial, operaciones y el equipo transversal, que apoya ambos mundos: une la expectativa comercial con la operación y con lo que se requiere para lograr un equilibrio. Es la slide 2 del modelo operativo (recorrido de 6 pasos): comercial trae la expectativa, operaciones sabe lo que se requiere, el equipo transversal escucha a ambos, los une, se logra el equilibrio y cada interacción deja ganancia.
+
+## 10. Propósitos del equipo [Didier, sintetizados por Claude]
+
+Didier planteó cinco ("es capaz de..."). Se fusionaron los que se solapaban y se agregaron dos. Es la slide 3 del modelo operativo.
+
+| # | Nombre | Qué incluye | Origen |
+|---|---|---|---|
+| 1 | Una operación ligera y competitiva | Reorientar el modelo de servicios de IA y llevar a Tech and Solve los modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente | Didier (1 y 5 fusionados) |
+| 2 | Referente en inteligencia artificial | Modelo de madurez que haga destacar a Tech por su experticia en IA | Didier (2) |
+| 3 | Propuestas que convencen | Propuestas técnicas junto con comercial que captan la atención de los clientes | Didier (3) |
+| 4 | Productividad y talento | Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas | Didier (4) |
+| 5 | Gobierno de IA y buenas prácticas | Uso con criterio de la IA en Tech and Solve y en clientes que no saben gobernarla | Agregado por Claude, de lo que Didier dijo antes |
+| 6 | Mercado y conocimiento que se reutiliza | Entender lo que pide el mercado y convertir lo implementado en conocimiento propio | Agregado por Claude, de lo que Didier dijo antes |
