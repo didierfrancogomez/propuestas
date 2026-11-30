@@ -29,7 +29,7 @@ TOUR = f'''    <svg width="0" height="0" style="position:absolute"><defs>
         <div class="tr-z" data-z="3"><div class="tr-p">{person("op")}{person("op")}</div><b>Operación</b><small>Opera la solución entregada</small></div>
       </div>
       <div class="tr-bw"><div class="tr-bub" id="trb"><span class="tr-ptr" id="trp"></span><h4 id="trt"></h4><p id="trx"></p></div></div>
-      <div class="tr-nav"><button id="trv" aria-label="Paso anterior">&#8249;</button><span id="trd"></span><button id="trn" aria-label="Paso siguiente">&#8250;</button><em id="trh">Recorrido automático · toca un paso para seguirlo a tu ritmo</em></div>
+      <div class="tr-nav"><button id="trv" aria-label="Paso anterior">&#8249;</button><span id="trd"></span><button id="trn" aria-label="Paso siguiente">&#8250;</button><em id="trh">Avanza tú: usa las flechas o toca un paso</em></div>
     </div>
     <p class="fine r" style="--d:1.2s">Recorrido propuesto por el equipo, en construcción. {H}</p>'''
 TOUR_CSS = r'''
@@ -92,8 +92,8 @@ document.getElementById('trv').onclick=function(e){e.stopPropagation();auto=fals
 root.addEventListener('click',function(e){e.stopPropagation()});
 var wasOn=false;
 setInterval(function(){var on=sec.classList.contains('active');
-  if(on&&!wasOn){auto=true;go(0)}else if(on&&auto){go(cur+1)}else if(!on&&wasOn){go(0)}
-  wasOn=on},4800);
+  if(on&&!wasOn){go(0)}else if(!on&&wasOn){go(0)}
+  wasOn=on},300);
 setTimeout(function(){go(0)},300);
 })();
 </script>

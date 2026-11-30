@@ -421,5 +421,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 ## Primer alcance y flujo de trabajo (v6, 30 nov 2026)
 - Se trabaja sobre v6 y se hace commit y push por cada iteración para poder devolverse. Repo `didierfrancogomez/propuestas`, rama `main`; solo se versiona `enfoque-comercial/`.
 - Primer alcance: reconformar los equipos de desarrollo con IA: equipos pequeños de roles mixtos más un harness que entrega el equipo transversal. Ver sección 7 de `v6/vision-equipo-transversal-v6.md`.
-- Se pidieron gráficos interactivos. Slide 5 del modelo operativo: recorrido guiado de 8 pasos con personas y tooltip (avanza solo, con botones y clic por paso).
+- Se pidieron gráficos interactivos. Slide 5 del modelo operativo: recorrido guiado de 8 pasos con personas y tooltip (el usuario lo itera con botones o clic por paso; empieza en el paso 1).
 - El Orbe se retiró de la presentación del modelo operativo; el equipo transversal es el dueño de las actividades de IA.
