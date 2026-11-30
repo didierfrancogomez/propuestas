@@ -329,7 +329,7 @@ B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>do
 
 CASES["ck"] = tour([
  ("Cliente","Cada propuesta lo conoce un poco más",["cl"],[("Procesos y sistemas",2,2),("Contrato y restricciones",3,3)]),
- ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Perfil del cliente",3,3),("Consulta el RAG",6,7)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Perfil del cliente",3,3),("Consulta el RAG",6,7),("Alineada a sus restricciones",7,7)]),
  ("RAG interno","Conocimiento preparado del cliente",["db"],[("Historial de propuestas",4,7),("Lo entregado",4,7),("Lecciones",4,7)]),
  ("Operaciones","Implementa y aprende",["op","op"],[("Aporta lecciones",5,5)]),
 ],[
@@ -339,7 +339,7 @@ CASES["ck"] = tour([
  ("Queda preparado en el RAG interno","El historial de propuestas (qué se aceptó, qué se rechazó y por qué), lo que se le entregó (arquitectura y harness) y las lecciones de cada caso.",[1,2],2,[1]),
  ("Se mantiene al cierre de cada etapa","Al cerrar cada propuesta y cada proyecto se actualiza. Operaciones aporta lo que aprendió al implementar, y cada dato lleva su fecha.",[1,2,3],2,[1,2]),
  ("La próxima propuesta consulta el RAG","Pregunta qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya conocemos.",[1,2],1,[1]),
- ("Arranca más lejos","El equipo parte de lo que ya sabe de ese cliente y propone más rápido, a su medida.",[0,1],1,[0])],
+ ("Arranca más lejos","El equipo parte de lo que ya sabe de ese cliente y propone más rápido, a su medida y ya alineado a sus restricciones tecnológicas.",[0,1],1,[0])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 B.append(slide("Conocimiento del cliente", "Cada propuesta <em>deja al cliente conocido</em>", CASES["ck"]))
 
@@ -363,7 +363,7 @@ f'''    <div class="cg">
       <div class="ar r" style="--d:.9s">%%ARROW%%</div>
       <div class="card r" style="--d:1.1s"><div class="t">2 · Se ponen a disposición del cliente</div><h3>En las fases donde se decide</h3><ul class="sm"><li>Definición de arquitectura</li><li>Refinamiento de diseño</li><li>Toma de decisiones estratégicas</li><li>Y otras fases que el cliente necesite</li></ul></div>
       <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
-      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Beneficios</div><h3>Beneficios para Tech and Solve</h3><ul class="sm"><li>Nos reconocen como expertos técnicos</li><li>Conocemos al cliente desde un enfoque estratégico</li><li>Entendemos hacia dónde se mueve</li><li>Identificamos proactivamente servicios para ofrecerle</li></ul></div>
+      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Beneficios</div><h3>Beneficios para Tech and Solve</h3><ul class="sm"><li>Nos reconocen como expertos técnicos</li><li>Conocemos al cliente desde un enfoque estratégico</li><li>Entendemos hacia dónde se mueve</li><li>Identificamos proactivamente servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
     </div>
     <p class="line r" style="--d:2.4s;text-align:center">Ofrecer la capacidad nos hace <em>referente y nos abre nuevas oportunidades</em>.</p>
     <p class="fine r" style="--d:2.8s;text-align:center">Servicio propuesto por el equipo; su alcance, modalidad y precio están por definir. {H}</p>'''))
@@ -385,7 +385,7 @@ B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento a <em>
 
 CASES["ak"] = tour([
  ("Cliente","Cada servicio nos lo deja más conocido",["cl"],[("Contexto técnico",2,2),("Contexto de negocio",3,3),("Hacia dónde se mueve",4,4)]),
- ("Expertos certificados","Acompañan las decisiones del cliente",["tx","tx"],[("Perfil actualizado",5,5),("Consulta el RAG",7,7)]),
+ ("Expertos certificados","Acompañan las decisiones del cliente",["tx","tx"],[("Perfil actualizado",5,5),("Consulta el RAG",7,7),("Alineada a sus restricciones",7,7)]),
  ("RAG interno","Conocimiento preparado del cliente",["db"],[("Arquitectura y decisiones",5,7),("Estrategia y prioridades",5,7),("Lecciones",5,7)]),
  ("Comercial","Recibe lo que se aprende",["co","co"],[("Oportunidades",6,7)]),
 ],[
@@ -395,7 +395,7 @@ CASES["ak"] = tour([
  ("Entendemos hacia dónde se mueve","Al estar en las decisiones estratégicas, vemos sus prioridades y su rumbo, más allá del proyecto puntual.",[0,1],1,[0]),
  ("Queda preparado en el RAG interno","La arquitectura y las decisiones tomadas, su estrategia y prioridades, y las lecciones del servicio, cada dato con su fecha.",[1,2],2,[1]),
  ("Comercial recibe lo aprendido","Las oportunidades detectadas pasan a comercial, que ya conoce mejor al cliente.",[2,3],3,[2]),
- ("La próxima propuesta arranca más lejos","El equipo consulta el RAG y propone a la medida, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
+ ("La próxima propuesta arranca más lejos","El equipo consulta el RAG y propone a la medida. Las propuestas ya salen alineadas a las restricciones tecnológicas del cliente, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 B.append(slide("Servicio · Conocimiento del cliente", "Cada servicio <em>conoce más al cliente</em>", CASES["ak"]))
 

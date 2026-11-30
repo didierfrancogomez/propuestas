@@ -481,3 +481,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Slide 18 del modelo operativo: recorrido del servicio de arquitectura agéntica (ahora 18 slides).
 
 - Slide 19 (ahora 19 slides): conocimiento del cliente que deja cada servicio de arquitectura agéntica, análoga a la slide 15.
+
+- Beneficio: las próximas propuestas salen alineadas a las restricciones tecnológicas del cliente (slides 15, 17 y 19).
