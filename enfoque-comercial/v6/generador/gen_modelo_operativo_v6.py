@@ -141,6 +141,7 @@ TOUR_CSS = r'''
 .cg{display:grid;grid-template-columns:1fr 3.2cqw 1fr 3.2cqw 1fr;align-items:stretch}
 .cg .card{padding:1.1cqw 1.3cqw}.cg h3{font-size:1.4cqw;line-height:1.25;margin-bottom:.3cqw}.cg p{font-size:1.1cqw;line-height:1.4}
 .cg .ar{display:flex;align-items:center;justify-content:center;color:var(--c)}.cg .ar svg{width:100%}
+.sm li{font-size:1.05cqw;line-height:1.4;margin-bottom:.3cqw}
 .pf{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1cqw;margin-top:.3cqw}
 .pf b{display:block;font-size:1.05cqw;color:var(--c);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3cqw}
 .pf span{display:block;font-size:1.05cqw;line-height:1.35;margin-bottom:.25cqw}
@@ -324,23 +325,24 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
 
 B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
 
-B.append(slide("Catálogo de harness", "Cada harness <em>deja un catálogo por cliente</em>",
+B.append(slide("Conocimiento del cliente", "Cada propuesta <em>deja al cliente conocido</em>",
 f'''    <div class="cg">
-      <div class="card r" style="--d:.5s"><div class="t">1 · Se crea para un cliente</div><h3>Un harness a la medida</h3><p>Parte de un modelo base y se ajusta al caso, como el de Viva.</p></div>
+      <div class="card r" style="--d:.5s"><div class="t">1 · Propuesta comercial</div><h3>Se trabaja para un cliente</h3><p>El equipo transversal, con comercial, hace la preventa técnica.</p></div>
       <div class="ar r" style="--d:.9s">%%ARROW%%</div>
-      <div class="card win r" style="--d:1.1s"><div class="t">2 · Entra al catálogo</div><h3>Queda disponible</h3><p>Con el cliente al que sirvió y lo que se aprendió de él.</p></div>
+      <div class="card win r" style="--d:1.1s"><div class="t">2 · Conocimiento preparado</div><h3>Queda guardado y organizado</h3><p>Lo aprendido del cliente, listo para consultarse en el RAG interno.</p></div>
       <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
-      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Se reutiliza</div><h3>La próxima propuesta arranca más lejos</h3><p>El equipo parte de lo que ya funcionó, y no desde cero.</p></div>
+      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Se reutiliza</div><h3>La próxima propuesta arranca más lejos</h3><p>El equipo parte de lo que ya sabe de ese cliente.</p></div>
     </div>
     <div class="row c2 r" style="--d:2.2s;margin-top:1.4cqw">
-      <div class="card"><div class="t">Modelos de harness en el catálogo</div><div class="tr-cs" style="justify-content:flex-start;min-height:0;margin-top:.3cqw"><span class="tr-c on">Infraestructura en AWS</span><span class="tr-c on">Infraestructura en Azure</span><span class="tr-c on">Aplicación web · Next.js</span><span class="tr-c on">API · NestJS</span><span class="tr-c on">Integración cloud native</span><span class="tr-c on hl2">Híbrido · Fargate + serverless</span></div>
-        <p class="fine" style="margin-top:.8cqw;font-size:1.05cqw;line-height:1.4">Todo harness trae el contexto de la solución, metodología, buenas prácticas, herramientas y lenguajes, skills y ambiente local.</p></div>
-      <div class="card win"><div class="t">Perfil del cliente que se va aprendiendo</div>
+      <div class="card win"><div class="t">Qué queda preparado de cada cliente</div>
         <div class="pf"><div><b>Técnico</b><span>Restricciones tecnológicas</span><span>Estrategias de solución que prefiere</span><span>Tipos de solución que prefiere</span></div>
         <div><b>Comercial</b><span>Cómo le gusta que se presenten las propuestas</span></div>
         <div><b>Negocio</b><span>Dolores que tiene</span><span>Presiones de tiempo que maneja</span></div></div></div>
+      <div class="card"><div class="t">Y también lo que se le entregó</div>
+        <ul class="sm"><li>La arquitectura propuesta y sus alternativas</li><li>El harness creado para su solución</li><li>Las configuraciones y procesos de negocio que ya conocemos</li></ul>
+        <p class="fine" style="font-size:1.05cqw;line-height:1.4;margin-top:.6cqw">El harness pasa a un catálogo de modelos: AWS, Azure, Next.js, NestJS, integración cloud native e híbrido.</p></div>
     </div>
-    <p class="fine r" style="--d:2.8s">Los modelos son los primeros de un catálogo que crece; el perfil del cliente se alimenta del RAG interno. {H}</p>'''))
+    <p class="fine r" style="--d:2.8s">Lo que se guarda de cada cliente depende de lo que permita su contrato. {H}</p>'''))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]

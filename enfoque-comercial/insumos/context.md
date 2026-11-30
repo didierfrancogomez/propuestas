@@ -466,3 +466,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Catálogo de harness por cliente (v6, 30 nov 2026)
 - La slide 15 se reorganizó: el harness de cada cliente pasa a un catálogo con el perfil del cliente (técnico, comercial, negocio).
+
+## Conocimiento del cliente por propuesta (v6, 30 nov 2026)
+- La slide 15 ahora se centra en que cada propuesta comercial deja conocimiento preparado del cliente, que se reutiliza. Reemplaza el enfoque de catálogo de harness.
