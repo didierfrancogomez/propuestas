@@ -161,3 +161,7 @@ Slide 15 del modelo operativo: qué trae todo harness (contexto, metodología, b
 La slide 15 es ahora un recorrido de 7 pasos con cuatro zonas (cliente, equipo transversal, RAG interno, operaciones). Incluye: procesos de negocio y sistemas, contrato y restricciones, perfil (soluciones y estrategias preferidas, cómo presentar propuestas, dolores y presiones de tiempo), historial de propuestas (aceptó, rechazó y por qué), lo entregado (arquitectura y harness), lecciones, quién lo alimenta y cuándo, y cómo se consulta.
 
 Quedan fuera de la slide, para una versión posterior: personas y decisores, estándares y herramientas obligatorias del cliente como ítem propio, oportunidades detectadas y vigencia de cada dato (esta última aparece solo mencionada en el paso 5).
+
+## 21. Sección: arquitectura agéntica como servicio [Didier]
+
+Objetivo: un servicio a ofrecer. Cómo: personas certificadas en áreas de conocimiento de IA puestas a disposición de los clientes en las fases de definición de arquitectura, refinamiento de diseño, toma de decisiones estratégicas, etc. Beneficio: los clientes empiezan a reconocernos como expertos técnicos. Son las slides 16 (portada de sección) y 17 del modelo operativo. Por definir: alcance, modalidad, precio y qué certificaciones.

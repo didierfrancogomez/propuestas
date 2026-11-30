@@ -343,6 +343,31 @@ CASES["ck"] = tour([
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 B.append(slide("Conocimiento del cliente", "Cada propuesta <em>deja al cliente conocido</em>", CASES["ck"]))
 
+B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
+<section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
+  <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
+  <div class="grow" style="justify-content:center">
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Servicio</p>
+    <h1 class="r" style="--d:.6s;font-size:5.6cqw;line-height:1.3;font-weight:700;max-width:80cqw;margin-bottom:1.6cqw">Arquitectura agéntica <span class="hl">como servicio</span></h1>
+    <div class="bar2 r" style="--d:1s"></div>
+    <p class="sub r" style="--d:1.3s">Objetivo: un servicio a ofrecer</p>
+  </div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+</section>
+
+''')
+
+B.append(slide("Cómo lo hacemos", "Expertos certificados <em>para el cliente</em>",
+f'''    <div class="cg">
+      <div class="card win r" style="--d:.5s"><div class="t">1 · Personas certificadas</div><div class="tr-p" style="height:4.6cqw">{person("tx")}{person("tx")}{person("tx")}</div><h3>Certificadas en áreas de conocimiento de IA</h3></div>
+      <div class="ar r" style="--d:.9s">%%ARROW%%</div>
+      <div class="card r" style="--d:1.1s"><div class="t">2 · Se ponen a disposición del cliente</div><h3>En las fases donde se decide</h3><ul class="sm"><li>Definición de arquitectura</li><li>Refinamiento de diseño</li><li>Toma de decisiones estratégicas</li><li>Y otras fases que el cliente necesite</li></ul></div>
+      <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
+      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Beneficio</div><h3>Nos reconocen como expertos técnicos</h3><p>Los clientes empiezan a vernos así al contar con esta capacidad.</p></div>
+    </div>
+    <p class="line r" style="--d:2.4s;text-align:center">Ofrecer la capacidad <em>nos posiciona como referente</em> en IA.</p>
+    <p class="fine r" style="--d:2.8s;text-align:center">Servicio propuesto por el equipo; su alcance, modalidad y precio están por definir. {H}</p>'''))
+
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
 a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")

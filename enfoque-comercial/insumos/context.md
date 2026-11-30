@@ -472,3 +472,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Recorrido de conocimiento del cliente (v6, 30 nov 2026)
 - La slide 15 pasó a recorrido interactivo de 7 pasos sobre el conocimiento que deja cada propuesta, con RAG interno y mantenimiento al cierre de cada etapa. Ver sección 20 de `v6/vision-equipo-transversal-v6.md`.
+
+## Sección Arquitectura agéntica como servicio (v6, 30 nov 2026)
+- Se agregaron la portada de sección y "Cómo lo hacemos" (ahora 17 slides).
