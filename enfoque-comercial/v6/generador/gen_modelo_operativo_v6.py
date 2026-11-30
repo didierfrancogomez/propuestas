@@ -93,17 +93,18 @@ CASES[4] = tour([
  ("Se ajustan roles y conocimientos","Con lo que aprende, ajusta la definición de los roles y lo que cada uno debe saber para ofrecer servicios con IA.",[0,1],1,[0])])
 
 CASES[5] = tour([
- ("Mercado y clientes","Empiezan a pedir servicios con IA",["cl","cl","cl"],[]),
- ("Equipo transversal","Entiende, proyecta y prepara",["tx","tx"],[("Nueva iniciativa de negocio",3,6)]),
- ("Compañía","Se prepara para ofrecerlo",["dv","dv","dv"],[("Certificaciones",4,6),("Capacitaciones internas",4,6)]),
- ("Comercial","Ofrece el nuevo servicio",["co","co"],[("Servicio en oferta",5,6)]),
+ ("Clientes","Su conocimiento alimenta al equipo",["cl","cl","cl"],[("Conocimiento del cliente",1,7)]),
+ ("Equipo transversal","Aprende de los clientes y detecta servicios",["tx","tx"],[("Servicio identificado",3,7),("Iniciativa de negocio",4,7)]),
+ ("Compañía","Se prepara para ofrecerlo",["dv","dv","dv"],[("Certificaciones",5,7),("Capacitaciones internas",5,7)]),
+ ("Comercial","Ofrece el nuevo servicio",["co","co"],[("Servicio en oferta",6,7)]),
 ],[
- ("El mercado pide algo nuevo","Los clientes y el mercado empiezan a necesitar un servicio con IA.",[0],0,[]),
- ("Se entiende lo que necesitan","El equipo transversal conoce las necesidades tecnológicas de los clientes para identificar posibles propuestas comerciales.",[0,1],1,[0]),
- ("Se proyecta una nueva iniciativa","Una iniciativa de negocio para vender a los clientes ese servicio.",[1],1,[]),
- ("Se prepara a la compañía","Certificaciones y capacitaciones internas para poder ofrecerlo con respaldo.",[1,2],2,[1]),
+ ("Los clientes comparten lo que viven","Sus proyectos, sus necesidades tecnológicas y cómo trabajan hoy.",[0],0,[]),
+ ("El equipo se alimenta de ese conocimiento","Lo que aprende de los clientes, junto con comercial y operaciones, es su materia prima.",[0,1],1,[0]),
+ ("Identifica un servicio de forma proactiva","Detecta qué servicio con IA podría necesitar un cliente antes de que lo pida.",[1],1,[]),
+ ("Proyecta la iniciativa de negocio","Cómo sería el servicio, para quién y qué lo hace competitivo.",[1],1,[]),
+ ("Prepara a la compañía","Certificaciones y capacitaciones internas para poder ofrecerlo con respaldo.",[1,2],2,[1]),
  ("Comercial lo ofrece","Con el servicio listo, comercial lo lleva a los clientes y el equipo transversal apoya la propuesta técnica.",[1,3],3,[2]),
- ("Nace una propuesta concreta","Cuando un cliente lo pide, se sigue el recorrido de los casos 1 y 2.",[0,3],0,[2])],
+ ("Nace una propuesta concreta","Si el cliente se interesa, se sigue el recorrido de los casos 1 y 2.",[0,3],0,[2])],
  note="Caso propuesto por el equipo; las actividades concretas están por definir.")
 
 TOUR_CSS = r'''
@@ -216,7 +217,7 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:1.0s"><div class="t">3 · Propuestas</div><h3>Propuestas que convencen</h3><p>Junto con comercial, entrega propuestas técnicas que captan la atención de los clientes.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
       <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Caso 4</p></div>
       <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Casos 3 y 4</p></div>
-      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Conocimiento</div><h3>Mercado y conocimiento que se reutiliza</h3><p>Entiende lo que pide el mercado y convierte lo implementado en conocimiento propio.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
+      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Se alimenta del conocimiento de los clientes para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
     </div>
     <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) se suman a los planteados inicialmente; cada uno se ve en los casos que siguen. {H}</p>'''))
 
@@ -235,13 +236,13 @@ B.append(slide("Caso 1 · Equipos de desarrollo con IA", "Del cliente a la opera
 B.append(slide("Caso 2 · IA como solución", "Un cliente pide <em>una solución de IA</em>", CASES[2]))
 B.append(slide("Caso 3 · Gobierno de IA", "Un cliente no sabe <em>cómo gobernar la IA</em>", CASES[3]))
 B.append(slide("Caso 4 · Hacia adentro", "Nuestros equipos <em>adoptan la IA</em>", CASES[4]))
-B.append(slide("Caso 5 · Hacia afuera", "El mercado <em>pide un servicio nuevo</em>", CASES[5]))
+B.append(slide("Caso 5 · Hacia afuera", "Un servicio nuevo, <em>antes de que lo pidan</em>", CASES[5]))
 
 B.append(slide("Qué gana cada parte", "Cada interacción <em>deja ganancia a las dos partes</em>",
 f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Interacción</th><th>Qué gana la otra parte</th><th>Qué gana el equipo transversal</th></tr></thead>
       <tbody>
-        <tr><td>Con comercial</td><td>Oportunidades identificadas, propuestas técnicas más sólidas y propuestas comerciales más rápidas.</td><td>Ve las necesidades reales del mercado y de los clientes, y su conocimiento se enriquece.</td></tr>
+        <tr><td>Con comercial</td><td>Servicios identificados de forma proactiva, propuestas técnicas más sólidas y propuestas comerciales más rápidas.</td><td>Ve las necesidades reales del mercado y de los clientes, y su conocimiento se enriquece.</td></tr>
         <tr><td>Con operaciones</td><td>Uso ordenado de la IA, roles claros, equipos capacitados e implementaciones reutilizables.</td><td>Ve lo que pasa en los proyectos: casos reales para capacitar y conocimiento sobre cómo se hace.</td></tr>
         <tr class="us"><td>Para la compañía</td><td colspan="2">Un costo competitivo con equipos compactos, conocimiento propio sobre soluciones agénticas y margen reinvertido en nuevos servicios.</td></tr>
       </tbody>

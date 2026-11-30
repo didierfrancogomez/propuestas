@@ -439,3 +439,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Dojos y harness por caso de negocio (v6, 30 nov 2026)
 - Nueva slide 4 del modelo operativo (ahora 11 slides): dojos según los propósitos y catálogo de harness por caso (AWS, Azure, Next.js, NestJS, integración cloud native), cada uno con harness base más skills. La fila "Catálogo" de "Qué falta definir" ahora incluye harness y skills.
+
+## Servicios proactivos (v6, 30 nov 2026)
+- El equipo transversal se alimenta del conocimiento de los clientes y puede identificar servicios a vender de forma proactiva. El caso 5 pasó de reactivo ("el mercado pide") a proactivo ("antes de que lo pidan"); el propósito 6 pasó a "Oportunidades y conocimiento que se reutiliza".
