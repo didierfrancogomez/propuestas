@@ -433,3 +433,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Propósitos del equipo (v6, 30 nov 2026)
 - La slide 3 del modelo operativo ahora presenta seis propósitos (cuatro de Didier, con el 1 y el 5 fusionados, más gobierno de IA y mercado y conocimiento). Reemplaza al índice de casos. Detalle en `v6/vision-equipo-transversal-v6.md`, sección 10.
+
+## Corrección: el equipo de implementación es de operaciones (v6, 30 nov 2026)
+- En los casos 1 y 2 del modelo operativo ya no hay una zona "Equipo de implementación" separada de "Operaciones": el equipo que implementa es parte de operaciones. Se aclara qué le entrega el equipo transversal a operaciones: diseño de solución, harness, inducción y claridad de alcance (qué se vendió y qué no), más la revisión de adopción y gaps.

@@ -28,7 +28,7 @@ def tour(zones, steps, note="Caso propuesto por el equipo, en construcción."):
         if k: cols.append("3.6cqw"); z.append(f'<div class="tr-a" data-g="{k-1}">{ARR}</div>')
         cols.append("1fr")
         pe = "".join(person(c, c == "mx") for c in ppl)
-        ch = "".join(f'<span class="tr-c" data-f="{f}" data-t="{t}">{x}</span>' for x, f, t in chips)
+        ch = "".join(f'<span class="tr-c{" tr-cap" if x.endswith(":") else ""}" data-f="{f}" data-t="{t}">{x}</span>' for x, f, t in chips)
         z.append(f'<div class="tr-z" data-z="{k}"><div class="tr-p">{pe}</div><b>{lab}</b><small>{small}</small><div class="tr-cs">{ch}</div></div>')
     data = _html.escape(json.dumps([list(s) for s in steps], ensure_ascii=False), quote=True)
     d = DEFS if _first[0] else ""; _first[0] = False
@@ -43,32 +43,30 @@ def ZP(*a): return list(a)
 CASES = {}
 CASES[1] = tour([
  ("Cliente","Necesita un nuevo modelo de desarrollo o una solución",["cl"],[]),
- ("Comercial + equipo transversal","Identifican la necesidad y arman la propuesta",["tx","tx","co"],[("Alcance · Tiempo · Costo",3,3)]),
- ("Equipo de implementación","Pocas personas con roles mixtos, en lugar de un equipo grande por rol",["mx","mx","mx"],[("Arquitectura",4,8),("Harness",4,8),("Inducción",4,8),("Alcance claro",5,8)]),
- ("Operación","Opera la solución entregada",["op","op"],[]),
+ ("Comercial + equipo transversal","Identifican la necesidad, arman la propuesta y preparan a operaciones",["tx","tx","co"],[("Alcance · Tiempo · Costo",3,3),("Revisa adopción y gaps",7,7)]),
+ ("Operaciones","El equipo de implementación: pocas personas con roles mixtos",["mx","mx","mx"],[("Recibe del equipo transversal:",4,8),("Diseño de solución",4,8),("Harness",4,8),("Inducción",4,8),("Alcance claro: qué se vendió y qué no",5,8)]),
 ],[
  ("El cliente tiene una necesidad","Un nuevo modelo de desarrollo, o una solución que está pidiendo.",[0],0,[]),
  ("El equipo transversal la identifica","Junto con el comercial que lleva la cuenta, entiende lo que el cliente necesita.",[0,1],1,[0]),
  ("Propuesta de alcance, tiempo y costo","Se la presentan al cliente, con el equipo y los conocimientos necesarios para implementarla.",[0,1],1,[0]),
- ("Insumos para el equipo que implementa","La arquitectura y el diseño de solución ya hechos para la propuesta, un harness para implementar sobre ese diseño y una breve inducción para usarlo bien.",[1,2],2,[1]),
- ("Claridad sobre el alcance","Entrega el diseño técnico de la solución y aclara qué se vendió y qué no se vendió.",[1,2],2,[1]),
- ("Un equipo pequeño implementa","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]),
+ ("Operaciones recibe el paquete","El equipo transversal le entrega el diseño de solución ya hecho para la propuesta, un harness para implementar sobre ese diseño y una breve inducción para usarlo bien.",[1,2],2,[1]),
+ ("Y la claridad sobre el alcance","Le entrega también el diseño técnico y le aclara qué se vendió y qué no se vendió.",[1,2],2,[1]),
+ ("Operaciones implementa con un equipo pequeño","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]),
  ("Se revisa la adopción del harness","El equipo transversal verifica que se use bien e identifica gaps de conocimiento en su uso.",[1,2],2,[1]),
- ("Entrega a operación","Con el diseño técnico y el alcance claros, la operación recibe la solución para operarla.",[2,3],3,[2])])
+ ("La solución pasa a operarse","Con el diseño técnico y el alcance claros, operaciones opera la solución.",[2],2,[])])
 
 CASES[2] = tour([
  ("Cliente","Quiere una solución de IA para un motivo de negocio",["cl"],[]),
- ("Comercial + equipo transversal","Entienden el caso y proponen la solución",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Propuesta",3,3),("Conocimiento reutilizable",6,7)]),
- ("Equipo de implementación","Implementa la solución agéntica con roles mixtos",["mx","mx","mx"],[("Arquitectura",4,7),("Harness",4,7),("Solución agéntica",5,7)]),
- ("Operación","Opera la solución",["op","op"],[]),
+ ("Comercial + equipo transversal","Entienden el caso, proponen la solución y preparan a operaciones",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Propuesta",3,3),("Conocimiento reutilizable",6,7)]),
+ ("Operaciones","El equipo de implementación: pocas personas con roles mixtos",["mx","mx","mx"],[("Recibe del equipo transversal:",4,7),("Diseño de solución",4,7),("Harness",4,7),("Inducción",4,7),("Solución agéntica",5,7)]),
 ],[
  ("El cliente quiere una solución de IA","Un sistema basado en inteligencia artificial para un motivo de negocio que ellos tienen.",[0],0,[]),
  ("Se entiende el caso y lo que ya sabemos","El equipo transversal y comercial entienden el caso, y revisan qué arquitecturas y herramientas ya conocemos para algo parecido.",[0,1],1,[0]),
  ("Propuesta de la solución","Alcance, tiempo y costo, con la arquitectura propuesta y el equipo y los conocimientos necesarios.",[0,1],1,[0]),
- ("Insumos para el equipo","El diseño de solución, un harness y una breve inducción para implementar sobre esa arquitectura.",[1,2],2,[1]),
- ("Se implementa la solución agéntica","El equipo pequeño de roles mixtos la lleva a producción en el cliente.",[2],2,[]),
+ ("Operaciones recibe el paquete","El diseño de solución, un harness y una breve inducción para implementar sobre esa arquitectura.",[1,2],2,[1]),
+ ("Operaciones implementa la solución agéntica","Un equipo pequeño de roles mixtos la lleva a producción en el cliente.",[2],2,[]),
  ("Se captura cómo se hizo","Se documentan la arquitectura, las herramientas y las decisiones: queda como conocimiento de Tech and Solve.",[1,2],1,[1]),
- ("Entrega a operación","La operación recibe la solución, y lo aprendido queda listo para reutilizarse con otros clientes.",[1,2,3],3,[1,2])])
+ ("La solución pasa a operarse","Operaciones la opera, y lo aprendido queda listo para reutilizarse con otros clientes.",[1,2],2,[1])])
 
 CASES[3] = tour([
  ("Cliente","Desarrolla con IA sin un modelo de gobierno",["cl","cl"],[]),
@@ -122,6 +120,7 @@ TOUR_CSS = r'''
 .tr-a svg{width:100%}.tr-a.on{opacity:1}
 .tr-c{margin-top:.1cqw;font-size:.9cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
 .tr-c.on{opacity:1;transform:none}
+.tr-cap{width:100%;text-align:center;border:0!important;background:none!important;color:var(--mut)!important;font-weight:500;padding:0}
 .tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
 .tr-bw{position:relative;height:10cqw;margin-top:1.2cqw}
 .tr-bub{position:absolute;top:.9cqw;width:36cqw;background:rgba(34,208,255,.14);border:1px solid var(--c);border-radius:1cqw;padding:1cqw 1.3cqw;transition:left .5s cubic-bezier(.4,0,.2,1)}

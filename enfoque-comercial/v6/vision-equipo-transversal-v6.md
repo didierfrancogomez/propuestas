@@ -78,11 +78,11 @@ Pasar de equipos grandes (como en la presentación IA Tech) a equipos pequeños 
 1. El cliente tiene una necesidad: un nuevo modelo de desarrollo o una solución.
 2. El equipo transversal la identifica, junto con el comercial de la cuenta.
 3. Propuesta de alcance, tiempo y costo al cliente, con el equipo y los conocimientos necesarios.
-4. Insumos al equipo que implementa: arquitectura y diseño de solución ya hechos para la propuesta, harness e inducción breve.
+4. Operaciones recibe del equipo transversal un paquete de arranque: diseño de solución (arquitectura) ya hecho para la propuesta, harness e inducción breve.
 5. Diseño técnico y claridad sobre qué se vendió y qué no.
-6. Un equipo pequeño de roles mixtos implementa con el harness.
+6. Operaciones implementa con un equipo pequeño de roles mixtos y el harness (el equipo de implementación es parte de operaciones).
 7. El equipo transversal revisa la adopción del harness e identifica gaps de conocimiento.
-8. Entrega a operación.
+8. La solución pasa a operarse.
 
 Pedido de formato: gráficos orientados a la interacción (personas, recorrido guiado con tooltips) para mostrar todo en una sola slide.
 
