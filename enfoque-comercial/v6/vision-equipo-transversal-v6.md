@@ -209,3 +209,7 @@ Los cinco casos genéricos y la slide "Qué hace el equipo" se absorbieron en se
 15-17. **Gobierno y adopción de la IA:** portada, gobierno en clientes (antes caso 3), adopción en nuestros equipos (antes caso 4).
 18-20. **Conocimiento del cliente:** portada, por propuesta, por servicio (absorbe el caso 5).
 21-22. Qué gana cada parte y qué falta definir (fila "Casos" pasó a "Secciones").
+
+## 28. Propósitos reordenados (slide 3) [Didier + Claude]
+
+Quedaron cinco, en el orden de las secciones del deck: 1 operación ligera y con talento (fusiona operación ligera y productividad y talento), 2 referente en IA, 3 gobierno de IA y buenas prácticas, 4 oportunidades y conocimiento que se reutiliza, 5 dueño de la preventa técnica (atraviesa todo, por eso va al final). Se quitó el pie sobre adiciones propuestas.

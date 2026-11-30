@@ -496,3 +496,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Reestructura por secciones (v6, 30 nov 2026)
 - Se eliminaron los casos genéricos 1, 2 y 5 y la slide "Qué hace el equipo" como bloque inicial; el deck son cuatro secciones con ejemplos reales (22 slides). Ver sección 27 de `v6/vision-equipo-transversal-v6.md`.
+
+- Slide 3: propósitos fusionados a cinco y ordenados según las secciones (sección 28 de `v6/vision-equipo-transversal-v6.md`).

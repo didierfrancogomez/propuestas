@@ -251,14 +251,15 @@ B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equil
 
 B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y con talento</h3><p>Reorienta los servicios de IA con equipos más pequeños y costo eficientes, y mejora la capacidad de las personas con servicios de uso interno.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
-      <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Dojos y harness, y adopción interna</p></div>
-      <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Sección Gobierno y adopción de IA</p></div>
-      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Sección Gobierno y adopción de IA</p></div>
     </div>
-    <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) son adiciones propuestas; cada uno se desarrolla en las secciones que siguen. {H}</p>'''))
+    <div class="row c2 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
+      <div class="card win " style="--d:1.3s"><div class="t">4 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
+      <div class="card win " style="--d:1.6s"><div class="t">5 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
+    </div>
+    <p class="fine r" style="--d:2.2s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
 
 B.append(slide("Qué hace el equipo", "Dojos y harness: <em>lo que el equipo entrega</em>",
 f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap:1.6cqw">
