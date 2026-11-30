@@ -488,3 +488,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Sección de arquitectura agéntica reorganizada y ejemplo SURA (v6, 30 nov 2026)
 - Ahora son 21 slides. Se quitaron los pasos repetidos entre el recorrido del servicio y el de conocimiento, se separó qué recibe el cliente de qué gana Tech and Solve, se agregó el ejemplo SURA y una slide de definiciones pendientes. La portada pasó a dos objetivos.
+
+## Auditoría y correcciones (v6, 30 nov 2026)
+- Ver sección 25 de `v6/vision-equipo-transversal-v6.md`. Deck de 23 slides; costo de referencia $55,2 M vs $37,3 M mensual (tarifas por validar).

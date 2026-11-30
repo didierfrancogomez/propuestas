@@ -185,3 +185,12 @@ Slide 19, análoga a la 15: cada servicio presta conocimiento del cliente, y los
 La sección (slides 16 a 21) quedó así: portada con dos objetivos (reconocidos como expertos técnicos, de proveedor a asesor estratégico); cómo lo hacemos, con qué recibe el cliente y qué gana Tech and Solve; recorrido del servicio hasta la decisión del cliente; ejemplo SURA; conocimiento que deja cada servicio; qué falta definir.
 
 **Ejemplo SURA [Didier]:** se empezó con una consultoría en arquitectura agéntica para un nuevo sistema de procesamiento de solicitudes de autorización con agentes que toman decisiones para agilizar la atención. Después el cliente pidió apoyar la ejecución, con implementación y arquitectura transversal entre todas las soluciones implicadas. Contexto leído de `SURA/` (notas de arquitectura de gestores, torre de control y arquitectura transversal); no se usaron cifras del cliente. El paso 2 y 3 del ejemplo resumen lo que hay en esas notas y se marcan como hipótesis a revisar.
+
+## 25. Auditoría del deck y correcciones [Claude]
+
+Se auditaron las slides (desbordes por paso y coherencia de contenido) y se corrigió todo:
+- Slide 13 alineada con el ejemplo de Viva (2 personas) y con costo mensual de referencia: $55,2 M del equipo de cinco roles frente a $37,3 M con arquitecto y QA con IA (32 % menos). Sale del ejercicio de costos del deck de IA (`presentacion-ia-tech-v6.html`); las tarifas siguen por validar y asumen tarifa = costo.
+- Ejemplo SURA: la zona pasó a "Operaciones · ejecución". Etiquetas de evidencia: Viva y SURA van como Observado más Hipótesis; las tarifas, Por validar.
+- Teclado: en las slides con recorrido, las flechas avanzan pasos y al terminar pasan a la siguiente slide.
+- Portada y slide 3 actualizadas; slide 4 con el harness híbrido; el caso 1 apunta al ejemplo de Viva.
+- Estructura: nueva slide "Qué falta definir · Reconformación"; el conocimiento del cliente pasó a su propia sección (portada + propuesta + servicio) con títulos unificados. El deck tiene 23 slides.

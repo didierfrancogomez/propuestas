@@ -6,6 +6,10 @@ src = open(os.path.join(here, "gen_v6.py"), encoding="utf-8").read()
 LOGO = '<img class="logo" src="%%LOGO%%" alt="Tech and Solve">'
 V='<span class="ev v">Verificado</span>'; O='<span class="ev o">Observado</span>'
 H='<span class="ev h">Hipótesis</span>'; P='<span class="ev p">Por validar</span>'
+# Costos de referencia del ejercicio de costos del deck de IA (tarifas por validar)
+_R5 = 14717426 + 10331512 + 13462814 + 9232591 + 7425729
+_R2 = 23000000 + 13000000 + 2 * 200 * 3170
+_m = lambda v: "$" + f"{v/1e6:.1f}".replace(".", ",") + " M"
 def slide(k, title, body):
     return f'<section class="s">\n  {LOGO}\n  <p class="k r">{k}</p>\n  <h2 class="r" style="--d:.15s">{title}</h2>\n  <div class="grow">\n{body}\n  </div>\n</section>\n\n'
 
@@ -21,7 +25,7 @@ DEFS = '''    <svg width="0" height="0" style="position:absolute"><defs>
     </defs></svg>
 '''
 _first = [True]
-def tour(zones, steps, note="Caso propuesto por el equipo, en construcción."):
+def tour(zones, steps, note="Caso propuesto por el equipo, en construcción.", tags=None):
     """zones: (label, small, [personas 'cls' o 'mx'], [(chip, desde, hasta)], ...) ; steps: (titulo, texto, [zonas activas], zona del tooltip, [flechas activas])"""
     cols = []; z = []
     for k, (lab, small, ppl, chips) in enumerate(zones):
@@ -40,9 +44,9 @@ def tour(zones, steps, note="Caso propuesto por el equipo, en construcción."):
     return f'''{d}    <div class="tour" data-steps="{data}">
       <div class="tr-row" style="grid-template-columns:{" ".join(cols)}">{"".join(z)}</div>
       <div class="tr-bw"><div class="tr-bub"><span class="tr-ptr"></span><h4></h4><p></p></div></div>
-      <div class="tr-nav"><button class="tr-pv" aria-label="Paso anterior">&#8249;</button><span class="tr-d"></span><button class="tr-nx" aria-label="Paso siguiente">&#8250;</button><em>Avanza tú: usa las flechas o toca un paso</em></div>
+      <div class="tr-nav"><button class="tr-pv" aria-label="Paso anterior">&#8249;</button><span class="tr-d"></span><button class="tr-nx" aria-label="Paso siguiente">&#8250;</button><em>Avanza tú: flechas del teclado, botones o toca un paso</em></div>
     </div>
-    <p class="fine r" style="--d:1.2s">{note} {H}</p>'''
+    <p class="fine r" style="--d:1.2s">{note} {tags or H}</p>'''
 def ZP(*a): return list(a)
 
 CASES = {}
@@ -58,7 +62,8 @@ CASES[1] = tour([
  ("Y la claridad sobre el alcance","Le entrega también el diseño técnico y le aclara qué se vendió y qué no se vendió.",[1,2],2,[1]),
  ("Operaciones implementa con un equipo pequeño","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]),
  ("Se revisa la adopción del harness","El equipo transversal verifica que se use bien e identifica gaps de conocimiento en su uso.",[1,2],2,[1]),
- ("La solución pasa a operarse","Con el diseño técnico y el alcance claros, operaciones opera la solución.",[2],2,[])])
+ ("La solución pasa a operarse","Con el diseño técnico y el alcance claros, operaciones opera la solución.",[2],2,[])],
+ note="Caso propuesto por el equipo; un ejemplo real, el de Viva, está en la sección de reconformación de equipos.")
 
 CASES[2] = tour([
  ("Cliente","Quiere una solución de IA para un motivo de negocio",["cl"],[]),
@@ -119,7 +124,7 @@ CASES["ej"] = tour([
 ],[
  ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado, sin doble cobro.",[0],0,[]),
  ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura (dos servicios en AWS que identifican y cobran) y la propuesta técnica para el cliente.",[0,1],1,[0]),
- ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA.",[1,2],2,[1]),
+ ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA. Con las tarifas del ejercicio de costos: "+_m(_R5)+" al mes frente a "+_m(_R2)+".",[1,2],2,[1]),
  ("El cliente acepta la propuesta","Una vez la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
  ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
@@ -127,7 +132,7 @@ CASES["ej"] = tour([
  ("Implementa con menos preocupaciones","El software engineer y el QA se apoyan en el harness para iterar su solución.",[2],2,[]),
  ("El conocimiento alimenta el RAG interno","Todo lo aprendido del cliente en esta propuesta pasa al RAG interno del equipo transversal: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
  ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el RAG le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
- note="Ejemplo basado en schedule-payment de Viva; el equipo planteado es una propuesta del equipo.")
+ note="Caso real de Viva; el equipo y los costos son propuesta.", tags=O+" "+H+" "+P)
 
 TOUR_CSS = r'''
 .hx .card{padding:1.3cqw 1.5cqw}.hx .card h3{font-size:1.5cqw;margin-bottom:.5cqw}.hx li,.hx p{font-size:1.15cqw;line-height:1.4}.hx li{margin-bottom:.4cqw}
@@ -158,7 +163,7 @@ TOUR_CSS = r'''
 .pp{width:3.2cqw;height:auto;color:var(--l)}.pp.cl{color:var(--mut)}.pp.tx{color:var(--c)}.pp.co{color:#9B8CFF}.pp.op{color:var(--mut)}.pp.dv{color:var(--l)}.pp.mx{width:3.4cqw}
 .tr-a{display:flex;align-items:center;justify-content:center;color:var(--c);opacity:.18;transition:opacity .4s}
 .tr-a svg{width:100%}.tr-a.on{opacity:1}
-.tr-c{margin-top:.1cqw;font-size:.9cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
+.tr-c{margin-top:.1cqw;font-size:1cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
 .tr-c.on{opacity:1;transform:none}
 .pp.db{width:3.6cqw;color:var(--c)}
 .tr-ps{display:none;align-items:flex-end}.tr-ps.on{display:flex}.pp.gh{width:2.1cqw;color:var(--mut);opacity:.7}
@@ -205,7 +210,8 @@ var tours=[].slice.call(document.querySelectorAll('.tour')).map(function(root){
   root.querySelector('.tr-nx').onclick=function(e){e.stopPropagation();go(cur+1)};
   root.querySelector('.tr-pv').onclick=function(e){e.stopPropagation();go(cur-1)};
   root.addEventListener('click',function(e){e.stopPropagation()});
-  return {sec:sec,go:go,on:false}});
+  return {sec:sec,go:go,on:false,n:D.length,cur:function(){return cur}}});
+document.addEventListener('keydown',function(e){var t=tours.filter(function(x){return x.sec.classList.contains('active')})[0];if(!t)return;var f=['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1,b=['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1;if(f&&t.cur()<t.n-1){e.preventDefault();e.stopPropagation();t.go(t.cur()+1)}else if(b&&t.cur()>0){e.preventDefault();e.stopPropagation();t.go(t.cur()-1)}},true);
 setInterval(function(){tours.forEach(function(t){var on=t.sec.classList.contains('active');
   if(on!==t.on){t.go(0);t.on=on}})},300);
 setTimeout(function(){tours.forEach(function(t){t.go(0)})},300);
@@ -221,7 +227,7 @@ B.append('''<!-- 1. Portada -->
     <p class="k r" style="--d:.3s;font-size:1.2cqw">Modelo operativo · Versión 6</p>
     <h1 class="r" style="--d:.6s;font-size:5.6cqw;line-height:1.3;font-weight:700;max-width:80cqw;margin-bottom:1.6cqw">Un equipo transversal entre <span class="hl">comercial y operaciones</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s">IA para nuestros equipos, para el mercado y para las propuestas técnicas</p>
+    <p class="sub r" style="--d:1.3s">Equipos compactos con IA y arquitectura agéntica como servicio</p>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
 </section>
@@ -245,21 +251,21 @@ B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equil
 
 B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Casos 1 y 2</p></div>
-      <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Caso 1 y reconformación de equipos</p></div>
+      <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5 y arquitectura agéntica como servicio</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción, caso 1 y ejemplos</p></div>
       <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Caso 4</p></div>
       <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Casos 3 y 4</p></div>
-      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
+      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5 y conocimiento del cliente</p></div>
     </div>
-    <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) se suman a los planteados inicialmente; cada uno se ve en los casos que siguen. {H}</p>'''))
+    <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) son adiciones propuestas; cada uno se ve en los casos y secciones que siguen. {H}</p>'''))
 
 B.append(slide("Qué hace el equipo", "Dojos y harness: <em>lo que el equipo entrega</em>",
 f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap:1.6cqw">
       <div class="card win r" style="--d:.5s"><div class="t">Dojos de uso de la IA</div><h3>Según los propósitos</h3>
         <ul><li><b>Equipos compactos con IA:</b> trabajar con roles mixtos</li><li><b>Propuestas técnicas:</b> armarlas con IA junto a comercial</li><li><b>Productividad y talento:</b> desarrollar software con IA</li><li><b>Gobierno y buenas prácticas:</b> usarla con criterio</li></ul></div>
       <div class="card hot r" style="--d:1s"><div class="t">Harness por caso de negocio</div><h3>Elige un caso y mira lo que se entrega</h3>
-        <div class="hbs"><button class="hb" data-t="Infraestructura en AWS" data-x="crear la infraestructura en AWS">Infraestructura en AWS</button><button class="hb" data-t="Infraestructura en Azure" data-x="crear la infraestructura en Azure">Infraestructura en Azure</button><button class="hb" data-t="Aplicación web en Next.js" data-x="desarrollar una aplicación web en Next.js">Aplicación web en Next.js</button><button class="hb" data-t="API en NestJS" data-x="desarrollar una aplicación API en NestJS">API en NestJS</button><button class="hb" data-t="Integración cloud native" data-x="desarrollar una integración cloud native">Integración cloud native</button><span class="hm">y más…</span></div>
+        <div class="hbs"><button class="hb" data-t="Infraestructura en AWS" data-x="crear la infraestructura en AWS">Infraestructura en AWS</button><button class="hb" data-t="Infraestructura en Azure" data-x="crear la infraestructura en Azure">Infraestructura en Azure</button><button class="hb" data-t="Aplicación web en Next.js" data-x="desarrollar una aplicación web en Next.js">Aplicación web en Next.js</button><button class="hb" data-t="API en NestJS" data-x="desarrollar una aplicación API en NestJS">API en NestJS</button><button class="hb" data-t="Integración cloud native" data-x="desarrollar una integración cloud native">Integración cloud native</button><button class="hb" data-t="Híbrido: Fargate + serverless" data-x="una solución híbrida con Fargate y serverless, en un monorepo Nx que se corre en local con LocalStack">Híbrido: Fargate + serverless</button><span class="hm">y más…</span></div>
         <div class="hp"><div class="hpt" id="hpt"></div><p id="hpx"></p>
           <div class="hpc"><span class="tr-c on">Harness base</span><span class="tr-c on">Skills</span><span class="hpe">&#8594;</span><span class="hpg">El equipo no empieza de cero en cada proyecto</span></div></div></div>
     </div>
@@ -311,6 +317,7 @@ B.append('''<!-- Sección: Reconformación de equipos -->
 
 ''')
 
+COSTO13 = f"Ejemplo mensual con las tarifas del ejercicio de costos: equipo de cinco roles {_m(_R5)} frente a {_m(_R2)} con un arquitecto de software y un QA con IA ({(1-_R2/_R5)*100:.0f} % menos). La cantidad de personas es ilustrativa."
 B.append(slide("Cómo lo logramos", "Menos personas, <em>con un harness</em>",
 f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1fr;align-items:stretch">
       <div class="card r" style="--d:.5s;text-align:center"><div class="t">Hoy</div><div class="tr-p" style="height:5.4cqw">{person("cl")}{person("cl")}{person("cl")}{person("cl")}{person("cl")}</div><h3 style="margin-top:.6cqw">Más personas por servicio</h3><p style="font-size:1.15cqw">Un equipo grande, con un rol por persona.</p></div>
@@ -320,12 +327,26 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
         <div class="card hot r" style="--d:1.5s"><div class="t">El equipo transversal define · Perfiles</div><h3 style="font-size:1.5cqw">Los conocimientos requeridos para prestar el servicio</h3></div>
       </div>
       <div class="tr-a on r" style="--d:1.9s">{ARR}</div>
-      <div class="card win r" style="--d:2.1s;text-align:center"><div class="t">Con harness</div><div class="tr-p" style="height:5.4cqw">{person("mx",True)}{person("mx",True)}{person("mx",True)}</div><h3 style="margin-top:.6cqw">Menos personas requeridas</h3><p style="font-size:1.15cqw">Roles mixtos para operar el servicio.</p></div>
+      <div class="card win r" style="--d:2.1s;text-align:center"><div class="t">Con harness</div><div class="tr-p" style="height:5.4cqw">{person("mx",True)}{person("mx",True)}</div><h3 style="margin-top:.6cqw">Menos personas requeridas</h3><p style="font-size:1.15cqw">Roles mixtos para operar el servicio.</p></div>
     </div>
     <p class="line r" style="--d:2.7s;text-align:center">El resultado: <em>mayor costo-eficiencia</em>.</p>
-    <p class="fine r" style="--d:3s;text-align:center">La cantidad de personas es ilustrativa; la definen los perfiles de cada servicio. {H}</p>'''))
+    <p class="fine r" style="--d:3s;text-align:center">{COSTO13} {H} {P}</p>'''))
 
-B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
+B.append(slide("Ejemplo del caso 1 · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
+B.append(slide("Qué falta definir · Reconformación", "Para reconformar los equipos, <em>quedan estas definiciones</em>",
+f'''    <table class="tb r" style="--d:.5s">
+      <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Perfiles</td><td>¿Qué perfiles y conocimientos exige cada tipo de servicio con IA?</td><td>{P}</td></tr>
+        <tr><td>Tamaño</td><td>¿Con cuántas personas se presta cada tipo de servicio?</td><td>{P}</td></tr>
+        <tr><td>Costos</td><td>¿Cuáles son las tarifas reales por rol, el costo de las licencias de IA y la TRM de referencia?</td><td>{P}</td></tr>
+        <tr><td>Harness</td><td>¿Quién crea, mantiene y versiona cada harness, y con qué skills base?</td><td>{P}</td></tr>
+        <tr><td>Calidad</td><td>¿Cómo garantizamos calidad y continuidad con equipos más pequeños?</td><td>{P}</td></tr>
+        <tr><td>Medición</td><td>¿Cómo medimos la costo-eficiencia y la adopción del harness?</td><td>{P}</td></tr>
+      </tbody>
+    </table>'''))
+
+
 
 CASES["ck"] = tour([
  ("Cliente","Cada propuesta lo conoce un poco más",["cl"],[("Procesos y sistemas",2,2),("Contrato y restricciones",3,3)]),
@@ -341,7 +362,6 @@ CASES["ck"] = tour([
  ("La próxima propuesta consulta el RAG","Pregunta qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya conocemos.",[1,2],1,[1]),
  ("Arranca más lejos","El equipo parte de lo que ya sabe de ese cliente y propone más rápido, a su medida y ya alineado a sus restricciones tecnológicas.",[0,1],1,[0])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
-B.append(slide("Conocimiento del cliente", "Cada propuesta <em>deja al cliente conocido</em>", CASES["ck"]))
 
 B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
 <section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
@@ -385,7 +405,7 @@ B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento <em>al
 CASES["ex"] = tour([
  ("Cliente · SURA","Procesamiento de solicitudes de autorización",["cl"],[("Agentes que deciden",1,7)]),
  ("Expertos certificados","Consultoría en arquitectura agéntica",["tx","tx"],[("Notas de arquitectura",2,3),("Arquitectura transversal",5,7)]),
- ("Equipos de ejecución","Implementación de las soluciones",["mx","mx","mx"],[("Implementación",4,7)]),
+ ("Operaciones · ejecución","Implementación de las soluciones",["mx","mx","mx"],[("Implementación",4,7)]),
  ("RAG interno","Conocimiento preparado de SURA",["db"],[("Contexto técnico y de negocio",3,7)]),
 ],[
  ("SURA necesita agilizar la atención","Un nuevo sistema para procesar solicitudes de autorización, con agentes que toman decisiones para atender más rápido a sus clientes.",[0],0,[]),
@@ -395,7 +415,7 @@ CASES["ex"] = tour([
  ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedirnos apoyo en la implementación de las soluciones.",[0,2],2,[1]),
  ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones que se ven implicadas.",[1,2],1,[1]),
  ("Del consejo a un servicio mayor","El servicio de arquitectura abrió la puerta a la ejecución, con el conocimiento del cliente ya preparado.",[0,1,2,3],1,[0,1])],
- note="Ejemplo de SURA; los hitos se resumen de forma general y el detalle está en la carpeta de SURA.")
+ note="Caso real de SURA, contado por el equipo; los pasos 2 y 3 se resumen de las notas de arquitectura de la carpeta de SURA.", tags=O+" "+H)
 B.append(slide("Ejemplo · SURA", "De la consultoría <em>a la ejecución</em>", CASES["ex"]))
 
 CASES["ak"] = tour([
@@ -412,7 +432,6 @@ CASES["ak"] = tour([
  ("Comercial recibe lo aprendido","Las oportunidades detectadas pasan a comercial, que ya conoce mejor al cliente.",[2,3],3,[2]),
  ("La próxima propuesta arranca más lejos","El equipo consulta el RAG y propone a la medida. Las propuestas ya salen alineadas a las restricciones tecnológicas del cliente, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
-B.append(slide("Servicio · Conocimiento del cliente", "Cada servicio <em>conoce más al cliente</em>", CASES["ak"]))
 
 B.append(slide("Qué falta definir · Servicio", "Para ofrecerlo, <em>quedan estas definiciones</em>",
 f'''    <table class="tb r" style="--d:.5s">
@@ -425,6 +444,25 @@ f'''    <table class="tb r" style="--d:.5s">
         <tr><td>Medición</td><td>¿Cómo medimos que nos reconocen como expertos y que dejamos de ser solo proveedor?</td><td>{P}</td></tr>
       </tbody>
     </table>'''))
+
+B.append('''<!-- Sección: Conocimiento del cliente -->
+<section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
+  <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
+  <div class="grow" style="justify-content:center">
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Conocimiento</p>
+    <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Conocimiento <span class="hl">del cliente</span></h1>
+    <div class="bar2 r" style="--d:1s"></div>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que cada propuesta y cada servicio dejen conocimiento que se reutiliza</p>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Propuestas alineadas a las restricciones del cliente</li><li><span class="hl">2</span>&nbsp; Servicios identificados de forma proactiva</li><li><span class="hl">3</span>&nbsp; Partir de lo que ya sabemos, no de cero</li></ul>
+  </div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+</section>
+
+''')
+
+B.append(slide("Conocimiento · Propuesta", "Cada propuesta <em>deja al cliente conocido</em>", CASES["ck"]))
+
+B.append(slide("Conocimiento · Servicio", "Cada servicio <em>deja al cliente conocido</em>", CASES["ak"]))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
