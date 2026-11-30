@@ -448,3 +448,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Sección Reconformación de equipos (v6, 30 nov 2026)
 - Se agregaron al final del modelo operativo una portada de sección (objetivo: mayor costo-eficiencia) y la slide "Cómo lo logramos" (menos personas con un harness; el equipo transversal define los perfiles). Ahora son 13 slides.
+
+## Ejemplo Viva schedule-payment (v6, 30 nov 2026)
+- Slide 14 del modelo operativo (ahora 14 slides): recorrido con el ejemplo de pagos programados de reservas de Viva, de cinco roles a un software engineer y un QA con harness base. Ver sección 15 de `v6/vision-equipo-transversal-v6.md`.

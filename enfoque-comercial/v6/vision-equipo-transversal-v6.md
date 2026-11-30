@@ -131,3 +131,7 @@ El equipo también aprende a reutilizar el conocimiento que tiene de cada client
 ## 14. Sección: reconformación de equipos [Didier]
 
 Objetivo: mayor costo-eficiencia. Cómo se logra: menos personas requeridas para operar un servicio con un harness. El equipo transversal le entrega al equipo un harness que agiliza la configuración del ambiente y del desarrollo (conocimiento en metodología de trabajo y buenas prácticas según el objetivo del servicio) y define los perfiles de conocimientos requeridos para prestar el servicio. Son las dos últimas slides del modelo operativo (ahora 13): portada de sección y "Cómo lo logramos".
+
+## 15. Ejemplo: Viva schedule-payment [Didier]
+
+Slide 14 del modelo operativo, con recorrido de 7 pasos. Solución de integración de pagos programados de reservas. El equipo transversal diseña la arquitectura y hace la propuesta técnica; el equipo pasa de todos los roles (devops AWS, QA, developer, líder técnico, scrum master) a un software engineer y un QA. Al aceptar el cliente, el equipo transversal prepara un harness base con el contexto completo de la necesidad y la solución, lineamientos de buenas prácticas, y herramientas y lenguajes a utilizar. El equipo de desarrollo implementa con menos preocupaciones, apoyado en el harness para iterar.

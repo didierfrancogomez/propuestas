@@ -27,7 +27,11 @@ def tour(zones, steps, note="Caso propuesto por el equipo, en construcción."):
     for k, (lab, small, ppl, chips) in enumerate(zones):
         if k: cols.append("3.6cqw"); z.append(f'<div class="tr-a" data-g="{k-1}">{ARR}</div>')
         cols.append("1fr")
-        pe = "".join(person(c, c == "mx") for c in ppl)
+        def _pp(x):
+            if "@" not in x: return person(x, x == "mx")
+            c, r = x.split("@"); f, t = r.split("-")
+            return f'<span class="tr-ps" data-f="{f}" data-t="{t}">{person(c, c == "mx")}</span>'
+        pe = "".join(_pp(c) for c in ppl)
         ch = "".join(f'<span class="tr-c{" tr-cap" if x.endswith(":") else ""}" data-f="{f}" data-t="{t}">{x}</span>' for x, f, t in chips)
         z.append(f'<div class="tr-z" data-z="{k}"><div class="tr-p">{pe}</div><b>{lab}</b><small>{small}</small><div class="tr-cs">{ch}</div></div>')
     data = _html.escape(json.dumps([list(s) for s in steps], ensure_ascii=False), quote=True)
@@ -107,6 +111,20 @@ CASES[5] = tour([
  ("Nace una propuesta concreta","Si el cliente se interesa, se sigue el recorrido de los casos 1 y 2.",[0,3],0,[2])],
  note="Caso propuesto por el equipo; las actividades concretas están por definir.")
 
+CASES["ej"] = tour([
+ ("Cliente · Viva","Necesita pagos programados de reservas",["cl"],[("Pagos programados",1,7),("Propuesta aceptada",4,7)]),
+ ("Equipo transversal","Diseña la solución y la propuesta técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,7)]),
+ ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,9),("Harness con contexto completo",6,9)]),
+],[
+ ("Viva necesita pagos programados de reservas","Una solución de integración de pagos programados de reservas (schedule-payment).",[0],0,[]),
+ ("El equipo transversal hace la propuesta","Diseña la arquitectura de la solución y la propuesta técnica que se le presenta al cliente.",[0,1],1,[0]),
+ ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA.",[1,2],2,[1]),
+ ("El cliente acepta la propuesta","Una vez la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
+ ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
+ ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
+ ("Implementa con menos preocupaciones","El software engineer y el QA se apoyan en el harness para iterar su solución.",[2],2,[])],
+ note="Ejemplo basado en schedule-payment de Viva; el equipo planteado es una propuesta del equipo.")
+
 TOUR_CSS = r'''
 .hx .card{padding:1.3cqw 1.5cqw}.hx .card h3{font-size:1.5cqw;margin-bottom:.5cqw}.hx li,.hx p{font-size:1.15cqw;line-height:1.4}.hx li{margin-bottom:.4cqw}
 .hbs{display:flex;flex-wrap:wrap;gap:.6cqw;margin-bottom:1cqw}
@@ -129,6 +147,7 @@ TOUR_CSS = r'''
 .tr-a svg{width:100%}.tr-a.on{opacity:1}
 .tr-c{margin-top:.1cqw;font-size:.9cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
 .tr-c.on{opacity:1;transform:none}
+.tr-ps{display:none;align-items:flex-end}.tr-ps.on{display:flex}.pp.gh{width:2.1cqw;color:var(--mut);opacity:.7}
 .tr-cap{width:100%;text-align:center;border:0!important;background:none!important;color:var(--mut)!important;font-weight:500;padding:0}
 .tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
 .tr-bw{position:relative;height:10cqw;margin-top:1.2cqw}
@@ -157,7 +176,7 @@ TOUR_JS = r'''<script>
 (function(){
 var tours=[].slice.call(document.querySelectorAll('.tour')).map(function(root){
   var D=JSON.parse(root.dataset.steps),sec=root.closest('.s'),cur=0;
-  var Z=[].slice.call(root.querySelectorAll('.tr-z')),G=[].slice.call(root.querySelectorAll('.tr-a')),C=[].slice.call(root.querySelectorAll('.tr-c'));
+  var Z=[].slice.call(root.querySelectorAll('.tr-z')),G=[].slice.call(root.querySelectorAll('.tr-a')),C=[].slice.call(root.querySelectorAll('.tr-c,.tr-ps'));
   var bub=root.querySelector('.tr-bub'),ptr=root.querySelector('.tr-ptr'),dots=root.querySelector('.tr-d');
   D.forEach(function(_,k){var b=document.createElement('button');b.textContent=k+1;b.onclick=function(e){e.stopPropagation();go(k)};dots.appendChild(b)});
   function go(n){
@@ -291,6 +310,8 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
     </div>
     <p class="line r" style="--d:2.7s;text-align:center">El resultado: <em>mayor costo-eficiencia</em>.</p>
     <p class="fine r" style="--d:3s;text-align:center">La cantidad de personas es ilustrativa; la definen los perfiles de cada servicio. {H}</p>'''))
+
+B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
