@@ -135,3 +135,7 @@ Objetivo: mayor costo-eficiencia. Cómo se logra: menos personas requeridas para
 ## 15. Ejemplo: Viva schedule-payment [Didier]
 
 Slide 14 del modelo operativo, con recorrido de 7 pasos. Solución de integración de pagos programados de reservas. El equipo transversal diseña la arquitectura y hace la propuesta técnica; el equipo pasa de todos los roles (devops AWS, QA, developer, líder técnico, scrum master) a un software engineer y un QA. Al aceptar el cliente, el equipo transversal prepara un harness base con el contexto completo de la necesidad y la solución, lineamientos de buenas prácticas, y herramientas y lenguajes a utilizar. El equipo de desarrollo implementa con menos preocupaciones, apoyado en el harness para iterar.
+
+## 16. Dueño de la preventa técnica [Didier]
+
+El equipo transversal es el dueño de la preventa técnica. Se refleja en el propósito 3 (slide 3, ahora "Dueño de la preventa técnica"), en la zona del equipo transversal de la primera interacción y de los casos 1 y 2, y en el ejemplo de Viva. La definición de mandato (slide 11) incluye ahora la preventa técnica.

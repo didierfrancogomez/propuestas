@@ -47,11 +47,11 @@ def ZP(*a): return list(a)
 CASES = {}
 CASES[1] = tour([
  ("Cliente","Necesita un nuevo modelo de desarrollo o una solución",["cl"],[]),
- ("Comercial + equipo transversal","Identifican la necesidad, arman la propuesta y preparan a operaciones",["tx","tx","co"],[("Conocimiento del cliente",2,3),("Alcance, tiempo y costo a la medida",3,3),("Revisa adopción y gaps",7,7)]),
+ ("Comercial + equipo transversal","Dueño de la preventa técnica: identifican la necesidad, arman la propuesta y preparan a operaciones",["tx","tx","co"],[("Conocimiento del cliente",2,3),("Alcance, tiempo y costo a la medida",3,3),("Revisa adopción y gaps",7,7)]),
  ("Operaciones","El equipo de implementación: pocas personas con roles mixtos",["mx","mx","mx"],[("Recibe del equipo transversal:",4,8),("Diseño de solución",4,8),("Harness",4,8),("Inducción",4,8),("Alcance claro: qué se vendió y qué no",5,8)]),
 ],[
  ("El cliente tiene una necesidad","Un nuevo modelo de desarrollo, o una solución que está pidiendo.",[0],0,[]),
- ("El equipo transversal la identifica","Junto con el comercial que lleva la cuenta, entiende lo que el cliente necesita y reutiliza lo que ya sabe de él.",[0,1],1,[0]),
+ ("El equipo transversal la identifica","Como dueño de la preventa técnica, con comercial entiende la necesidad y reutiliza lo que sabe del cliente.",[0,1],1,[0]),
  ("Propuesta de alcance, tiempo y costo","Ajustada a la realidad del cliente y al modelo operativo contratado, con el equipo necesario.",[0,1],1,[0]),
  ("Operaciones recibe el paquete","El equipo transversal le entrega el diseño de solución ya hecho para la propuesta, un harness para implementar sobre ese diseño y una breve inducción para usarlo bien.",[1,2],2,[1]),
  ("Y la claridad sobre el alcance","Le entrega también el diseño técnico y le aclara qué se vendió y qué no se vendió.",[1,2],2,[1]),
@@ -61,7 +61,7 @@ CASES[1] = tour([
 
 CASES[2] = tour([
  ("Cliente","Quiere una solución de IA para un motivo de negocio",["cl"],[]),
- ("Comercial + equipo transversal","Entienden el caso, proponen la solución y preparan a operaciones",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Ajustada al cliente",3,3),("Conocimiento reutilizable",6,7)]),
+ ("Comercial + equipo transversal","Dueño de la preventa técnica: entienden el caso, proponen la solución y preparan a operaciones",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Ajustada al cliente",3,3),("Conocimiento reutilizable",6,7)]),
  ("Operaciones","El equipo de implementación: pocas personas con roles mixtos",["mx","mx","mx"],[("Recibe del equipo transversal:",4,7),("Diseño de solución",4,7),("Harness",4,7),("Inducción",4,7),("Solución agéntica",5,7)]),
 ],[
  ("El cliente quiere una solución de IA","Un sistema basado en inteligencia artificial para un motivo de negocio que ellos tienen.",[0],0,[]),
@@ -113,11 +113,11 @@ CASES[5] = tour([
 
 CASES["ej"] = tour([
  ("Cliente · Viva","Necesita pagos programados de reservas",["cl"],[("Pagos programados",1,7),("Propuesta aceptada",4,7)]),
- ("Equipo transversal","Diseña la solución y la propuesta técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,7)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,7)]),
  ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,9),("Harness con contexto completo",6,9)]),
 ],[
  ("Viva necesita pagos programados de reservas","Una solución de integración de pagos programados de reservas (schedule-payment).",[0],0,[]),
- ("El equipo transversal hace la propuesta","Diseña la arquitectura de la solución y la propuesta técnica que se le presenta al cliente.",[0,1],1,[0]),
+ ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura de la solución y la propuesta técnica que se le presenta al cliente.",[0,1],1,[0]),
  ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA.",[1,2],2,[1]),
  ("El cliente acepta la propuesta","Una vez la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
@@ -217,7 +217,7 @@ B.append('''<!-- 1. Portada -->
 DA = 'display:flex;flex-direction:column;align-items:center;gap:.5cqw;width:3.4cqw;color:var(--c)'
 INTRO = tour([
  ("Comercial","Lleva las propuestas al cliente",["co","co"],[("Expectativa del cliente",1,6)]),
- ("Equipo transversal","Apoya a ambos mundos",["tx","tx"],[("Equilibrio",4,6)]),
+ ("Equipo transversal","Apoya a ambos mundos y es dueño de la preventa técnica",["tx","tx"],[("Equilibrio",4,6)]),
  ("Operaciones","Entrega los proyectos",["op","op","op"],[("Lo que se requiere",2,6)]),
 ],[
  ("Comercial trae la expectativa","Lo que el cliente espera: alcance, plazo y precio. Es lo que comercial necesita poder prometer.",[0],0,[]),
@@ -233,7 +233,7 @@ B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Casos 1 y 2</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Propuestas</div><h3>Propuestas que convencen</h3><p>Junto con comercial, entrega propuestas técnicas que captan la atención de cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
       <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Caso 4</p></div>
       <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Casos 3 y 4</p></div>
       <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
@@ -274,7 +274,7 @@ f'''    <table class="tb r" style="--d:.5s">
       <tbody>
         <tr><td>Casos</td><td>¿Estos cinco casos cubren lo que debe hacer el equipo, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
         <tr><td>Integrantes</td><td>¿Cuántas personas y con qué perfiles forman el equipo?</td><td>{P}</td></tr>
-        <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA, a quién reporta y qué escala?</td><td>{P}</td></tr>
+        <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA y preventa técnica, a quién reporta y qué escala?</td><td>{P}</td></tr>
         <tr><td>Roles con IA</td><td>¿Quién define los roles y conocimientos: este equipo u operaciones con su insumo?</td><td>{P}</td></tr>
         <tr><td>Gobierno como servicio</td><td>¿Ofrecemos el gobierno de IA a clientes como servicio propio?</td><td>{P}</td></tr>
         <tr><td>Catálogo</td><td>¿Qué harness, skills, soluciones agénticas y arquitecturas ya tenemos y dónde se documentan?</td><td>{P}</td></tr>

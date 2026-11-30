@@ -451,3 +451,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Ejemplo Viva schedule-payment (v6, 30 nov 2026)
 - Slide 14 del modelo operativo (ahora 14 slides): recorrido con el ejemplo de pagos programados de reservas de Viva, de cinco roles a un software engineer y un QA con harness base. Ver sección 15 de `v6/vision-equipo-transversal-v6.md`.
+
+## Dueño de la preventa técnica (v6, 30 nov 2026)
+- El equipo transversal es el dueño de la preventa técnica: propósito 3, zona del equipo en la primera interacción, casos 1 y 2 y ejemplo de Viva, y fila Mandato de "Qué falta definir".
