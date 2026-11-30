@@ -43,12 +43,12 @@ def ZP(*a): return list(a)
 CASES = {}
 CASES[1] = tour([
  ("Cliente","Necesita un nuevo modelo de desarrollo o una solución",["cl"],[]),
- ("Comercial + equipo transversal","Identifican la necesidad, arman la propuesta y preparan a operaciones",["tx","tx","co"],[("Alcance · Tiempo · Costo",3,3),("Revisa adopción y gaps",7,7)]),
+ ("Comercial + equipo transversal","Identifican la necesidad, arman la propuesta y preparan a operaciones",["tx","tx","co"],[("Conocimiento del cliente",2,3),("Alcance, tiempo y costo a la medida",3,3),("Revisa adopción y gaps",7,7)]),
  ("Operaciones","El equipo de implementación: pocas personas con roles mixtos",["mx","mx","mx"],[("Recibe del equipo transversal:",4,8),("Diseño de solución",4,8),("Harness",4,8),("Inducción",4,8),("Alcance claro: qué se vendió y qué no",5,8)]),
 ],[
  ("El cliente tiene una necesidad","Un nuevo modelo de desarrollo, o una solución que está pidiendo.",[0],0,[]),
- ("El equipo transversal la identifica","Junto con el comercial que lleva la cuenta, entiende lo que el cliente necesita.",[0,1],1,[0]),
- ("Propuesta de alcance, tiempo y costo","Se la presentan al cliente, con el equipo y los conocimientos necesarios para implementarla.",[0,1],1,[0]),
+ ("El equipo transversal la identifica","Junto con el comercial que lleva la cuenta, entiende lo que el cliente necesita y reutiliza lo que ya sabe de él.",[0,1],1,[0]),
+ ("Propuesta de alcance, tiempo y costo","Ajustada a la realidad del cliente y al modelo operativo contratado, con el equipo necesario.",[0,1],1,[0]),
  ("Operaciones recibe el paquete","El equipo transversal le entrega el diseño de solución ya hecho para la propuesta, un harness para implementar sobre ese diseño y una breve inducción para usarlo bien.",[1,2],2,[1]),
  ("Y la claridad sobre el alcance","Le entrega también el diseño técnico y le aclara qué se vendió y qué no se vendió.",[1,2],2,[1]),
  ("Operaciones implementa con un equipo pequeño","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]),
@@ -57,12 +57,12 @@ CASES[1] = tour([
 
 CASES[2] = tour([
  ("Cliente","Quiere una solución de IA para un motivo de negocio",["cl"],[]),
- ("Comercial + equipo transversal","Entienden el caso, proponen la solución y preparan a operaciones",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Propuesta",3,3),("Conocimiento reutilizable",6,7)]),
+ ("Comercial + equipo transversal","Entienden el caso, proponen la solución y preparan a operaciones",["tx","tx","co"],[("Qué ya sabemos hacer",2,2),("Ajustada al cliente",3,3),("Conocimiento reutilizable",6,7)]),
  ("Operaciones","El equipo de implementación: pocas personas con roles mixtos",["mx","mx","mx"],[("Recibe del equipo transversal:",4,7),("Diseño de solución",4,7),("Harness",4,7),("Inducción",4,7),("Solución agéntica",5,7)]),
 ],[
  ("El cliente quiere una solución de IA","Un sistema basado en inteligencia artificial para un motivo de negocio que ellos tienen.",[0],0,[]),
  ("Se entiende el caso y lo que ya sabemos","El equipo transversal y comercial entienden el caso, y revisan qué arquitecturas y herramientas ya conocemos para algo parecido.",[0,1],1,[0]),
- ("Propuesta de la solución","Alcance, tiempo y costo, con la arquitectura propuesta y el equipo y los conocimientos necesarios.",[0,1],1,[0]),
+ ("Propuesta de la solución","Alcance, tiempo y costo ajustados a la realidad del cliente y al modelo operativo contratado, con la arquitectura propuesta y el equipo necesario.",[0,1],1,[0]),
  ("Operaciones recibe el paquete","El diseño de solución, un harness y una breve inducción para implementar sobre esa arquitectura.",[1,2],2,[1]),
  ("Operaciones implementa la solución agéntica","Un equipo pequeño de roles mixtos la lleva a producción en el cliente.",[2],2,[]),
  ("Se captura cómo se hizo","Se documentan la arquitectura, las herramientas y las decisiones: queda como conocimiento de Tech and Solve.",[1,2],1,[1]),
@@ -99,7 +99,7 @@ CASES[5] = tour([
  ("Comercial","Ofrece el nuevo servicio",["co","co"],[("Servicio en oferta",6,7)]),
 ],[
  ("Los clientes comparten lo que viven","Sus proyectos, sus necesidades tecnológicas y cómo trabajan hoy.",[0],0,[]),
- ("El equipo se alimenta de ese conocimiento","Lo que aprende de los clientes, junto con comercial y operaciones, es su materia prima.",[0,1],1,[0]),
+ ("El equipo se alimenta de ese conocimiento","Aprende de cada cliente y reutiliza lo que sabe de él, junto con comercial y operaciones.",[0,1],1,[0]),
  ("Identifica un servicio de forma proactiva","Detecta qué servicio con IA podría necesitar un cliente antes de que lo pida.",[1],1,[]),
  ("Proyecta la iniciativa de negocio","Cómo sería el servicio, para quién y qué lo hace competitivo.",[1],1,[]),
  ("Prepara a la compañía","Certificaciones y capacitaciones internas para poder ofrecerlo con respaldo.",[1,2],2,[1]),
@@ -204,7 +204,7 @@ INTRO = tour([
  ("Comercial trae la expectativa","Lo que el cliente espera: alcance, plazo y precio. Es lo que comercial necesita poder prometer.",[0],0,[]),
  ("Operaciones sabe lo que se requiere","El equipo, los conocimientos y el tiempo que hacen falta para entregar de verdad.",[2],2,[]),
  ("El equipo transversal escucha a las dos","Está entre ambos mundos: conoce la expectativa comercial y la realidad de la operación.",[0,1,2],1,[0,1]),
- ("Une expectativa y operación","Traduce lo que el cliente espera en lo que se requiere: equipo, conocimientos y herramientas para lograrlo.",[0,1,2],1,[0,1]),
+ ("Une expectativa y operación","Traduce lo que el cliente espera en lo que se requiere, según el modelo operativo contratado: equipo, conocimientos y herramientas.",[0,1,2],1,[0,1]),
  ("Se logra el equilibrio","Comercial promete lo que operaciones puede entregar, con un costo competitivo.",[0,1,2],1,[0,1]),
  ("Cada interacción deja ganancia","Lo que ocurre en la operación vuelve a comercial y viceversa: las dos partes ganan y el equipo transversal aprende.",[0,1,2],1,[0,1])],
  note="Primera interacción propuesta por el equipo, en construcción.")
@@ -214,10 +214,10 @@ B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Casos 1 y 2</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Propuestas</div><h3>Propuestas que convencen</h3><p>Junto con comercial, entrega propuestas técnicas que captan la atención de los clientes.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Propuestas</div><h3>Propuestas que convencen</h3><p>Junto con comercial, entrega propuestas técnicas que captan la atención de cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y caso 1</p></div>
       <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Caso 4</p></div>
       <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Casos 3 y 4</p></div>
-      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Se alimenta del conocimiento de los clientes para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
+      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5</p></div>
     </div>
     <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) se suman a los planteados inicialmente; cada uno se ve en los casos que siguen. {H}</p>'''))
 

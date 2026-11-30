@@ -442,3 +442,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Servicios proactivos (v6, 30 nov 2026)
 - El equipo transversal se alimenta del conocimiento de los clientes y puede identificar servicios a vender de forma proactiva. El caso 5 pasó de reactivo ("el mercado pide") a proactivo ("antes de que lo pidan"); el propósito 6 pasó a "Oportunidades y conocimiento que se reutiliza".
+
+## Propuestas a la medida (v6, 30 nov 2026)
+- El equipo reutiliza el conocimiento de cada cliente y entrega propuestas técnicas ajustadas a su realidad y al modelo operativo contratado. Ver sección 13 de `v6/vision-equipo-transversal-v6.md`.

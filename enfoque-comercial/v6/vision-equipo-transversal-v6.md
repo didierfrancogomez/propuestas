@@ -123,3 +123,7 @@ Didier planteó cinco ("es capaz de..."). Se fusionaron los que se solapaban y s
 ## 12. Servicios proactivos [Didier]
 
 El equipo se alimenta del conocimiento que tienen los clientes y puede identificar de forma proactiva posibles servicios a vender, antes de que el cliente los pida. El caso 5 del modelo operativo (slide 9) ahora cuenta ese recorrido: los clientes comparten lo que viven, el equipo aprende, identifica un servicio, proyecta la iniciativa, prepara a la compañía, comercial lo ofrece y nace una propuesta concreta.
+
+## 13. Propuestas a la medida [Didier]
+
+El equipo también aprende a reutilizar el conocimiento que tiene de cada cliente y entrega propuestas técnicas ajustadas a la realidad de cada cliente y al modelo operativo contratado. Se refleja en el propósito 3 (slide 3), en los pasos 2 y 3 de los casos 1 y 2, en el paso 2 del caso 5 y en el paso 4 de la primera interacción.
