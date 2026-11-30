@@ -427,3 +427,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 ## Modelo por casos (v6, 30 nov 2026)
 - Se pidió llevar toda la presentación del modelo operativo al enfoque guiado e interactivo "por casos". Ahora son 10 slides: portada, el modelo, índice de casos, cinco casos con recorrido guiado (equipos de desarrollo, solución de IA, gobierno de IA, adopción interna, mercado), qué gana cada parte y qué falta definir.
 - Supuesto de Claude: "toda la presentación" = el modelo operativo (`modelo-operativo-v6.html`), no el deck IA Tech.
+
+## Primera interacción (v6, 30 nov 2026)
+- La slide 2 del modelo operativo ahora es un recorrido guiado: comercial (expectativa) ⇄ equipo transversal ⇄ operaciones (lo que se requiere), hacia un equilibrio. Reemplaza la slide estática "El modelo".

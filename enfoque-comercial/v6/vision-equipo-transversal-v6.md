@@ -97,3 +97,7 @@ Pedido de formato: gráficos orientados a la interacción (personas, recorrido g
 5. El mercado pide un servicio nuevo (enfoque B: hacia afuera).
 
 Los textos de las slides anteriores por enfoque (A, B, C y los dos usos) ya no están en la presentación; quedan en las secciones 2 y 3 de este documento y en el historial de git.
+
+## 9. La primera interacción [Didier]
+
+Entre comercial, operaciones y el equipo transversal, que apoya ambos mundos: une la expectativa comercial con la operación y con lo que se requiere para lograr un equilibrio. Es la slide 2 del modelo operativo (recorrido de 6 pasos): comercial trae la expectativa, operaciones sabe lo que se requiere, el equipo transversal escucha a ambos, los une, se logra el equilibrio y cada interacción deja ganancia.

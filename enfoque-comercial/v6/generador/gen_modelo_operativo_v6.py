@@ -179,17 +179,19 @@ B.append('''<!-- 1. Portada -->
 ''')
 
 DA = 'display:flex;flex-direction:column;align-items:center;gap:.5cqw;width:3.4cqw;color:var(--c)'
-B.append(slide("El modelo", "Un equipo transversal que <em>conecta comercial y operaciones</em>",
-f'''    <div style="display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;gap:1cqw;align-items:stretch">
-      <div class="card r" style="--d:.5s"><div class="t">Comercial</div><h3>Lleva las propuestas al cliente</h3><p>Detecta la oportunidad y lleva la propuesta al cliente.</p></div>
-      <div style="{DA}" class="r"><div class="ar" style="width:100%;--d:.9s">%%ARROW%%</div><div class="ar" style="width:100%;transform:scaleX(-1)">%%ARROW%%</div></div>
-      <div class="card win r" style="--d:1.1s"><div class="t">Equipo transversal</div><h3>Es el dueño de la IA en Tech and Solve</h3><p>Toma la responsabilidad de las actividades de IA: en nuestra operación, en el mercado y los clientes, y en las propuestas técnicas.</p></div>
-      <div style="{DA}" class="r"><div class="ar" style="width:100%;--d:1.5s">%%ARROW%%</div><div class="ar" style="width:100%;transform:scaleX(-1)">%%ARROW%%</div></div>
-      <div class="card r" style="--d:1.7s"><div class="t">Operaciones</div><h3>Entrega con equipos compactos</h3><p>Ejecuta los proyectos y las implementaciones, con IA y harness.</p></div>
-    </div>
-    <p class="line r" style="--d:2.4s;text-align:center">Cada interacción <em>deja ganancia a las dos partes</em>.</p>
-    <p class="fine r" style="--d:2.8s;text-align:center">Modelo propuesto por el equipo, en construcción. {H}</p>'''))
-
+INTRO = tour([
+ ("Comercial","Lleva las propuestas al cliente",["co","co"],[("Expectativa del cliente",1,6)]),
+ ("Equipo transversal","Apoya a ambos mundos",["tx","tx"],[("Equilibrio",4,6)]),
+ ("Operaciones","Entrega los proyectos",["op","op","op"],[("Lo que se requiere",2,6)]),
+],[
+ ("Comercial trae la expectativa","Lo que el cliente espera: alcance, plazo y precio. Es lo que comercial necesita poder prometer.",[0],0,[]),
+ ("Operaciones sabe lo que se requiere","El equipo, los conocimientos y el tiempo que hacen falta para entregar de verdad.",[2],2,[]),
+ ("El equipo transversal escucha a las dos","Está entre ambos mundos: conoce la expectativa comercial y la realidad de la operación.",[0,1,2],1,[0,1]),
+ ("Une expectativa y operación","Traduce lo que el cliente espera en lo que se requiere: equipo, conocimientos y herramientas para lograrlo.",[0,1,2],1,[0,1]),
+ ("Se logra el equilibrio","Comercial promete lo que operaciones puede entregar, con un costo competitivo.",[0,1,2],1,[0,1]),
+ ("Cada interacción deja ganancia","Lo que ocurre en la operación vuelve a comercial y viceversa: las dos partes ganan y el equipo transversal aprende.",[0,1,2],1,[0,1])],
+ note="Primera interacción propuesta por el equipo, en construcción.")
+B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equilibrio</em>", INTRO))
 
 B.append(slide("Los casos", "El equipo transversal en <em>cinco casos</em>",
 f'''    <div class="row c3">
