@@ -351,7 +351,7 @@ B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
     <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Arquitectura agéntica <span class="hl">como servicio</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
     <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo del servicio:</p>
-    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Ser reconocidos como expertos técnicos en IA</li><li><span class="hl">2</span>&nbsp; Pasar de proveedor a asesor estratégico</li><li><span class="hl">3</span>&nbsp; Abrir nuevas oportunidades de negocio</li></ul>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Ser reconocidos como expertos técnicos en IA</li><li><span class="hl">2</span>&nbsp; Pasar de proveedor a asesor estratégico</li></ul>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
 </section>
@@ -359,30 +359,44 @@ B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
 ''')
 
 B.append(slide("Cómo lo hacemos", "Expertos certificados <em>para el cliente</em>",
-f'''    <div class="cg">
-      <div class="card win r" style="--d:.5s"><div class="t">1 · Personas certificadas</div><div class="tr-p" style="height:4.6cqw">{person("tx")}{person("tx")}{person("tx")}</div><h3>Certificadas en áreas de conocimiento de IA</h3></div>
+f'''    <div class="cg" style="grid-template-columns:1fr 3.2cqw 1.5fr">
+      <div class="card win r" style="--d:.5s"><div class="t">1 · Personas certificadas</div><div class="tr-p" style="height:4.2cqw">{person("tx")}{person("tx")}{person("tx")}</div><h3>Certificadas en áreas de conocimiento de IA</h3></div>
       <div class="ar r" style="--d:.9s">%%ARROW%%</div>
-      <div class="card r" style="--d:1.1s"><div class="t">2 · Se ponen a disposición del cliente</div><h3>En las fases donde se decide</h3><ul class="sm"><li>Definición de arquitectura</li><li>Refinamiento de diseño</li><li>Toma de decisiones estratégicas</li><li>Y otras fases que el cliente necesite</li></ul></div>
-      <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
-      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Beneficios</div><h3>Beneficios para Tech and Solve</h3><ul class="sm"><li>Nos reconocen como expertos técnicos</li><li>Conocemos al cliente desde un enfoque estratégico</li><li>Entendemos hacia dónde se mueve</li><li>Identificamos proactivamente servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
+      <div class="card r" style="--d:1.1s"><div class="t">2 · A disposición del cliente, en las fases donde se decide</div><ul class="sm" style="columns:2;column-gap:2cqw"><li>Definición de arquitectura</li><li>Refinamiento de diseño</li><li>Toma de decisiones estratégicas</li><li>Y otras fases que el cliente necesite</li></ul></div>
     </div>
-    <p class="line r" style="--d:2.4s;text-align:center">Ofrecer la capacidad nos hace <em>referente y nos abre nuevas oportunidades</em>.</p>
-    <p class="fine r" style="--d:2.8s;text-align:center">Servicio propuesto por el equipo; su alcance, modalidad y precio están por definir. {H}</p>'''))
+    <div class="row c2 r" style="--d:1.7s;margin-top:1.4cqw">
+      <div class="card win"><div class="t">Qué recibe el cliente</div><ul class="sm"><li>Decisiones mejor sustentadas</li><li>Menos riesgo en la arquitectura</li><li>Criterio experto sin contratar ese perfil</li></ul></div>
+      <div class="card hot"><div class="t">Qué gana Tech and Solve</div><ul class="sm"><li>Nos reconocen como expertos técnicos</li><li>Conocemos al cliente de forma estratégica y hacia dónde se mueve</li><li>Identificamos proactivamente servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
+    </div>
+    <p class="fine r" style="--d:2.4s">Servicio propuesto por el equipo; su alcance, modalidad y precio están por definir. {H}</p>'''))
 
 CASES["aa"] = tour([
- ("Cliente","En una fase donde debe decidir",["cl"],[("Definición de arquitectura",1,3),("Decisión con respaldo",4,7)]),
- ("Expertos certificados","Personas certificadas en IA, del equipo transversal",["tx","tx"],[("Modalidades",2,2),("Recomendación · Decisiones · Diseño",3,3),("Estrategia del cliente",5,5),("Conocimiento al RAG",5,7)]),
- ("Comercial","Recibe las oportunidades",["co","co"],[("Oportunidad detectada",6,7)]),
+ ("Cliente","En una fase donde debe decidir",["cl"],[("Definición de arquitectura",1,3),("Decisión con respaldo",4,5)]),
+ ("Expertos certificados","Personas certificadas en IA, del equipo transversal",["tx","tx"],[("Modalidades",2,2),("Recomendación · Decisiones · Diseño",3,3),("Asesor estratégico",5,5)]),
 ],[
  ("El cliente llega a una fase de decisión","Define su arquitectura agéntica, refina un diseño o toma una decisión estratégica sobre IA.",[0],0,[]),
  ("Se ponen expertos a su disposición","Personas certificadas en IA acompañan al cliente. Puede ser por horas, por sesiones de revisión o como acompañamiento continuo durante un proyecto.",[0,1],1,[0]),
  ("Se trabaja la arquitectura","El servicio deja entregables: una recomendación de arquitectura, un registro de decisiones y un diseño refinado.",[0,1],1,[0]),
  ("El cliente decide con respaldo","Decisiones mejor sustentadas, menos riesgo en la arquitectura y criterio experto sin tener que contratar ese perfil.",[0],0,[]),
- ("Conocemos su estrategia","Estando en las decisiones, entendemos hacia dónde se mueve el cliente. Ese conocimiento alimenta el RAG interno.",[0,1],1,[0]),
- ("Se detectan servicios de forma proactiva","El equipo identifica posibles servicios para ofrecerle y se los pasa a comercial.",[1,2],2,[1]),
- ("Nos reconocen como expertos técnicos","El cliente nos ve como referente en IA, y la relación pasa de proveedor a asesor.",[0,1,2],0,[0,1])],
+ ("De proveedor a asesor estratégico","El cliente nos ve como expertos técnicos en IA y nos suma a sus decisiones.",[0,1],1,[0])],
  note="Recorrido propuesto por el equipo; alcance, modalidades y precio están por definir.")
-B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento a <em>la oportunidad</em>", CASES["aa"]))
+B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento <em>al asesor estratégico</em>", CASES["aa"]))
+
+CASES["ex"] = tour([
+ ("Cliente · SURA","Procesamiento de solicitudes de autorización",["cl"],[("Agentes que deciden",1,7)]),
+ ("Expertos certificados","Consultoría en arquitectura agéntica",["tx","tx"],[("Notas de arquitectura",2,3),("Arquitectura transversal",5,7)]),
+ ("Equipos de ejecución","Implementación de las soluciones",["mx","mx","mx"],[("Implementación",4,7)]),
+ ("RAG interno","Conocimiento preparado de SURA",["db"],[("Contexto técnico y de negocio",3,7)]),
+],[
+ ("SURA necesita agilizar la atención","Un nuevo sistema para procesar solicitudes de autorización, con agentes que toman decisiones para atender más rápido a sus clientes.",[0],0,[]),
+ ("Empezamos con una consultoría","Expertos certificados en IA dan consultoría en arquitectura agéntica: dónde está la solución, qué se decide ahora y cómo se gobiernan los agentes.",[0,1],1,[0]),
+ ("Entregamos notas de arquitectura","El cliente decide con respaldo sobre la arquitectura agéntica y sobre cómo medir y controlar a los agentes.",[0,1],1,[0]),
+ ("Aprendemos mucho de SURA","Su negocio, sus lineamientos y sus restricciones técnicas quedan preparados en el RAG interno.",[1,3],3,[2]),
+ ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedirnos apoyo en la implementación de las soluciones.",[0,2],2,[1]),
+ ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones que se ven implicadas.",[1,2],1,[1]),
+ ("Del consejo a un servicio mayor","El servicio de arquitectura abrió la puerta a la ejecución, con el conocimiento del cliente ya preparado.",[0,1,2,3],1,[0,1])],
+ note="Ejemplo de SURA; los hitos se resumen de forma general y el detalle está en la carpeta de SURA.")
+B.append(slide("Ejemplo · SURA", "De la consultoría <em>a la ejecución</em>", CASES["ex"]))
 
 CASES["ak"] = tour([
  ("Cliente","Cada servicio nos lo deja más conocido",["cl"],[("Contexto técnico",2,2),("Contexto de negocio",3,3),("Hacia dónde se mueve",4,4)]),
@@ -399,6 +413,18 @@ CASES["ak"] = tour([
  ("La próxima propuesta arranca más lejos","El equipo consulta el RAG y propone a la medida. Las propuestas ya salen alineadas a las restricciones tecnológicas del cliente, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 B.append(slide("Servicio · Conocimiento del cliente", "Cada servicio <em>conoce más al cliente</em>", CASES["ak"]))
+
+B.append(slide("Qué falta definir · Servicio", "Para ofrecerlo, <em>quedan estas definiciones</em>",
+f'''    <table class="tb r" style="--d:.5s">
+      <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Certificaciones</td><td>¿Qué certificaciones tienen hoy las personas y cuáles necesitamos?</td><td>{P}</td></tr>
+        <tr><td>Capacidad</td><td>¿Cuántas personas hay y qué disponibilidad tienen para el servicio?</td><td>{P}</td></tr>
+        <tr><td>Independencia</td><td>¿Cómo evitamos ser asesor y ejecutor del mismo proyecto sin restar credibilidad al consejo?</td><td>{P}</td></tr>
+        <tr><td>Modalidades y precio</td><td>¿Por horas, por sesiones de revisión o acompañamiento continuo, y a qué precio?</td><td>{P}</td></tr>
+        <tr><td>Medición</td><td>¿Cómo medimos que nos reconocen como expertos y que dejamos de ser solo proveedor?</td><td>{P}</td></tr>
+      </tbody>
+    </table>'''))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]

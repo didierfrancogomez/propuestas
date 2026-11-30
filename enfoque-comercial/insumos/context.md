@@ -485,3 +485,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Beneficio: las próximas propuestas salen alineadas a las restricciones tecnológicas del cliente (slides 15, 17 y 19).
 
 - Slide 16: el objetivo de la sección Arquitectura agéntica como servicio pasó a tres resultados (reconocimiento, asesor estratégico, nuevas oportunidades).
+
+## Sección de arquitectura agéntica reorganizada y ejemplo SURA (v6, 30 nov 2026)
+- Ahora son 21 slides. Se quitaron los pasos repetidos entre el recorrido del servicio y el de conocimiento, se separó qué recibe el cliente de qué gana Tech and Solve, se agregó el ejemplo SURA y una slide de definiciones pendientes. La portada pasó a dos objetivos.

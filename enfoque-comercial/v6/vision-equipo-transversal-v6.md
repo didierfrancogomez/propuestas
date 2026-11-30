@@ -179,3 +179,9 @@ Slide 19, análoga a la 15: cada servicio presta conocimiento del cliente, y los
 **Beneficio adicional (Didier):** las futuras propuestas ya salen alineadas a las restricciones tecnológicas del cliente. Reflejado en el paso 7 de las slides 15 y 19 y en los beneficios de la slide 17.
 
 **Objetivo de la sección (Didier, ajustado):** "un servicio a ofrecer" es el medio, no el objetivo. La portada (slide 16) ahora lista tres objetivos: ser reconocidos como expertos técnicos en IA, pasar de proveedor a asesor estratégico y abrir nuevas oportunidades de negocio.
+
+## 24. Reorganización de la sección de arquitectura agéntica y ejemplo SURA [Didier + Claude]
+
+La sección (slides 16 a 21) quedó así: portada con dos objetivos (reconocidos como expertos técnicos, de proveedor a asesor estratégico); cómo lo hacemos, con qué recibe el cliente y qué gana Tech and Solve; recorrido del servicio hasta la decisión del cliente; ejemplo SURA; conocimiento que deja cada servicio; qué falta definir.
+
+**Ejemplo SURA [Didier]:** se empezó con una consultoría en arquitectura agéntica para un nuevo sistema de procesamiento de solicitudes de autorización con agentes que toman decisiones para agilizar la atención. Después el cliente pidió apoyar la ejecución, con implementación y arquitectura transversal entre todas las soluciones implicadas. Contexto leído de `SURA/` (notas de arquitectura de gestores, torre de control y arquitectura transversal); no se usaron cifras del cliente. El paso 2 y 3 del ejemplo resumen lo que hay en esas notas y se marcan como hipótesis a revisar.
