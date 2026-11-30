@@ -445,3 +445,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Propuestas a la medida (v6, 30 nov 2026)
 - El equipo reutiliza el conocimiento de cada cliente y entrega propuestas técnicas ajustadas a su realidad y al modelo operativo contratado. Ver sección 13 de `v6/vision-equipo-transversal-v6.md`.
+
+## Sección Reconformación de equipos (v6, 30 nov 2026)
+- Se agregaron al final del modelo operativo una portada de sección (objetivo: mayor costo-eficiencia) y la slide "Cómo lo logramos" (menos personas con un harness; el equipo transversal define los perfiles). Ahora son 13 slides.

@@ -127,3 +127,7 @@ El equipo se alimenta del conocimiento que tienen los clientes y puede identific
 ## 13. Propuestas a la medida [Didier]
 
 El equipo también aprende a reutilizar el conocimiento que tiene de cada cliente y entrega propuestas técnicas ajustadas a la realidad de cada cliente y al modelo operativo contratado. Se refleja en el propósito 3 (slide 3), en los pasos 2 y 3 de los casos 1 y 2, en el paso 2 del caso 5 y en el paso 4 de la primera interacción.
+
+## 14. Sección: reconformación de equipos [Didier]
+
+Objetivo: mayor costo-eficiencia. Cómo se logra: menos personas requeridas para operar un servicio con un harness. El equipo transversal le entrega al equipo un harness que agiliza la configuración del ambiente y del desarrollo (conocimiento en metodología de trabajo y buenas prácticas según el objetivo del servicio) y define los perfiles de conocimientos requeridos para prestar el servicio. Son las dos últimas slides del modelo operativo (ahora 13): portada de sección y "Cómo lo logramos".

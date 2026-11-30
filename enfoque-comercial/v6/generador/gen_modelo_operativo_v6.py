@@ -264,6 +264,34 @@ f'''    <table class="tb r" style="--d:.5s">
       </tbody>
     </table>'''))
 
+B.append('''<!-- Sección: Reconformación de equipos -->
+<section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
+  <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
+  <div class="grow" style="justify-content:center">
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Primer alcance</p>
+    <h1 class="r" style="--d:.6s;font-size:5.6cqw;line-height:1.3;font-weight:700;max-width:80cqw;margin-bottom:1.6cqw">Reconformación de <span class="hl">equipos</span></h1>
+    <div class="bar2 r" style="--d:1s"></div>
+    <p class="sub r" style="--d:1.3s">Objetivo: mayor costo-eficiencia</p>
+  </div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+</section>
+
+''')
+
+B.append(slide("Cómo lo logramos", "Menos personas, <em>con un harness</em>",
+f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1fr;align-items:stretch">
+      <div class="card r" style="--d:.5s;text-align:center"><div class="t">Hoy</div><div class="tr-p" style="height:5.4cqw">{person("cl")}{person("cl")}{person("cl")}{person("cl")}{person("cl")}</div><h3 style="margin-top:.6cqw">Más personas por servicio</h3><p style="font-size:1.15cqw">Un equipo grande, con un rol por persona.</p></div>
+      <div class="tr-a on r" style="--d:.9s">{ARR}</div>
+      <div style="display:flex;flex-direction:column;gap:1cqw">
+        <div class="card win r" style="--d:1.1s"><div class="t">El equipo transversal entrega · Harness</div><h3 style="font-size:1.5cqw">Agiliza la configuración del ambiente y del desarrollo</h3><ul style="font-size:1.15cqw"><li>Conocimiento en metodología de trabajo</li><li>Buenas prácticas según el objetivo del servicio</li></ul></div>
+        <div class="card hot r" style="--d:1.5s"><div class="t">El equipo transversal define · Perfiles</div><h3 style="font-size:1.5cqw">Los conocimientos requeridos para prestar el servicio</h3></div>
+      </div>
+      <div class="tr-a on r" style="--d:1.9s">{ARR}</div>
+      <div class="card win r" style="--d:2.1s;text-align:center"><div class="t">Con harness</div><div class="tr-p" style="height:5.4cqw">{person("mx",True)}{person("mx",True)}{person("mx",True)}</div><h3 style="margin-top:.6cqw">Menos personas requeridas</h3><p style="font-size:1.15cqw">Roles mixtos para operar el servicio.</p></div>
+    </div>
+    <p class="line r" style="--d:2.7s;text-align:center">El resultado: <em>mayor costo-eficiencia</em>.</p>
+    <p class="fine r" style="--d:3s;text-align:center">La cantidad de personas es ilustrativa; la definen los perfiles de cada servicio. {H}</p>'''))
+
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
 a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")
