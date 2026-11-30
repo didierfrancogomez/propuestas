@@ -112,9 +112,9 @@ CASES[5] = tour([
  note="Caso propuesto por el equipo; las actividades concretas están por definir.")
 
 CASES["ej"] = tour([
- ("Cliente · Viva","Quiere cobrar la TUA de sus reservas de forma programada",["cl"],[("Pago programado de la TUA",1,9),("Propuesta aceptada",4,7)]),
- ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx",6,9),("Skills + LocalStack",6,9)]),
- ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,9),("Harness con contexto completo",7,9)]),
+ ("Cliente · Viva","Quiere cobrar la TUA de sus reservas de forma programada",["cl"],[("Pago programado de la TUA",1,9),("Propuesta aceptada",4,10)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx",6,9),("Skills + LocalStack",6,9),("RAG interno del cliente",9,10)]),
+ ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,10),("Harness con contexto completo",7,10)]),
 ],[
  ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado, sin doble cobro.",[0],0,[]),
  ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura (dos servicios en AWS que identifican y cobran) y la propuesta técnica para el cliente.",[0,1],1,[0]),
@@ -123,7 +123,9 @@ CASES["ej"] = tour([
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
  ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
  ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
- ("Implementa con menos preocupaciones","El software engineer y el QA se apoyan en el harness para iterar su solución.",[2],2,[])],
+ ("Implementa con menos preocupaciones","El software engineer y el QA se apoyan en el harness para iterar su solución.",[2],2,[]),
+ ("El conocimiento alimenta el RAG interno","Todo lo aprendido del cliente en esta propuesta pasa al RAG interno del equipo transversal: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
+ ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el RAG le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
  note="Ejemplo basado en schedule-payment de Viva; el equipo planteado es una propuesta del equipo.")
 
 TOUR_CSS = r'''

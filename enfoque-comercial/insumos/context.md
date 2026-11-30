@@ -457,3 +457,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Ejemplo Viva: harness Nx (v6, 30 nov 2026)
 - El ejemplo de la slide 14 ahora tiene 8 pasos, con la arquitectura híbrida Fargate + serverless y el harness como solución Nx con LocalStack. Contexto leído de la propuesta v3 de schedule-payment (pago programado de la TUA); no se usaron sus precios ni plazos.
+
+## RAG interno por cliente (v6, 30 nov 2026)
+- El ejemplo de Viva (slide 14) tiene ahora 10 pasos; los dos últimos muestran el RAG interno que se alimenta del conocimiento del cliente y se consulta en la siguiente propuesta.

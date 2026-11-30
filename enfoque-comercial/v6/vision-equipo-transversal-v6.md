@@ -143,3 +143,7 @@ El equipo transversal es el dueño de la preventa técnica. Se refleja en el pro
 ## 17. Ejemplo Viva: paso del harness en Nx [Didier]
 
 Se agregó un paso al ejemplo (ahora 8). El equipo de arquitectura plantea una arquitectura híbrida con Fargate y serverless, y se prepara un harness como solución Nx: un monorepo con todo lo necesario, skills para iniciar el servicio en local junto con LocalStack para desplegarlo también en local, y el conocimiento de las buenas prácticas de implementación para este tipo de solución y el propósito del servicio. El contexto del ejemplo se tomó de `viva/propuestas/scheduled-payment/v3` (es el pago programado de la TUA, Tarifa de Uso de Aeropuerto; dos servicios en AWS; stack NestJS/TypeScript, Lambda, Terraform y Datadog). De ahí no se tomaron cifras de precio ni plazo.
+
+## 18. Ejemplo Viva: el RAG interno [Didier]
+
+Dos pasos más al ejemplo (ahora 10): lo aprendido del cliente en la propuesta (contexto, configuraciones y procesos de negocio) alimenta el RAG interno del equipo transversal, y en la próxima propuesta para el mismo cliente ese RAG le da opciones de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya se conocen. Por validar: dónde vive el RAG, quién lo alimenta y qué datos del cliente se pueden guardar según su contrato.
