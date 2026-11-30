@@ -137,6 +137,7 @@ TOUR_CSS = r'''
 .hp{border-top:1px solid rgba(255,184,77,.35);padding-top:.9cqw}
 .hpt{font-size:1.4cqw;font-weight:700;margin-bottom:.3cqw}
 .hpc{display:flex;flex-wrap:wrap;gap:.5cqw;align-items:center;margin-top:.7cqw}.hpc .tr-c{margin:0}.hpe{color:var(--amb);font-size:1.3cqw}.hpg{font-size:1.1cqw;font-weight:600}
+.hm2 .card{padding:1.1cqw 1.3cqw}.hm2 h3{font-size:1.35cqw;line-height:1.25;margin-bottom:.3cqw}.hm2 li,.hm2 p{font-size:1.05cqw;line-height:1.4}.hm2 li{margin-bottom:.3cqw}
 .pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
 .tour{margin-top:.2cqw}
 .tr-row{display:grid;align-items:stretch}
@@ -315,6 +316,22 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
     <p class="fine r" style="--d:3s;text-align:center">La cantidad de personas es ilustrativa; la definen los perfiles de cada servicio. {H}</p>'''))
 
 B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
+
+B.append(slide("Modelos de harness", "Un harness base <em>por tipo de solución</em>",
+f'''    <div class="hm2" style="display:grid;grid-template-columns:1fr 2.2fr;gap:1.4cqw">
+      <div class="card r" style="--d:.5s"><div class="t">Qué trae todo harness</div>
+        <ul><li>Contexto de la necesidad y la solución</li><li>Metodología de trabajo</li><li>Buenas prácticas según el objetivo</li><li>Herramientas y lenguajes a utilizar</li><li>Skills para no empezar de cero</li><li>Ambiente local para iterar</li></ul></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw">
+      <div class="card win r" style="--d:0.9s"><div class="t">Modelo 1</div><h3>Infraestructura en AWS</h3><p>Crear la infraestructura en AWS.</p></div>
+      <div class="card win r" style="--d:1.1s"><div class="t">Modelo 2</div><h3>Infraestructura en Azure</h3><p>Crear la infraestructura en Azure.</p></div>
+      <div class="card win r" style="--d:1.3s"><div class="t">Modelo 3</div><h3>Aplicación web</h3><p>Desarrollar una aplicación web en Next.js.</p></div>
+      <div class="card win r" style="--d:1.5s"><div class="t">Modelo 4</div><h3>API</h3><p>Desarrollar una aplicación API en NestJS.</p></div>
+      <div class="card win r" style="--d:1.7s"><div class="t">Modelo 5</div><h3>Integración cloud native</h3><p>Desarrollar una integración cloud native.</p></div>
+      <div class="card hot r" style="--d:1.9s"><div class="t">Modelo 6</div><h3>Híbrido: Fargate + serverless</h3><p>Solución Nx en un monorepo, con LocalStack para correrla en local. Es el del ejemplo de Viva.</p></div>
+      </div>
+    </div>
+    <p class="line r" style="--d:2.3s">El equipo transversal <em>entrega el modelo que corresponde</em> a cada propuesta y lo ajusta al cliente.</p>
+    <p class="fine r" style="--d:2.6s">Los modelos son los primeros de un catálogo que crece; el contenido de cada uno está por definir. {H}</p>'''))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]

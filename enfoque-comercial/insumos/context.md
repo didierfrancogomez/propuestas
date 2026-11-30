@@ -460,3 +460,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## RAG interno por cliente (v6, 30 nov 2026)
 - El ejemplo de Viva (slide 14) tiene ahora 10 pasos; los dos últimos muestran el RAG interno que se alimenta del conocimiento del cliente y se consulta en la siguiente propuesta.
+
+## Modelos de harness (v6, 30 nov 2026)
+- Slide 15 (ahora 15 slides): catálogo de seis modelos de harness y lo que trae todo harness.

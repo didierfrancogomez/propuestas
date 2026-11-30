@@ -147,3 +147,7 @@ Se agregó un paso al ejemplo (ahora 8). El equipo de arquitectura plantea una a
 ## 18. Ejemplo Viva: el RAG interno [Didier]
 
 Dos pasos más al ejemplo (ahora 10): lo aprendido del cliente en la propuesta (contexto, configuraciones y procesos de negocio) alimenta el RAG interno del equipo transversal, y en la próxima propuesta para el mismo cliente ese RAG le da opciones de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya se conocen. Por validar: dónde vive el RAG, quién lo alimenta y qué datos del cliente se pueden guardar según su contrato.
+
+## 19. Modelos de harness [Didier]
+
+Slide 15 del modelo operativo: qué trae todo harness (contexto, metodología, buenas prácticas, herramientas y lenguajes, skills, ambiente local) y seis modelos: infraestructura en AWS, infraestructura en Azure, aplicación web (Next.js), API (NestJS), integración cloud native e híbrido Fargate + serverless (solución Nx con LocalStack, el del ejemplo de Viva). La anatomía común es propuesta de Claude, por validar.
