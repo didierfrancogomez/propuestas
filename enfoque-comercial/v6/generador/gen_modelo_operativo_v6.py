@@ -28,6 +28,7 @@ def tour(zones, steps, note="Caso propuesto por el equipo, en construcción."):
         if k: cols.append("3.6cqw"); z.append(f'<div class="tr-a" data-g="{k-1}">{ARR}</div>')
         cols.append("1fr")
         def _pp(x):
+            if x == "db": return '<svg class="pp db" viewBox="0 0 24 34"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="9" rx="9" ry="4"/><path d="M3 9v16c0 2.2 4 4 9 4s9-1.8 9-4V9"/><path d="M3 17c0 2.2 4 4 9 4s9-1.8 9-4"/></g></svg>'
             if "@" not in x: return person(x, x == "mx")
             c, r = x.split("@"); f, t = r.split("-")
             return f'<span class="tr-ps" data-f="{f}" data-t="{t}">{person(c, c == "mx")}</span>'
@@ -159,6 +160,7 @@ TOUR_CSS = r'''
 .tr-a svg{width:100%}.tr-a.on{opacity:1}
 .tr-c{margin-top:.1cqw;font-size:.9cqw;font-weight:600;color:var(--amb);border:1px solid var(--amb);background:rgba(255,184,77,.1);border-radius:99cqw;padding:.2cqw .8cqw;opacity:0;transform:scale(.8);transition:all .4s;white-space:nowrap}
 .tr-c.on{opacity:1;transform:none}
+.pp.db{width:3.6cqw;color:var(--c)}
 .tr-ps{display:none;align-items:flex-end}.tr-ps.on{display:flex}.pp.gh{width:2.1cqw;color:var(--mut);opacity:.7}
 .tr-cap{width:100%;text-align:center;border:0!important;background:none!important;color:var(--mut)!important;font-weight:500;padding:0}
 .tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
@@ -325,24 +327,21 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
 
 B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
 
-B.append(slide("Conocimiento del cliente", "Cada propuesta <em>deja al cliente conocido</em>",
-f'''    <div class="cg">
-      <div class="card r" style="--d:.5s"><div class="t">1 · Propuesta comercial</div><h3>Se trabaja para un cliente</h3><p>El equipo transversal, con comercial, hace la preventa técnica.</p></div>
-      <div class="ar r" style="--d:.9s">%%ARROW%%</div>
-      <div class="card win r" style="--d:1.1s"><div class="t">2 · Conocimiento preparado</div><h3>Queda guardado y organizado</h3><p>Lo aprendido del cliente, listo para consultarse en el RAG interno.</p></div>
-      <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
-      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Se reutiliza</div><h3>La próxima propuesta arranca más lejos</h3><p>El equipo parte de lo que ya sabe de ese cliente.</p></div>
-    </div>
-    <div class="row c2 r" style="--d:2.2s;margin-top:1.4cqw">
-      <div class="card win"><div class="t">Qué queda preparado de cada cliente</div>
-        <div class="pf"><div><b>Técnico</b><span>Restricciones tecnológicas</span><span>Estrategias de solución que prefiere</span><span>Tipos de solución que prefiere</span></div>
-        <div><b>Comercial</b><span>Cómo le gusta que se presenten las propuestas</span></div>
-        <div><b>Negocio</b><span>Dolores que tiene</span><span>Presiones de tiempo que maneja</span></div></div></div>
-      <div class="card"><div class="t">Y también lo que se le entregó</div>
-        <ul class="sm"><li>La arquitectura propuesta y sus alternativas</li><li>El harness creado para su solución</li><li>Las configuraciones y procesos de negocio que ya conocemos</li></ul>
-        <p class="fine" style="font-size:1.05cqw;line-height:1.4;margin-top:.6cqw">El harness pasa a un catálogo de modelos: AWS, Azure, Next.js, NestJS, integración cloud native e híbrido.</p></div>
-    </div>
-    <p class="fine r" style="--d:2.8s">Lo que se guarda de cada cliente depende de lo que permita su contrato. {H}</p>'''))
+CASES["ck"] = tour([
+ ("Cliente","Cada propuesta lo conoce un poco más",["cl"],[("Procesos y sistemas",2,2),("Contrato y restricciones",3,3)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Perfil del cliente",3,3),("Consulta el RAG",6,7)]),
+ ("RAG interno","Conocimiento preparado del cliente",["db"],[("Historial de propuestas",4,7),("Lo entregado",4,7),("Lecciones",4,7)]),
+ ("Operaciones","Implementa y aprende",["op","op"],[("Aporta lecciones",5,5)]),
+],[
+ ("Se trabaja una propuesta para el cliente","El equipo transversal, con comercial, hace la preventa técnica.",[0,1],1,[0]),
+ ("Se aprenden sus procesos y sistemas","Qué hace el negocio y con qué sistemas lo hace: por ejemplo, Navitaire, Adyen y SendGrid en Viva.",[0,1],0,[0]),
+ ("Se aprenden el contrato y sus restricciones","Qué datos se pueden guardar, qué ambientes hay y qué estándares exige. Además, el perfil: qué soluciones prefiere, cómo le gusta que se presenten las propuestas, qué dolores y presiones de tiempo tiene.",[0,1],1,[0]),
+ ("Queda preparado en el RAG interno","El historial de propuestas (qué se aceptó, qué se rechazó y por qué), lo que se le entregó (arquitectura y harness) y las lecciones de cada caso.",[1,2],2,[1]),
+ ("Se mantiene al cierre de cada etapa","Al cerrar cada propuesta y cada proyecto se actualiza. Operaciones aporta lo que aprendió al implementar, y cada dato lleva su fecha.",[1,2,3],2,[1,2]),
+ ("La próxima propuesta consulta el RAG","Pregunta qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya conocemos.",[1,2],1,[1]),
+ ("Arranca más lejos","El equipo parte de lo que ya sabe de ese cliente y propone más rápido, a su medida.",[0,1],1,[0])],
+ note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
+B.append(slide("Conocimiento del cliente", "Cada propuesta <em>deja al cliente conocido</em>", CASES["ck"]))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]

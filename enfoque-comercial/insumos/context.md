@@ -469,3 +469,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Conocimiento del cliente por propuesta (v6, 30 nov 2026)
 - La slide 15 ahora se centra en que cada propuesta comercial deja conocimiento preparado del cliente, que se reutiliza. Reemplaza el enfoque de catálogo de harness.
+
+## Recorrido de conocimiento del cliente (v6, 30 nov 2026)
+- La slide 15 pasó a recorrido interactivo de 7 pasos sobre el conocimiento que deja cada propuesta, con RAG interno y mantenimiento al cierre de cada etapa. Ver sección 20 de `v6/vision-equipo-transversal-v6.md`.

@@ -155,3 +155,9 @@ Slide 15 del modelo operativo: qué trae todo harness (contexto, metodología, b
 **Reorganización (Didier):** cada harness creado para un cliente pasa a un catálogo que considera el perfil del cliente: restricciones tecnológicas, cómo le gusta que se presenten sus propuestas, estrategias y tipos de solución que prefiere, dolores y presiones de tiempo. La slide 15 pasó a "Cada harness deja un catálogo por cliente": flujo de tres pasos (se crea, entra al catálogo, se reutiliza), los seis modelos y el perfil del cliente agrupado en técnico, comercial y negocio (agrupación propuesta por Claude).
 
 **Corrección (Didier):** el eje de la slide 15 no es el catálogo de harness sino que cada propuesta comercial deja un conocimiento preparado del cliente que luego se reutiliza. La slide quedó como "Cada propuesta deja al cliente conocido": propuesta, conocimiento preparado, reutilización; qué queda preparado (técnico, comercial, negocio) y lo que se le entregó (arquitectura y alternativas, harness, configuraciones y procesos). El catálogo de modelos de harness queda como un detalle.
+
+## 20. Conocimiento del cliente: lo que se guarda y cómo se usa [Claude, por validar]
+
+La slide 15 es ahora un recorrido de 7 pasos con cuatro zonas (cliente, equipo transversal, RAG interno, operaciones). Incluye: procesos de negocio y sistemas, contrato y restricciones, perfil (soluciones y estrategias preferidas, cómo presentar propuestas, dolores y presiones de tiempo), historial de propuestas (aceptó, rechazó y por qué), lo entregado (arquitectura y harness), lecciones, quién lo alimenta y cuándo, y cómo se consulta.
+
+Quedan fuera de la slide, para una versión posterior: personas y decisores, estándares y herramientas obligatorias del cliente como ítem propio, oportunidades detectadas y vigencia de cada dato (esta última aparece solo mencionada en el paso 5).
