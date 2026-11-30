@@ -138,6 +138,13 @@ TOUR_CSS = r'''
 .hpt{font-size:1.4cqw;font-weight:700;margin-bottom:.3cqw}
 .hpc{display:flex;flex-wrap:wrap;gap:.5cqw;align-items:center;margin-top:.7cqw}.hpc .tr-c{margin:0}.hpe{color:var(--amb);font-size:1.3cqw}.hpg{font-size:1.1cqw;font-weight:600}
 .hm2 .card{padding:1.1cqw 1.3cqw}.hm2 h3{font-size:1.35cqw;line-height:1.25;margin-bottom:.3cqw}.hm2 li,.hm2 p{font-size:1.05cqw;line-height:1.4}.hm2 li{margin-bottom:.3cqw}
+.cg{display:grid;grid-template-columns:1fr 3.2cqw 1fr 3.2cqw 1fr;align-items:stretch}
+.cg .card{padding:1.1cqw 1.3cqw}.cg h3{font-size:1.4cqw;line-height:1.25;margin-bottom:.3cqw}.cg p{font-size:1.1cqw;line-height:1.4}
+.cg .ar{display:flex;align-items:center;justify-content:center;color:var(--c)}.cg .ar svg{width:100%}
+.pf{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1cqw;margin-top:.3cqw}
+.pf b{display:block;font-size:1.05cqw;color:var(--c);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3cqw}
+.pf span{display:block;font-size:1.05cqw;line-height:1.35;margin-bottom:.25cqw}
+.tr-c.hl2{border-color:var(--c);color:var(--c);background:rgba(34,208,255,.1)}
 .pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
 .tour{margin-top:.2cqw}
 .tr-row{display:grid;align-items:stretch}
@@ -317,21 +324,23 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
 
 B.append(slide("Ejemplo · Viva schedule-payment", "Del equipo completo a <em>dos personas</em>", CASES["ej"]))
 
-B.append(slide("Modelos de harness", "Un harness base <em>por tipo de solución</em>",
-f'''    <div class="hm2" style="display:grid;grid-template-columns:1fr 2.2fr;gap:1.4cqw">
-      <div class="card r" style="--d:.5s"><div class="t">Qué trae todo harness</div>
-        <ul><li>Contexto de la necesidad y la solución</li><li>Metodología de trabajo</li><li>Buenas prácticas según el objetivo</li><li>Herramientas y lenguajes a utilizar</li><li>Skills para no empezar de cero</li><li>Ambiente local para iterar</li></ul></div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw">
-      <div class="card win r" style="--d:0.9s"><div class="t">Modelo 1</div><h3>Infraestructura en AWS</h3><p>Crear la infraestructura en AWS.</p></div>
-      <div class="card win r" style="--d:1.1s"><div class="t">Modelo 2</div><h3>Infraestructura en Azure</h3><p>Crear la infraestructura en Azure.</p></div>
-      <div class="card win r" style="--d:1.3s"><div class="t">Modelo 3</div><h3>Aplicación web</h3><p>Desarrollar una aplicación web en Next.js.</p></div>
-      <div class="card win r" style="--d:1.5s"><div class="t">Modelo 4</div><h3>API</h3><p>Desarrollar una aplicación API en NestJS.</p></div>
-      <div class="card win r" style="--d:1.7s"><div class="t">Modelo 5</div><h3>Integración cloud native</h3><p>Desarrollar una integración cloud native.</p></div>
-      <div class="card hot r" style="--d:1.9s"><div class="t">Modelo 6</div><h3>Híbrido: Fargate + serverless</h3><p>Solución Nx en un monorepo, con LocalStack para correrla en local. Es el del ejemplo de Viva.</p></div>
-      </div>
+B.append(slide("Catálogo de harness", "Cada harness <em>deja un catálogo por cliente</em>",
+f'''    <div class="cg">
+      <div class="card r" style="--d:.5s"><div class="t">1 · Se crea para un cliente</div><h3>Un harness a la medida</h3><p>Parte de un modelo base y se ajusta al caso, como el de Viva.</p></div>
+      <div class="ar r" style="--d:.9s">%%ARROW%%</div>
+      <div class="card win r" style="--d:1.1s"><div class="t">2 · Entra al catálogo</div><h3>Queda disponible</h3><p>Con el cliente al que sirvió y lo que se aprendió de él.</p></div>
+      <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
+      <div class="card hot r" style="--d:1.7s"><div class="t">3 · Se reutiliza</div><h3>La próxima propuesta arranca más lejos</h3><p>El equipo parte de lo que ya funcionó, y no desde cero.</p></div>
     </div>
-    <p class="line r" style="--d:2.3s">El equipo transversal <em>entrega el modelo que corresponde</em> a cada propuesta y lo ajusta al cliente.</p>
-    <p class="fine r" style="--d:2.6s">Los modelos son los primeros de un catálogo que crece; el contenido de cada uno está por definir. {H}</p>'''))
+    <div class="row c2 r" style="--d:2.2s;margin-top:1.4cqw">
+      <div class="card"><div class="t">Modelos de harness en el catálogo</div><div class="tr-cs" style="justify-content:flex-start;min-height:0;margin-top:.3cqw"><span class="tr-c on">Infraestructura en AWS</span><span class="tr-c on">Infraestructura en Azure</span><span class="tr-c on">Aplicación web · Next.js</span><span class="tr-c on">API · NestJS</span><span class="tr-c on">Integración cloud native</span><span class="tr-c on hl2">Híbrido · Fargate + serverless</span></div>
+        <p class="fine" style="margin-top:.8cqw;font-size:1.05cqw;line-height:1.4">Todo harness trae el contexto de la solución, metodología, buenas prácticas, herramientas y lenguajes, skills y ambiente local.</p></div>
+      <div class="card win"><div class="t">Perfil del cliente que se va aprendiendo</div>
+        <div class="pf"><div><b>Técnico</b><span>Restricciones tecnológicas</span><span>Estrategias de solución que prefiere</span><span>Tipos de solución que prefiere</span></div>
+        <div><b>Comercial</b><span>Cómo le gusta que se presenten las propuestas</span></div>
+        <div><b>Negocio</b><span>Dolores que tiene</span><span>Presiones de tiempo que maneja</span></div></div></div>
+    </div>
+    <p class="fine r" style="--d:2.8s">Los modelos son los primeros de un catálogo que crece; el perfil del cliente se alimenta del RAG interno. {H}</p>'''))
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]

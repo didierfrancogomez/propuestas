@@ -151,3 +151,5 @@ Dos pasos más al ejemplo (ahora 10): lo aprendido del cliente en la propuesta (
 ## 19. Modelos de harness [Didier]
 
 Slide 15 del modelo operativo: qué trae todo harness (contexto, metodología, buenas prácticas, herramientas y lenguajes, skills, ambiente local) y seis modelos: infraestructura en AWS, infraestructura en Azure, aplicación web (Next.js), API (NestJS), integración cloud native e híbrido Fargate + serverless (solución Nx con LocalStack, el del ejemplo de Viva). La anatomía común es propuesta de Claude, por validar.
+
+**Reorganización (Didier):** cada harness creado para un cliente pasa a un catálogo que considera el perfil del cliente: restricciones tecnológicas, cómo le gusta que se presenten sus propuestas, estrategias y tipos de solución que prefiere, dolores y presiones de tiempo. La slide 15 pasó a "Cada harness deja un catálogo por cliente": flujo de tres pasos (se crea, entra al catálogo, se reutiliza), los seis modelos y el perfil del cliente agrupado en técnico, comercial y negocio (agrupación propuesta por Claude).

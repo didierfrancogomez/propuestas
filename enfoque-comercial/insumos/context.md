@@ -463,3 +463,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 ## Modelos de harness (v6, 30 nov 2026)
 - Slide 15 (ahora 15 slides): catálogo de seis modelos de harness y lo que trae todo harness.
+
+## Catálogo de harness por cliente (v6, 30 nov 2026)
+- La slide 15 se reorganizó: el harness de cada cliente pasa a un catálogo con el perfil del cliente (técnico, comercial, negocio).
