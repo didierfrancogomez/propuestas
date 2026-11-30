@@ -129,7 +129,7 @@ CASES["ej"] = tour([
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
  ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
  ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
- ("Implementa con menos preocupaciones","El software engineer y el QA se apoyan en el harness para iterar su solución.",[2],2,[]),
+ ("Implementa con menos preocupaciones","El software engineer y el QA iteran su solución con el harness. El equipo transversal aclara qué se vendió y qué no, y revisa la adopción del harness para detectar gaps de conocimiento.",[1,2],2,[1]),
  ("El conocimiento alimenta el RAG interno","Todo lo aprendido del cliente en esta propuesta pasa al RAG interno del equipo transversal: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
  ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el RAG le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
  note="Caso real de Viva; el equipo y los costos son propuesta.", tags=O+" "+H+" "+P)
@@ -251,14 +251,14 @@ B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equil
 
 B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Caso 1 y reconformación de equipos</p></div>
-      <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5 y arquitectura agéntica como servicio</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción, caso 1 y ejemplos</p></div>
-      <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Caso 4</p></div>
-      <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Casos 3 y 4</p></div>
-      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Casos 2 y 5 y conocimiento del cliente</p></div>
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reorienta los servicios de IA y propone modelos operativos que alivianan la estructura de equipos y la hacen costo eficiente.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
+      <div class="card win r" style="--d:0.7s"><div class="t">2 · Referente</div><h3>Referente en inteligencia artificial</h3><p>Lleva a la compañía a un modelo de madurez en IA que la hace destacar por su experticia.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, entrega propuestas que captan a cada cliente y se ajustan a su realidad y al modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
+      <div class="card win r" style="--d:1.3s"><div class="t">4 · Talento</div><h3>Productividad y talento</h3><p>Servicios de uso interno que agilizan el desarrollo de software y mejoran la capacidad de las personas.</p><p class="fine" style="margin-top:.6cqw">Dojos y harness, y adopción interna</p></div>
+      <div class="card hot r" style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Que la IA se use con criterio en Tech and Solve y en los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Sección Gobierno y adopción de IA</p></div>
+      <div class="card hot r" style="--d:1.9s"><div class="t">6 · Oportunidades</div><h3>Oportunidades y conocimiento que se reutiliza</h3><p>Aprende de los clientes y reutiliza ese conocimiento para identificar servicios a vender de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
     </div>
-    <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) son adiciones propuestas; cada uno se ve en los casos y secciones que siguen. {H}</p>'''))
+    <p class="fine r" style="--d:2.4s">Los propósitos 5 y 6 (en ámbar) son adiciones propuestas; cada uno se desarrolla en las secciones que siguen. {H}</p>'''))
 
 B.append(slide("Qué hace el equipo", "Dojos y harness: <em>lo que el equipo entrega</em>",
 f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap:1.6cqw">
@@ -292,7 +292,7 @@ B.append(slide("Qué falta definir", "Para empezar a operarlo, <em>quedan estas 
 f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>Casos</td><td>¿Estos cinco casos cubren lo que debe hacer el equipo, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
+        <tr><td>Secciones</td><td>¿Estas cuatro secciones cubren lo que debe hacer el equipo, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
         <tr><td>Integrantes</td><td>¿Cuántas personas y con qué perfiles forman el equipo?</td><td>{P}</td></tr>
         <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA y preventa técnica, a quién reporta y qué escala?</td><td>{P}</td></tr>
         <tr><td>Roles con IA</td><td>¿Quién define los roles y conocimientos: este equipo u operaciones con su insumo?</td><td>{P}</td></tr>
@@ -481,11 +481,39 @@ B.append(slide("Conocimiento · Propuesta", "Cada propuesta <em>deja al cliente 
 
 B.append(slide("Conocimiento · Servicio", "Cada servicio <em>deja al cliente conocido</em>", CASES["ak"]))
 
+B.append('''<!-- Sección: Gobierno y adopción de IA -->
+<section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
+  <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
+  <div class="grow" style="justify-content:center">
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Gobierno</p>
+    <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Gobierno y adopción <span class="hl">de la IA</span></h1>
+    <div class="bar2 r" style="--d:1s"></div>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que la IA se use con criterio</p>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; En los clientes que no saben cómo gobernarla</li><li><span class="hl">2</span>&nbsp; En nuestros equipos, con lineamientos por rol, capacitación y dojos</li></ul>
+  </div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+</section>
+
+''')
+
+def _f(t): return next(x for x in B if t in x)
+_g3 = _f(">Caso 3 ·").replace("Caso 3 · Gobierno de IA","Gobierno · Clientes").replace("Caso propuesto por el equipo","Recorrido propuesto por el equipo")
+_g4 = _f(">Caso 4 ·").replace("Caso 4 · Hacia adentro","Gobierno · Nuestros equipos").replace("Caso propuesto por el equipo","Recorrido propuesto por el equipo")
+_dj = _f(">Qué hace el equipo<").replace(">Qué hace el equipo<",">Reconformación · Dojos y harness<")
+_vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
+B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
+     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _dj, _f(">Qué falta definir · Reconformación<"),
+     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"), _f(">Qué falta definir · Servicio<"),
+     _f("<!-- Sección: Gobierno y adopción de IA -->"), _g3, _g4,
+     _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
+     _f(">Qué gana cada parte<"), _f(">Qué falta definir<")]
+
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
 a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")
 out = out[:a] + out[b:]
 out = out.replace("</style>", TOUR_CSS + "</style>", 1)
+out = out.replace('<div class="hint">', DEFS + '<div class="hint">', 1)
 out = out.replace("</body>", TOUR_JS + HX_JS + "</body>", 1)
 out = out.replace("button,input,.card'", "button,input,.card,.tour'")
 out = out.replace("<title>Tech and Solve - Enfoque comercial v6</title>", "<title>Tech and Solve - Modelo operativo v6</title>")

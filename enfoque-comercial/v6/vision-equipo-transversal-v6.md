@@ -198,3 +198,14 @@ Se auditaron las slides (desbordes por paso y coherencia de contenido) y se corr
 ## 26. Cómo arrancamos: reducción de equipo [Didier]
 
 Slide 15 del modelo operativo: ofrecer el servicio con menos personas y elegir cómo conformarlo, con talento senior disponible en Tech o contratando talento nuevo. Los pros y contras de cada opción son propuesta de Claude. Se agregó la definición "Talento" a las pendientes de reconformación. El deck tiene 24 slides.
+
+## 27. Reestructura: de casos genéricos a cuatro secciones [Didier + Claude]
+
+Los cinco casos genéricos y la slide "Qué hace el equipo" se absorbieron en secciones, con los ejemplos reales (Viva y SURA) como eje. El deck tiene 22 slides:
+
+1-3. Portada, primera interacción, propósitos (cada uno apunta a su sección).
+4-9. **Reconformación de equipos:** portada, cómo lo logramos, cómo arrancamos, ejemplo Viva (absorbe el caso 1: alcance claro y revisión de adopción), dojos y harness, qué falta definir.
+10-14. **Arquitectura agéntica como servicio:** portada, cómo lo hacemos, recorrido, ejemplo SURA (absorbe el caso 2), qué falta definir.
+15-17. **Gobierno y adopción de la IA:** portada, gobierno en clientes (antes caso 3), adopción en nuestros equipos (antes caso 4).
+18-20. **Conocimiento del cliente:** portada, por propuesta, por servicio (absorbe el caso 5).
+21-22. Qué gana cada parte y qué falta definir (fila "Casos" pasó a "Secciones").

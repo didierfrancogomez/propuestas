@@ -493,3 +493,6 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Ver sección 25 de `v6/vision-equipo-transversal-v6.md`. Deck de 23 slides; costo de referencia $55,2 M vs $37,3 M mensual (tarifas por validar).
 
 - Slide "Cómo arrancamos" en la sección de reconformación (24 slides): menos personas, con talento senior de Tech o talento nuevo.
+
+## Reestructura por secciones (v6, 30 nov 2026)
+- Se eliminaron los casos genéricos 1, 2 y 5 y la slide "Qué hace el equipo" como bloque inicial; el deck son cuatro secciones con ejemplos reales (22 slides). Ver sección 27 de `v6/vision-equipo-transversal-v6.md`.
