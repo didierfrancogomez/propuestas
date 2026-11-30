@@ -348,9 +348,10 @@ B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
   <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
   <div class="grow" style="justify-content:center">
     <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Servicio</p>
-    <h1 class="r" style="--d:.6s;font-size:5.6cqw;line-height:1.3;font-weight:700;max-width:80cqw;margin-bottom:1.6cqw">Arquitectura agéntica <span class="hl">como servicio</span></h1>
+    <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Arquitectura agéntica <span class="hl">como servicio</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s">Objetivo: un servicio a ofrecer</p>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo del servicio:</p>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Ser reconocidos como expertos técnicos en IA</li><li><span class="hl">2</span>&nbsp; Pasar de proveedor a asesor estratégico</li><li><span class="hl">3</span>&nbsp; Abrir nuevas oportunidades de negocio</li></ul>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
 </section>

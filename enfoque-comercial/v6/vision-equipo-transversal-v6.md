@@ -177,3 +177,5 @@ Slide 18: recorrido de 7 pasos. El cliente llega a una fase de decisión; se pon
 Slide 19, análoga a la 15: cada servicio presta conocimiento del cliente, y los de arquitectura agéntica dan mucho más contexto técnico y de negocio. Recorrido de 7 pasos: se presta el servicio, se aprende el contexto técnico, el de negocio, hacia dónde se mueve; queda preparado en el RAG interno; comercial recibe lo aprendido; la próxima propuesta arranca más lejos.
 
 **Beneficio adicional (Didier):** las futuras propuestas ya salen alineadas a las restricciones tecnológicas del cliente. Reflejado en el paso 7 de las slides 15 y 19 y en los beneficios de la slide 17.
+
+**Objetivo de la sección (Didier, ajustado):** "un servicio a ofrecer" es el medio, no el objetivo. La portada (slide 16) ahora lista tres objetivos: ser reconocidos como expertos técnicos en IA, pasar de proveedor a asesor estratégico y abrir nuevas oportunidades de negocio.
