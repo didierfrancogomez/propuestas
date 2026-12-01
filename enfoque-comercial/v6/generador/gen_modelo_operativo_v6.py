@@ -505,7 +505,7 @@ _g4 = _f(">Caso 4 ·").replace("Caso 4 · Hacia adentro","Gobierno · Nuestros e
 _dj = _f(">Qué hace el equipo<").replace(">Qué hace el equipo<",">Reconformación · Dojos y harness<")
 _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
-_co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace("Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance.", "Mismo caso de Viva. Tarifas por rol de Tech and Solve, por confirmar si son costo o tarifa al cliente. Igual alcance.").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2")
+_co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace("Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance.", "Tarifas por rol de Tech and Solve, por confirmar si son costo o tarifa al cliente. Igual alcance.").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2")
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _dj, _f(">Qué falta definir · Reconformación<"),
