@@ -524,3 +524,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Se quitó la slide 27 (anexo Dojos y harness); el deck queda en 26 slides.
 
 - Se quitaron las cuatro slides "Qué falta definir"; el deck queda en 22 slides. Las preguntas abiertas quedan registradas en vision-equipo-transversal-v6.md.
+
+- Versión 7 creada a partir de la v6 final (copia en `v7/` con archivos y generadores renombrados; 22 slides). La v6 no se toca.
