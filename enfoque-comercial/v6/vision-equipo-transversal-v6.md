@@ -244,3 +244,11 @@ La slide 9 pasó a "Si lo replicamos, la ganancia escala", con dos deslizadores:
 ## 33. Léxico financiero y margen sobre ingresos [Didier]
 
 Las slides 8 y 9 hablan como un C level: ingresos, costo del servicio, utilidad bruta y margen bruto. El margen se calcula sobre los ingresos (ingresos = costo / (1 - margen)), no como recargo sobre el costo. Con 30 %, el equipo de hoy genera una utilidad bruta de $23,6 M al mes por equipo y el compacto, cobrando lo mismo, $41,5 M (margen bruto de 52,7 %). La reducción de costo ($17,9 M, 32,4 %) es igual a la utilidad adicional. Pendiente por validar: que las tarifas por rol sean el costo del servicio y que los ingresos de hoy se calculen con ese margen. Esto difiere del ejercicio del deck de IA (recargo sobre el costo), que no se tocó.
+
+## 34. Presión de precio [Didier]
+
+**Dato del cliente (observado, relato del equipo):** los clientes no están dispuestos a pagar el costo del equipo completo; casi obligan a vender al precio del equipo reducido. Es el panorama actual con Viva: aun llevando el precio al nivel del equipo reducido, piden más descuento.
+
+La slide 9 pasó de "la utilidad escala" a "Precio presionado, margen protegido", con tres controles: equipos, margen bruto objetivo (sobre ingresos) y precio que acepta el cliente como porcentaje del precio de lista del equipo completo (50 a 100 %, por defecto 70 %). Resultado con los valores por defecto: al 70 % el equipo completo queda sin utilidad (margen 0 %) y el compacto sostiene 32,4 % de margen bruto ($89,5 M de utilidad con 5 equipos). El compacto resiste un descuento de hasta 32,4 % sobre el precio de lista y mantiene el margen objetivo de 30 %. Por debajo de ese precio, ninguno de los dos mantiene el margen. Los textos de las slides 5 (portada de la sección y "Cómo lo logramos") y 7 (Viva) mencionan la presión del cliente.
+
+**Límite:** el precio de lista se deriva de la tarifa por rol más el margen objetivo; no es el precio real que se le ofreció a Viva. Con el precio real de Viva, la slide mostraría su caso exacto.
