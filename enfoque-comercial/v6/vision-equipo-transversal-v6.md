@@ -260,3 +260,9 @@ La slide mostraba un porcentaje del precio de lista, sin decir cuánto paga el c
 **Orden de la slide 9 (Didier):** quedó como un estado de resultados. Arriba, tres controles: precio por equipo al mes (valor visible), margen bruto objetivo y número de equipos. En el centro, una tabla por equipo y por mes con equipo completo frente a compacto: precio al cliente, costo del servicio, utilidad bruta, margen bruto y precio mínimo para el margen objetivo. Abajo, la utilidad bruta mensual total de N equipos completos frente a N compactos. Los negativos salen en rojo.
 
 **Ajuste (Didier):** en la slide 9 se recuperó el recuadro grande "Lo que el cliente está dispuesto a pagar", con el valor en pesos por equipo al mes y su deslizador al lado, con el costo compacto y el completo como referencias. Debajo van los controles de margen objetivo y de equipos, la tabla comparativa y las dos tarjetas de utilidad total.
+
+## 36. Precio real del cliente: US$10.000 al mes por equipo [Didier]
+
+El cliente está dispuesto a pagar "10 usd al mes". Se interpretó como **US$10.000 al mes por equipo** (por validar con Didier: literalmente son 10 dólares). A la TRM de $3.170 del deck son **$31.700.000**. La TRM de hoy (1 dic 2026) no se pudo confirmar: la búsqueda solo devolvió cifras de 2025, que no se usaron; por validar en la Superfinanciera o el Banco de la República.
+
+Resultado a ese precio: el equipo completo pierde $23.470.072 por equipo al mes (margen -74,0 %) y el compacto pierde $5.568.000 (margen -17,6 %). Para un margen bruto de 30 % el compacto necesitaría $53,24 M, o US$16.795 a la misma TRM. La slide 9 pasó a "Con el precio real, el costo decide" porque ya no se puede decir que el compacto protege el margen a ese precio. Implicación: con un precio así, el costo de $37,3 M del compacto sigue siendo mayor que el precio; la conversación sube a bajar más el costo, subir el alcance o el precio.
