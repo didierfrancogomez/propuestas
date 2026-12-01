@@ -284,3 +284,5 @@ La slide 10 se reorganizó como un veredicto: "A este precio, ningún equipo es 
 **Por validar:** que staffing sea viable a ese precio. La slide no calcula el margen de staffing (faltan las tarifas por persona); es una conclusión de Didier, marcada como hipótesis.
 
 **Orden (Didier):** la slide "Dojos y harness" pasó de la posición 11 al final del deck (25). Las definiciones pendientes de reconformación son ahora la slide 11, y las referencias numéricas a slides posteriores a la 10 en este documento se desplazan una posición.
+
+**Orden (Didier):** la sección Gobierno y adopción de la IA pasó a ser la última del deck (slides 20 a 22), después de Conocimiento del cliente y antes de las slides de cierre (Qué gana cada parte y Qué falta definir) y del anexo de dojos y harness. En la slide de propósitos, el 3 es ahora Conocimiento y el 4 Gobierno, para seguir el orden de las secciones.

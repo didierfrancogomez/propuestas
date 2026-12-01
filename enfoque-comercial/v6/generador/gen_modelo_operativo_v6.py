@@ -290,10 +290,10 @@ B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reconforma los equipos de servicio con menos personas y un harness, a un costo competitivo, y forma al talento para trabajar así.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">2 · Posicionamiento</div><h3>Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas, para que los clientes nos reconozcan como expertos técnicos.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Define cómo usar la IA con criterio en Tech and Solve y acompaña a los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Sección Gobierno y adopción de IA</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Conocimiento</div><h3>Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza para proponer más rápido e identificar servicios de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
     </div>
     <div class="row c2 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
-      <div class="card win " style="--d:1.3s"><div class="t">4 · Conocimiento</div><h3>Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza para proponer más rápido e identificar servicios de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
+      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Define cómo usar la IA con criterio en Tech and Solve y acompaña a los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Sección Gobierno y adopción de IA</p></div>
       <div class="card win " style="--d:1.6s"><div class="t">5 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
     </div>
     <p class="fine r" style="--d:2.2s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
@@ -588,8 +588,8 @@ _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es, _f(">Qué falta definir · Reconformación<"),
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"), _f(">Qué falta definir · Servicio<"),
-     _f("<!-- Sección: Gobierno y adopción de IA -->"), _g3, _g4,
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
+     _f("<!-- Sección: Gobierno y adopción de IA -->"), _g3, _g4,
      _f(">Qué gana cada parte<"), _f(">Qué falta definir<"), _dj]
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
