@@ -586,11 +586,11 @@ f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
-     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es, _dj, _f(">Qué falta definir · Reconformación<"),
+     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es, _f(">Qué falta definir · Reconformación<"),
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"), _f(">Qué falta definir · Servicio<"),
      _f("<!-- Sección: Gobierno y adopción de IA -->"), _g3, _g4,
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
-     _f(">Qué gana cada parte<"), _f(">Qué falta definir<")]
+     _f(">Qué gana cada parte<"), _f(">Qué falta definir<"), _dj]
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
