@@ -332,3 +332,7 @@ Se identifica como la base de lo que cambia al tener el equipo transversal. Al d
 ## Se afirma, sin hipótesis
 
 Se eliminan de todo el deck las etiquetas "Hipótesis" y "Por validar", y los pies que matizaban ("propuesto por el equipo", "por definir", "en construcción"). Se conservan las etiquetas "Observado" y los supuestos factuales de las slides de costos (tarifas igual a costo, sin costo de harness, TRM por confirmar). El deck queda en 27 slides.
+
+## Perfiles y competencias por servicio (slide 11)
+
+Otro beneficio del equipo: define con claridad el perfil que requiere cada servicio y orienta cómo se reúnen esas competencias, no solo cómo se reestructuran los equipos. Slide nueva dentro de Reconformación, tras "Cómo lo logramos", con tres servicios: desarrollo con IA (software engineer y QA con IA), sistemas agénticos (arquitecto y desarrollador con IA) y arquitectura con IA (expertos certificados). El equipo define el perfil de cada servicio y orienta si las competencias se reúnen con formación del talento actual, certificaciones o talento nuevo. Se refleja también en "Cómo lo logramos", en los servicios a operaciones y en "Qué gana cada parte". Deck de 28 slides.

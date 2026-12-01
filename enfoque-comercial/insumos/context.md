@@ -532,3 +532,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - v7, slide 6 nueva "Servicios del equipo": qué ofrece el equipo a sus tres clientes (comercial, operaciones y clientes de Tech and Solve). Deck de 25 slides.
 
 - v7 (27 slides): se agrega el beneficio base "Una sola forma de trabajar, dentro del harness" (slides 4 y 5, tras "La respuesta") y se refleja en propósito 1, servicios a operaciones y "Qué gana cada parte". Se eliminan las etiquetas Hipótesis y Por validar y los pies hedged; el deck afirma.
+
+- v7 (28 slides): nueva slide 11 "Perfiles y competencias" (perfil por servicio: desarrollo con IA, sistemas agénticos, arquitectura con IA) y el equipo orienta cómo se reúnen esas competencias. Reflejado en "Cómo lo logramos", servicios a operaciones y "Qué gana cada parte".

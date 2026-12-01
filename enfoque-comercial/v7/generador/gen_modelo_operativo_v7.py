@@ -322,7 +322,7 @@ f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Interacción</th><th>Qué gana la otra parte</th><th>Qué gana el equipo transversal</th></tr></thead>
       <tbody>
         <tr><td>Con comercial</td><td>Servicios identificados de forma proactiva, propuestas técnicas más sólidas y propuestas comerciales más rápidas.</td><td>Ve las necesidades reales del mercado y de los clientes, y su conocimiento se enriquece.</td></tr>
-        <tr><td>Con operaciones</td><td>Calidad homogénea, uso ordenado de la IA, roles claros, equipos capacitados e implementaciones reutilizables.</td><td>Ve lo que pasa en los proyectos: casos reales para capacitar y conocimiento sobre cómo se hace.</td></tr>
+        <tr><td>Con operaciones</td><td>Calidad homogénea, uso ordenado de la IA, roles y competencias claros, equipos capacitados e implementaciones reutilizables.</td><td>Ve lo que pasa en los proyectos: casos reales para capacitar y conocimiento sobre cómo se hace.</td></tr>
         <tr class="us"><td>Para la compañía</td><td colspan="2">Un costo competitivo con equipos compactos, conocimiento propio sobre soluciones agénticas y margen reinvertido en nuevos servicios.</td></tr>
       </tbody>
     </table>
@@ -364,7 +364,7 @@ f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1
       <div class="tr-a on r" style="--d:.9s">{ARR}</div>
       <div style="display:flex;flex-direction:column;gap:1cqw">
         <div class="card win r" style="--d:1.1s"><div class="t">El equipo transversal entrega · Harness</div><h3 style="font-size:1.5cqw">Agiliza la configuración del ambiente y del desarrollo</h3><ul style="font-size:1.15cqw"><li>Conocimiento en metodología de trabajo</li><li>Buenas prácticas según el objetivo del servicio</li></ul></div>
-        <div class="card hot r" style="--d:1.5s"><div class="t">El equipo transversal define · Perfiles</div><h3 style="font-size:1.5cqw">Los conocimientos requeridos para prestar el servicio</h3></div>
+        <div class="card hot r" style="--d:1.5s"><div class="t">El equipo transversal define · Perfiles y competencias</div><h3 style="font-size:1.5cqw">Lo que se requiere para prestar el servicio</h3></div>
       </div>
       <div class="tr-a on r" style="--d:1.9s">{ARR}</div>
       <div class="card win r" style="--d:2.1s;text-align:center"><div class="t">Con harness</div><div class="tr-p" style="height:5.4cqw">{person("mx",True)}{person("mx",True)}</div><h3 style="margin-top:.6cqw">Menos personas requeridas</h3><p style="font-size:1.15cqw">Roles mixtos para operar el servicio.</p></div>
@@ -644,7 +644,7 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
         <ul><li><b>Preventa técnica:</b> propuestas a la medida de cada cliente</li><li><b>Servicios proactivos:</b> identificados desde lo que ya sabemos del cliente</li><li><b>Conocimiento del cliente:</b> reutilizado en cada propuesta</li><li><b>Costo competitivo:</b> alcance, tiempo y costo con equipos compactos</li></ul>
         <p class="fine" style="margin-top:.6cqw">Primera interacción y Conocimiento del cliente</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">Cliente interno</div><h3>Área de operaciones</h3>
-        <ul><li><b>Reconformación de equipos:</b> perfiles y tamaño de cada servicio</li><li><b>Paquete por proyecto:</b> diseño de solución, harness e inducción</li><li><b>Claridad de alcance:</b> qué se vendió y qué no</li><li><b>Talento con IA:</b> capacitación y harness a medida</li><li><b>Calidad homogénea:</b> lineamientos en el harness y revisión de su adopción</li></ul>
+        <ul><li><b>Reconformación de equipos:</b> perfiles, competencias y tamaño de cada servicio</li><li><b>Paquete por proyecto:</b> diseño de solución, harness e inducción</li><li><b>Claridad de alcance:</b> qué se vendió y qué no</li><li><b>Talento con IA:</b> capacitación y harness a medida</li><li><b>Calidad homogénea:</b> lineamientos en el harness y revisión de su adopción</li></ul>
         <p class="fine" style="margin-top:.6cqw">Reconformación de equipos y Talento</p></div>
       <div class="card win r" style="--d:1.0s"><div class="t">Cliente externo</div><h3>Clientes de Tech and Solve</h3>
         <ul><li><b>Arquitectura agéntica:</b> expertos certificados en sus decisiones</li><li><b>Gestión y gobierno de IA:</b> modelo, operación y adopción en su organización</li><li><b>Propuestas ajustadas:</b> a su realidad y a su modelo operativo, junto con comercial</li></ul>
@@ -681,8 +681,24 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
     </div>
     <div class="card hot r" style="--d:1.7s;margin-top:1.3cqw"><h3 style="margin:0">El harness no sustituye el conocimiento de las personas: sustituye la carga de tener que recordarlo todo.</h3></div>'''))
 
+
+# ---------- Perfiles y competencias por servicio ----------
+B.append(slide("Perfiles y competencias", "Cada servicio tiene <em>su perfil</em>",
+f'''    <div class="row c3 pr" style="gap:1.3cqw">
+      <div class="card win r" style="--d:0.4s"><div class="t">Desarrollo con IA</div><h3>Equipos compactos de roles mixtos</h3>
+        <p><b>Perfil:</b> software engineer y QA con IA</p>
+        <ul><li>Asistentes de codificación: Claude, MCP y skills</li><li>Trabajo apoyado en el harness</li><li>Criterio de calidad y de pruebas</li></ul></div>
+      <div class="card win r" style="--d:0.7s"><div class="t">Sistemas agénticos</div><h3>Construir soluciones agénticas</h3>
+        <p><b>Perfil:</b> arquitecto y desarrollador con IA</p>
+        <ul><li>Diseño de agentes y su orquestación</li><li>Evaluación y control de los agentes</li><li>Integración con los sistemas del cliente</li></ul></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">Arquitectura con IA</div><h3>Acompañar decisiones de arquitectura</h3>
+        <p><b>Perfil:</b> expertos certificados en IA</p>
+        <ul><li>Definición y refinamiento de arquitecturas agénticas</li><li>Decisiones estratégicas y su registro</li><li>Criterio para gobernar a los agentes</li></ul></div>
+    </div>
+    <div class="card hot r" style="--d:1.5s;margin-top:1.3cqw"><div class="t">Qué hace el equipo transversal</div><h3 style="margin:0">Define el perfil de cada servicio y orienta cómo se reúnen esas competencias: formación del talento actual, certificaciones o talento nuevo.</h3></div>'''))
+
 B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f('">Lo que cambia</p>'), _f('">Lo que cambia · Beneficios</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
-     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
+     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f('">Perfiles y competencias</p>'), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
      _f("<!-- Sección: Uso de la IA en talento tech -->"), _f(">Talento · Uso de la IA<"),
