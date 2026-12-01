@@ -458,8 +458,8 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 ## Ejemplo Viva: harness Nx (v6, 30 nov 2026)
 - El ejemplo de la slide 14 ahora tiene 8 pasos, con la arquitectura híbrida Fargate + serverless y el harness como solución Nx con LocalStack. Contexto leído de la propuesta v3 de schedule-payment (pago programado de la TUA); no se usaron sus precios ni plazos.
 
-## RAG interno por cliente (v6, 30 nov 2026)
-- El ejemplo de Viva (slide 14) tiene ahora 10 pasos; los dos últimos muestran el RAG interno que se alimenta del conocimiento del cliente y se consulta en la siguiente propuesta.
+## conocimiento centralizado en las herramientas de Tech and Solve por cliente (v6, 30 nov 2026)
+- El ejemplo de Viva (slide 14) tiene ahora 10 pasos; los dos últimos muestran el conocimiento centralizado en las herramientas de Tech and Solve que se alimenta del conocimiento del cliente y se consulta en la siguiente propuesta.
 
 ## Modelos de harness (v6, 30 nov 2026)
 - Slide 15 (ahora 15 slides): catálogo de seis modelos de harness y lo que trae todo harness.
@@ -471,7 +471,7 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - La slide 15 ahora se centra en que cada propuesta comercial deja conocimiento preparado del cliente, que se reutiliza. Reemplaza el enfoque de catálogo de harness.
 
 ## Recorrido de conocimiento del cliente (v6, 30 nov 2026)
-- La slide 15 pasó a recorrido interactivo de 7 pasos sobre el conocimiento que deja cada propuesta, con RAG interno y mantenimiento al cierre de cada etapa. Ver sección 20 de `v6/vision-equipo-transversal-v6.md`.
+- La slide 15 pasó a recorrido interactivo de 7 pasos sobre el conocimiento que deja cada propuesta, con conocimiento centralizado en las herramientas de Tech and Solve y mantenimiento al cierre de cada etapa. Ver sección 20 de `v6/vision-equipo-transversal-v6.md`.
 
 ## Sección Arquitectura agéntica como servicio (v6, 30 nov 2026)
 - Se agregaron la portada de sección y "Cómo lo hacemos" (ahora 17 slides).

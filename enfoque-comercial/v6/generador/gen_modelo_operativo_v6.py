@@ -119,7 +119,7 @@ CASES[5] = tour([
 
 CASES["ej"] = tour([
  ("Cliente · Viva","Quiere cobrar la TUA de sus reservas de forma programada",["cl"],[("Pago programado de la TUA",1,9),("Propuesta aceptada",4,10)]),
- ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx",6,9),("Skills + LocalStack",6,9),("RAG interno del cliente",9,10)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx",6,9),("Skills + LocalStack",6,9),("Conocimiento centralizado",9,10)]),
  ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,10),("Harness con contexto completo",7,10)]),
 ],[
  ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado, sin doble cobro.",[0],0,[]),
@@ -130,8 +130,8 @@ CASES["ej"] = tour([
  ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
  ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
  ("Implementa con menos preocupaciones","El software engineer y el QA iteran su solución con el harness. El equipo transversal aclara qué se vendió y qué no, y revisa la adopción del harness para detectar gaps de conocimiento.",[1,2],2,[1]),
- ("El conocimiento alimenta el RAG interno","Todo lo aprendido del cliente en esta propuesta pasa al RAG interno del equipo transversal: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
- ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el RAG le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
+ ("El conocimiento queda centralizado","Todo lo aprendido del cliente en esta propuesta se guarda en las herramientas de conocimiento de Tech and Solve: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
+ ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el conocimiento centralizado le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
  note="Caso real de Viva; el equipo planteado es propuesta.", tags=O+" "+H)
 
 TOUR_CSS = r'''
@@ -368,16 +368,16 @@ f'''    <table class="tb r" style="--d:.5s">
 
 CASES["ck"] = tour([
  ("Cliente","Cada propuesta lo conoce un poco más",["cl"],[("Procesos y sistemas",2,2),("Contrato y restricciones",3,3)]),
- ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Perfil del cliente",3,3),("Consulta el RAG",6,7),("Alineada a sus restricciones",7,7)]),
- ("RAG interno","Conocimiento preparado del cliente",["db"],[("Historial de propuestas",4,7),("Lo entregado",4,7),("Lecciones",4,7)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Perfil del cliente",3,3),("Consulta el conocimiento",6,7),("Alineada a sus restricciones",7,7)]),
+ ("Conocimiento centralizado","Herramientas de Tech and Solve",["db"],[("Historial de propuestas",4,7),("Lo entregado",4,7),("Lecciones",4,7)]),
  ("Operaciones","Implementa y aprende",["op","op"],[("Aporta lecciones",5,5)]),
 ],[
  ("Se trabaja una propuesta para el cliente","El equipo transversal, con comercial, hace la preventa técnica.",[0,1],1,[0]),
  ("Se aprenden sus procesos y sistemas","Qué hace el negocio y con qué sistemas lo hace: por ejemplo, Navitaire, Adyen y SendGrid en Viva.",[0,1],0,[0]),
  ("Se aprenden el contrato y sus restricciones","Qué datos se pueden guardar, qué ambientes hay y qué estándares exige. Además, el perfil: qué soluciones prefiere, cómo le gusta que se presenten las propuestas, qué dolores y presiones de tiempo tiene.",[0,1],1,[0]),
- ("Queda preparado en el RAG interno","El historial de propuestas (qué se aceptó, qué se rechazó y por qué), lo que se le entregó (arquitectura y harness) y las lecciones de cada caso.",[1,2],2,[1]),
+ ("Queda preparado y centralizado","El historial de propuestas (qué se aceptó, qué se rechazó y por qué), lo que se le entregó (arquitectura y harness) y las lecciones de cada caso.",[1,2],2,[1]),
  ("Se mantiene al cierre de cada etapa","Al cerrar cada propuesta y cada proyecto se actualiza. Operaciones aporta lo que aprendió al implementar, y cada dato lleva su fecha.",[1,2,3],2,[1,2]),
- ("La próxima propuesta consulta el RAG","Pregunta qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya conocemos.",[1,2],1,[1]),
+ ("La próxima propuesta consulta el conocimiento","Se consulta en las herramientas de Tech and Solve qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya conocemos.",[1,2],1,[1]),
  ("Arranca más lejos","El equipo parte de lo que ya sabe de ese cliente y propone más rápido, a su medida y ya alineado a sus restricciones tecnológicas.",[0,1],1,[0])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 
@@ -424,12 +424,12 @@ CASES["ex"] = tour([
  ("Cliente · SURA","Procesamiento de solicitudes de autorización",["cl"],[("Agentes que deciden",1,7)]),
  ("Expertos certificados","Consultoría en arquitectura agéntica",["tx","tx"],[("Notas de arquitectura",2,3),("Arquitectura transversal",5,7)]),
  ("Operaciones · ejecución","Implementación de las soluciones",["mx","mx","mx"],[("Implementación",4,7)]),
- ("RAG interno","Conocimiento preparado de SURA",["db"],[("Contexto técnico y de negocio",3,7)]),
+ ("Conocimiento centralizado","Herramientas de Tech and Solve",["db"],[("Contexto técnico y de negocio",3,7)]),
 ],[
  ("SURA necesita agilizar la atención","Un nuevo sistema para procesar solicitudes de autorización, con agentes que toman decisiones para atender más rápido a sus clientes.",[0],0,[]),
  ("Empezamos con una consultoría","Expertos certificados en IA dan consultoría en arquitectura agéntica: dónde está la solución, qué se decide ahora y cómo se gobiernan los agentes.",[0,1],1,[0]),
  ("Entregamos notas de arquitectura","El cliente decide con respaldo sobre la arquitectura agéntica y sobre cómo medir y controlar a los agentes.",[0,1],1,[0]),
- ("Aprendemos mucho de SURA","Su negocio, sus lineamientos y sus restricciones técnicas quedan preparados en el RAG interno.",[1,3],3,[2]),
+ ("Aprendemos mucho de SURA","Su negocio, sus lineamientos y sus restricciones técnicas quedan centralizados en las herramientas de conocimiento de Tech and Solve.",[1,3],3,[2]),
  ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedirnos apoyo en la implementación de las soluciones.",[0,2],2,[1]),
  ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones que se ven implicadas.",[1,2],1,[1]),
  ("Del consejo a un servicio mayor","El servicio de arquitectura abrió la puerta a la ejecución, con el conocimiento del cliente ya preparado.",[0,1,2,3],1,[0,1])],
@@ -438,17 +438,17 @@ B.append(slide("Ejemplo · SURA", "De la consultoría <em>a la ejecución</em>",
 
 CASES["ak"] = tour([
  ("Cliente","Cada servicio nos lo deja más conocido",["cl"],[("Contexto técnico",2,2),("Contexto de negocio",3,3),("Hacia dónde se mueve",4,4)]),
- ("Expertos certificados","Acompañan las decisiones del cliente",["tx","tx"],[("Perfil actualizado",5,5),("Consulta el RAG",7,7),("Alineada a sus restricciones",7,7)]),
- ("RAG interno","Conocimiento preparado del cliente",["db"],[("Arquitectura y decisiones",5,7),("Estrategia y prioridades",5,7),("Lecciones",5,7)]),
+ ("Expertos certificados","Acompañan las decisiones del cliente",["tx","tx"],[("Perfil actualizado",5,5),("Consulta el conocimiento",7,7),("Alineada a sus restricciones",7,7)]),
+ ("Conocimiento centralizado","Herramientas de Tech and Solve",["db"],[("Arquitectura y decisiones",5,7),("Estrategia y prioridades",5,7),("Lecciones",5,7)]),
  ("Comercial","Recibe lo que se aprende",["co","co"],[("Oportunidades",6,7)]),
 ],[
  ("Se presta el servicio","Los expertos certificados acompañan al cliente en una decisión de arquitectura, de diseño o estratégica.",[0,1],1,[0]),
  ("Aprendemos su contexto técnico","Su arquitectura actual, sus sistemas, sus restricciones y estándares, y qué soluciones prefiere.",[0,1],1,[0]),
  ("Aprendemos su contexto de negocio","Sus procesos, sus dolores, sus presiones de tiempo y cómo toma decisiones.",[0,1],1,[0]),
  ("Entendemos hacia dónde se mueve","Al estar en las decisiones estratégicas, vemos sus prioridades y su rumbo, más allá del proyecto puntual.",[0,1],1,[0]),
- ("Queda preparado en el RAG interno","La arquitectura y las decisiones tomadas, su estrategia y prioridades, y las lecciones del servicio, cada dato con su fecha.",[1,2],2,[1]),
+ ("Queda preparado y centralizado","La arquitectura y las decisiones tomadas, su estrategia y prioridades, y las lecciones del servicio, cada dato con su fecha.",[1,2],2,[1]),
  ("Comercial recibe lo aprendido","Las oportunidades detectadas pasan a comercial, que ya conoce mejor al cliente.",[2,3],3,[2]),
- ("La próxima propuesta arranca más lejos","El equipo consulta el RAG y propone a la medida. Las propuestas ya salen alineadas a las restricciones tecnológicas del cliente, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
+ ("La próxima propuesta arranca más lejos","El equipo consulta el conocimiento centralizado y propone a la medida. Las propuestas ya salen alineadas a las restricciones tecnológicas del cliente, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 
 B.append(slide("Qué falta definir · Servicio", "Para ofrecerlo, <em>quedan estas definiciones</em>",

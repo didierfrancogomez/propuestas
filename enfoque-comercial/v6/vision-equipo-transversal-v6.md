@@ -144,9 +144,9 @@ El equipo transversal es el dueño de la preventa técnica. Se refleja en el pro
 
 Se agregó un paso al ejemplo (ahora 8). El equipo de arquitectura plantea una arquitectura híbrida con Fargate y serverless, y se prepara un harness como solución Nx: un monorepo con todo lo necesario, skills para iniciar el servicio en local junto con LocalStack para desplegarlo también en local, y el conocimiento de las buenas prácticas de implementación para este tipo de solución y el propósito del servicio. El contexto del ejemplo se tomó de `viva/propuestas/scheduled-payment/v3` (es el pago programado de la TUA, Tarifa de Uso de Aeropuerto; dos servicios en AWS; stack NestJS/TypeScript, Lambda, Terraform y Datadog). De ahí no se tomaron cifras de precio ni plazo.
 
-## 18. Ejemplo Viva: el RAG interno [Didier]
+## 18. Ejemplo Viva: el conocimiento centralizado en las herramientas de Tech and Solve [Didier]
 
-Dos pasos más al ejemplo (ahora 10): lo aprendido del cliente en la propuesta (contexto, configuraciones y procesos de negocio) alimenta el RAG interno del equipo transversal, y en la próxima propuesta para el mismo cliente ese RAG le da opciones de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya se conocen. Por validar: dónde vive el RAG, quién lo alimenta y qué datos del cliente se pueden guardar según su contrato.
+Dos pasos más al ejemplo (ahora 10): lo aprendido del cliente en la propuesta (contexto, configuraciones y procesos de negocio) alimenta el conocimiento centralizado en las herramientas de Tech and Solve del equipo transversal, y en la próxima propuesta para el mismo cliente ese conocimiento centralizado le da opciones de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya se conocen. Por validar: dónde vive el conocimiento centralizado, quién lo alimenta y qué datos del cliente se pueden guardar según su contrato.
 
 ## 19. Modelos de harness [Didier]
 
@@ -158,7 +158,7 @@ Slide 15 del modelo operativo: qué trae todo harness (contexto, metodología, b
 
 ## 20. Conocimiento del cliente: lo que se guarda y cómo se usa [Claude, por validar]
 
-La slide 15 es ahora un recorrido de 7 pasos con cuatro zonas (cliente, equipo transversal, RAG interno, operaciones). Incluye: procesos de negocio y sistemas, contrato y restricciones, perfil (soluciones y estrategias preferidas, cómo presentar propuestas, dolores y presiones de tiempo), historial de propuestas (aceptó, rechazó y por qué), lo entregado (arquitectura y harness), lecciones, quién lo alimenta y cuándo, y cómo se consulta.
+La slide 15 es ahora un recorrido de 7 pasos con cuatro zonas (cliente, equipo transversal, conocimiento centralizado en las herramientas de Tech and Solve, operaciones). Incluye: procesos de negocio y sistemas, contrato y restricciones, perfil (soluciones y estrategias preferidas, cómo presentar propuestas, dolores y presiones de tiempo), historial de propuestas (aceptó, rechazó y por qué), lo entregado (arquitectura y harness), lecciones, quién lo alimenta y cuándo, y cómo se consulta.
 
 Quedan fuera de la slide, para una versión posterior: personas y decisores, estándares y herramientas obligatorias del cliente como ítem propio, oportunidades detectadas y vigencia de cada dato (esta última aparece solo mencionada en el paso 5).
 
@@ -170,11 +170,11 @@ Objetivo: un servicio a ofrecer. Cómo: personas certificadas en áreas de conoc
 
 ## 22. Recorrido del servicio de arquitectura agéntica [Claude, por validar]
 
-Slide 18: recorrido de 7 pasos. El cliente llega a una fase de decisión; se ponen expertos a su disposición (modalidades: por horas, sesiones de revisión o acompañamiento continuo); se trabaja la arquitectura (entregables: recomendación de arquitectura, registro de decisiones, diseño refinado); el cliente decide con respaldo; conocemos su estrategia y alimenta el RAG; se detectan servicios proactivamente y pasan a comercial; nos reconocen como expertos técnicos. Pendiente: certificaciones, cuántas personas y disponibilidad, y cómo evitar conflicto entre asesor y ejecutor.
+Slide 18: recorrido de 7 pasos. El cliente llega a una fase de decisión; se ponen expertos a su disposición (modalidades: por horas, sesiones de revisión o acompañamiento continuo); se trabaja la arquitectura (entregables: recomendación de arquitectura, registro de decisiones, diseño refinado); el cliente decide con respaldo; conocemos su estrategia y alimenta el conocimiento centralizado; se detectan servicios proactivamente y pasan a comercial; nos reconocen como expertos técnicos. Pendiente: certificaciones, cuántas personas y disponibilidad, y cómo evitar conflicto entre asesor y ejecutor.
 
 ## 23. Conocimiento del cliente desde el servicio [Didier]
 
-Slide 19, análoga a la 15: cada servicio presta conocimiento del cliente, y los de arquitectura agéntica dan mucho más contexto técnico y de negocio. Recorrido de 7 pasos: se presta el servicio, se aprende el contexto técnico, el de negocio, hacia dónde se mueve; queda preparado en el RAG interno; comercial recibe lo aprendido; la próxima propuesta arranca más lejos.
+Slide 19, análoga a la 15: cada servicio presta conocimiento del cliente, y los de arquitectura agéntica dan mucho más contexto técnico y de negocio. Recorrido de 7 pasos: se presta el servicio, se aprende el contexto técnico, el de negocio, hacia dónde se mueve; queda preparado en el conocimiento centralizado en las herramientas de Tech and Solve; comercial recibe lo aprendido; la próxima propuesta arranca más lejos.
 
 **Beneficio adicional (Didier):** las futuras propuestas ya salen alineadas a las restricciones tecnológicas del cliente. Reflejado en el paso 7 de las slides 15 y 19 y en los beneficios de la slide 17.
 
@@ -224,3 +224,7 @@ Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`)
 Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`): un mes de trabajo, equipo de 5 ($55.170.072) frente a equipo compacto ($37.268.000), $17.902.072 menos al mes (32,4 %). Va después del ejemplo de Viva, dentro de reconformación. Se toma del mismo generador, así que se actualiza sola si cambian las tarifas, que siguen por validar. El deck tiene 23 slides.
 
 **Ajuste (Didier):** en la slide 7 (ejemplo de Viva) se quitaron los indicadores de costo del paso 3 y la etiqueta "Por validar" del pie. Los costos quedan en las slides 5 y 8.
+
+## 30. Lenguaje: conocimiento centralizado en vez de RAG [Didier]
+
+En el deck ya no se usa el término RAG. Se habla de conocimiento del cliente centralizado en las herramientas de conocimiento de Tech and Solve, que el equipo transversal consulta en cada propuesta. En este documento, las menciones anteriores a RAG se leen con ese sentido. Cuál es la herramienta concreta queda por definir (pregunta "Catálogo" en las definiciones pendientes).
