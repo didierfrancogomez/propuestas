@@ -189,20 +189,20 @@ TOUR_CSS = r'''
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
 '''
 ES_JS = r'''<script>
-(function(){var q=document.getElementById('esql');if(!q)return;var r=document.getElementById('esl'),g=document.getElementById('esgl');var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
+(function(){var r=document.getElementById('esl');if(!r)return;var g=document.getElementById('esgl');var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
 function cop(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('es-CO')}
 function pc(x){return x.toFixed(1).replace('.',',')+' %'}
 function set(i,t){document.getElementById(i).textContent=t}
 function col(i,v){document.getElementById(i).style.color=v}
-function upd(){var TRM=+root.dataset.trm,P=+q.value*1e6,n=+r.value,m=+g.value/100,g5=P-T5,g2=P-T2;set('espu','US$'+Math.round(P/TRM).toLocaleString('es-CO')+' al mes × TRM $'+TRM.toLocaleString('es-CO'));
- set('espr',cop(P));set('esg',g.value+' %');set('esn',n);set('esm2','Costo compacto '+cop(T2));set('esm5','Costo completo '+cop(T5));
+function upd(){var TRM=+root.dataset.trm,P=+root.dataset.usd*TRM,n=+r.value,m=+g.value/100,g5=P-T5,g2=P-T2;
+ set('espr',cop(P));set('esg',g.value+' %');set('esn',n);
  [].forEach.call(document.querySelectorAll('.en'),function(e){e.textContent=n});
  set('t1a',cop(P));set('t1b',cop(P));set('t2a',cop(T5));set('t2b',cop(T2));
  set('t3a',cop(g5));set('t3b',cop(g2));col('t3a',g5<0?'#FF6B6B':'#fff');col('t3b',g2<0?'#FF6B6B':'#22D0FF');
  set('t4a',pc(g5/P*100));set('t4b',pc(g2/P*100));col('t4a',g5<0?'#FF6B6B':'#fff');col('t4b',g2<0?'#FF6B6B':'#fff');
  set('t5a',cop(T5/(1-m)));set('t5b',cop(T2/(1-m)));
  set('etotA',cop(g5*n)+' al mes');set('etotB',cop(g2*n)+' al mes');col('etotA',g5<0?'#FF6B6B':'#fff');col('etotB',g2<0?'#FF6B6B':'#22D0FF')}
-[q,r,g].forEach(function(e){e.addEventListener('input',upd)});upd()})();
+[r,g].forEach(function(e){e.addEventListener('input',upd)});upd()})();
 </script>
 '''
 HX_JS = r'''<script>
@@ -527,14 +527,13 @@ _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace(">Costo mensual<", ">Costo del servicio · mensual<").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Reducción de costo</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
 _es = slide("Ejemplo · Presión de precio", "Con el precio real, <em>el costo decide</em>",
-f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%" data-trm="3170">
-      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:1.8cqw;align-items:center">
-        <div class="card hot" style="padding:.7cqw 1.4cqw"><div class="t" style="margin-bottom:.1cqw">Lo que el cliente está dispuesto a pagar</div><div style="display:flex;align-items:baseline;gap:.8cqw"><span class="big" style="font-size:3.3cqw;color:var(--amb);line-height:1.1" id="espr">-</span><span style="font-size:1.1cqw;color:var(--mut)">por equipo, al mes</span></div><div style="font-size:1.1cqw;color:var(--mut);margin-top:.1cqw" id="espu">-</div></div>
-        <div><input type="range" id="esql" min="25" max="80" step="0.1" value="31.7"><div style="display:flex;justify-content:space-between;font-size:1cqw;color:var(--mut);margin-top:.4cqw"><span>$25 M</span><span id="esm2">-</span><span id="esm5">-</span><span>$80 M</span></div></div>
-      </div>
-      <div class="row c2" style="gap:1.8cqw;margin-top:1.1cqw">
-        <div><div class="sl-l" style="margin-bottom:.4cqw">Margen bruto objetivo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30"></div>
-        <div><div class="sl-l" style="margin-bottom:.4cqw">Equipos de servicio: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
+f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%" data-trm="3170" data-usd="10000">
+      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:2cqw;align-items:center">
+        <div class="card hot" style="padding:.9cqw 1.5cqw"><div class="t" style="margin-bottom:.1cqw">Lo que el cliente está dispuesto a pagar</div><div style="display:flex;align-items:baseline;gap:.8cqw"><span class="big" style="font-size:3.4cqw;color:var(--amb);line-height:1.1" id="espr">-</span><span style="font-size:1.1cqw;color:var(--mut)">por equipo, al mes</span></div><div style="font-size:1.15cqw;color:var(--mut);margin-top:.1cqw">US$10.000 al mes × TRM $3.170 · valor fijo</div></div>
+        <div>
+          <div class="sl-l" style="margin-bottom:.4cqw">Margen bruto objetivo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30">
+          <div class="sl-l" style="margin:.9cqw 0 .4cqw">Equipos de servicio: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5">
+        </div>
       </div>
       <table class="tb es" style="margin-top:.9cqw">
         <thead><tr><th>Por equipo, al mes</th><th style="text-align:right">Equipo completo · 5 personas</th><th style="text-align:right;color:var(--c)">Equipo compacto · 2 personas</th></tr></thead>
@@ -550,7 +549,7 @@ f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%" data-trm="3170">
         <div class="card"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos completos</div><div class="big" style="font-size:2.1cqw" id="etotA">-</div></div>
         <div class="card win"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos compactos</div><div class="big" style="font-size:2.1cqw;color:var(--c)" id="etotB">-</div></div>
       </div>
-      <p class="fine" style="margin-top:.7cqw">Precio: US$10.000 al mes por equipo a TRM $3.170 (TRM de hoy por confirmar). Costo = tarifa por rol, sin harness. {O} {H} {P}</p>
+      <p class="fine" style="margin-top:.7cqw">Precio fijo: US$10.000 al mes por equipo, a TRM $3.170 (TRM de hoy por confirmar). Costo = tarifa por rol, sin harness. {O} {H} {P}</p>
     </div>''')
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
