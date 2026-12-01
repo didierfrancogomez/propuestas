@@ -265,7 +265,7 @@ B.append('''<!-- 1. Portada -->
     <p class="k r" style="--d:.3s;font-size:1.2cqw">Modelo operativo · Versión 7</p>
     <h1 class="r" style="--d:.6s;font-size:5.6cqw;line-height:1.3;font-weight:700;max-width:80cqw;margin-bottom:1.6cqw">Un equipo transversal entre <span class="hl">comercial y operaciones</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s">Equipos compactos con IA y arquitectura agéntica como servicio</p>
+    <p class="sub r" style="--d:1.3s">Tiempo dedicado para llevar la IA a la operación y a los clientes</p>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
 </section>
@@ -289,13 +289,13 @@ B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equil
 
 B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar, a un costo competitivo, y forma al talento para trabajar así.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
-      <div class="card win r" style="--d:0.7s"><div class="t">2 · Posicionamiento</div><h3>Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas, para que los clientes nos reconozcan como expertos técnicos.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Conocimiento</div><h3>Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza para proponer más rápido e identificar servicios de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
+      <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar, a un costo competitivo, y forma al talento para trabajar así.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
+      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3>Talento que domina la IA</h3><p>Habilita conocimiento y herramientas: capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p class="fine" style="margin-top:.6cqw">Sección Uso de la IA en talento tech</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3>Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas, para que los clientes nos reconozcan como expertos técnicos.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
     </div>
     <div class="row c3 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
-      <div class="card win " style="--d:1.3s"><div class="t">4 · Talento</div><h3>Talento que domina la IA</h3><p>Habilita conocimiento y herramientas: capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p class="fine" style="margin-top:.6cqw">Sección Uso de la IA en talento tech</p></div>
-      <div class="card win " style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gestión y gobierno de IA</h3><p>Apoya a los clientes a establecer su modelo de gobierno, operarlo y llevar la IA a toda su organización.</p><p class="fine" style="margin-top:.6cqw">Sección Gestión y gobierno de IA</p></div>
+      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3>Gestión y gobierno de IA</h3><p>Apoya a los clientes a establecer su modelo de gobierno, operarlo y llevar la IA a toda su organización.</p><p class="fine" style="margin-top:.6cqw">Sección Gestión y gobierno de IA</p></div>
+      <div class="card win r" style="--d:1.6s"><div class="t">5 · Conocimiento</div><h3>Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza para proponer más rápido e identificar servicios de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
       <div class="card win " style="--d:1.9s"><div class="t">6 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
     </div>
     <p class="fine r" style="--d:2.4s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
@@ -668,7 +668,7 @@ FT = tour([
  note="")
 B.append(slide("Lo que cambia", "Una sola forma <em>de trabajar</em>", FT))
 
-B.append(slide("Lo que cambia · Beneficios", "Qué gana <em>la empresa</em>",
+B.append(slide("Lo que cambia · Beneficios", "Qué gana la empresa <em>con el harness</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:0.4s"><div class="t">1 · Calidad</div><h3>Calidad homogénea</h3><p>El resultado deja de depender de quién ejecute: el cliente recibe el mismo nivel de servicio en cada proyecto.</p></div>
       <div class="card win r" style="--d:0.6s"><div class="t">2 · Equipos compactos</div><h3>Menos personas, mismo servicio</h3><p>Dos personas cubren lo que cinco repartían porque el harness carga con lo que antes cargaba el resto.</p></div>
@@ -697,12 +697,13 @@ PF = tour([
  note="")
 B.append(slide("Perfiles y competencias", "El equipo define <em>los perfiles</em>", PF))
 
-B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f('">Lo que cambia</p>'), _f('">Lo que cambia · Beneficios</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
+B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
+     _f('">Lo que cambia</p>'), _f('">Lo que cambia · Beneficios</p>'),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f('">Perfiles y competencias</p>'), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
-     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
-     _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
      _f("<!-- Sección: Uso de la IA en talento tech -->"), _f(">Talento · Uso de la IA<"),
+     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Gestión y gobierno de IA como servicio -->"), _f(">Gobierno · Servicio<"),
+     _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
      _f(">Qué gana cada parte<")]
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
