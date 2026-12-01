@@ -612,7 +612,31 @@ f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw
     <p class="fine r" style="--d:1.6s;margin-top:.7cqw">Precio fijo de US$10.000 por equipo al mes, a TRM $3.170 (TRM de hoy por confirmar). Costo = tarifa por rol, sin harness. {O} {H} {P}</p>''')
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
-B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
+
+# ---------- Punto de partida: el problema y la respuesta ----------
+PROB = tour([
+ ("Talento técnico","Implementando soluciones para clientes",["dv","dv","dv"],[("Inmerso en la operación",1,6),("Sin tiempo para la IA",2,6)]),
+ ("Sesiones de IA","Gobierno interno e iniciativas",["gh@3-3","gh@3-3","gh@3-3","gh@4-4","gh@4-4","gh@5-6","gh@5-6","gh@5-6","gh@5-6"],[("Contexto repetido",5,6),("Mapas mentales distintos",5,6),("Sin continuidad",6,6)]),
+],[
+ ("Todos estamos en la operación","El talento técnico especializado implementa soluciones para clientes. Es lo que nos mantiene ocupados.",[0],0,[]),
+ ("Queremos estar a la vanguardia con la IA","Modernizarnos, tener buenos servicios y, por ejemplo, un modelo de gobierno interno. Pero la operación no deja tiempo.",[0,1],1,[0]),
+ ("Se convocan sesiones para sacar las iniciativas","Se intenta avanzar con quien pueda conectarse en ese momento.",[1],1,[]),
+ ("Cada vez se conectan personas distintas","Las sesiones se interrumpen por la operación y el grupo cambia de una a otra: son poco recurrentes.",[0,1],1,[0]),
+ ("Se gasta el tiempo en dar contexto","Hay que ponerlo al día a quien llega y a quien salió, y cada persona trae su propio mapa mental de cómo afrontar la necesidad.",[1],1,[]),
+ ("No avanzamos, y no llega a la operación","Se pierde objetividad y continuidad, y las iniciativas se quedan rezagadas porque no hay talento disponible para llevarlas adelante.",[0,1],1,[0])],
+ note="Situación que vive hoy el equipo; aún sin cifras.", tags=O)
+B.append(slide("Punto de partida", "Hoy todos estamos <em>en la operación</em>", PROB))
+
+B.append(slide("La respuesta", "Un equipo con <em>tiempo dedicado</em>",
+f'''    <div class="row c3 pr" style="gap:1.3cqw">
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Transversal</div><h3>Entre comercial y operaciones</h3><p>Une lo que el cliente espera con lo que la operación puede entregar, y apoya a los dos lados.</p></div>
+      <div class="card win r" style="--d:0.7s"><div class="t">2 · Tiempo dedicado</div><h3>Fuera de la operación</h3><p>No está comprometido en ejecutar proyectos de clientes. Tiene tiempo propio para sacar las iniciativas de IA y llevarlas a la operación.</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Con el norte claro</div><h3>Sin liderar proyectos puntuales</h3><p>Quien lleva el norte no lidera un proyecto de cliente: así se conservan la estructura del equipo y la objetividad sobre los logros que se buscan.</p></div>
+    </div>
+    <div class="card hot r" style="--d:1.4s;margin-top:1.3cqw"><div class="t">Lo que cambia frente a hoy</div><h3>Las mismas personas, con el mismo contexto</h3><p>Sin reconstruir el contexto en cada sesión: las iniciativas avanzan con continuidad y llegan a la operación.</p></div>
+    <p class="fine r" style="--d:1.8s">Lo que hace el equipo se detalla en las secciones siguientes. {H}</p>'''))
+
+B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f(">La primera interacción<"), _f(">Propósitos<"),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),

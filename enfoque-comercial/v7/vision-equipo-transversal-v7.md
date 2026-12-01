@@ -311,3 +311,12 @@ Se eliminan las cuatro tablas de definiciones pendientes (Reconformación, Servi
 ## Versión 7
 
 Versión 7 parte de la 6 en su estado final (22 slides, sin las slides "Qué falta definir"). La v6 queda intacta como punto de retorno. Generadores: `generador/gen_v7.py` y `generador/gen_modelo_operativo_v7.py`.
+
+## Se parte del problema (versión 7)
+
+La v7 añade dos slides al inicio, sin tocar lo que hace el equipo:
+
+- **Punto de partida · "Hoy todos estamos en la operación"** (recorrido de 6 pasos). Todo el talento especializado está implementando soluciones para clientes. Se quiere estar a la vanguardia con la IA (por ejemplo, un modelo de gobierno interno), pero las sesiones se interrumpen, asisten personas distintas cada vez, se gasta el tiempo en dar contexto a quien llega y a quien salió, y cada persona trae su propio mapa mental. Resultado: poca continuidad, pérdida de objetividad y de contexto, y las iniciativas no llegan a la operación porque no hay talento disponible.
+- **La respuesta · "Un equipo con tiempo dedicado"**. Tres rasgos: transversal entre comercial y operaciones; con tiempo dedicado y fuera de la operación; y con el norte claro, sin liderar proyectos puntuales de clientes (así se conservan la estructura del equipo y la objetividad). Lo que cambia frente a hoy: las mismas personas con el mismo contexto, con continuidad.
+
+Queda abierta la tensión señalada en "Cómo arrancamos": la opción de usar talento senior disponible choca con que ese talento está en la operación.

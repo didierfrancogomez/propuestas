@@ -527,4 +527,4 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 
 - Versión 7 creada a partir de la v6 final (copia en `v7/` con archivos y generadores renombrados; 22 slides). La v6 no se toca.
 
-- Versión 8 (copia de la v7, 24 slides): se parte del problema. Nuevas slides 2 y 3: "Punto de partida" (talento inmerso en la operación, sesiones de IA con asistentes variables, contexto repetido, sin continuidad) y "La respuesta" (equipo transversal, con tiempo dedicado y sin liderar proyectos de clientes). El resto del deck no cambia.
+- Versión 7 actualizada (24 slides): se parte del problema. Nuevas slides 2 y 3: "Punto de partida" (talento inmerso en la operación, sesiones de IA con asistentes variables, contexto repetido, sin continuidad) y "La respuesta" (equipo transversal, con tiempo dedicado y sin liderar proyectos de clientes). El resto del deck no cambia. La versión 8 se descartó y se eliminó.
