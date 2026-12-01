@@ -291,7 +291,7 @@ B.append(slide("Propósitos", "Para qué existe y <em>qué gana Tech and Solve</
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3 style="font-size:1.55cqw">Operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: costo competitivo y calidad homogénea.</p><p class="fine" style="margin-top:.5cqw">Sección Reconformación de equipos</p></div>
       <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que usa la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: talento con expertise en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en el talento tech</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Expertos que crean con IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas que saben de IA y crean soluciones basadas en ella.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: reconocimiento como experto técnico; de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Referentes técnicos en IA</h3><p>Cuenta con referentes técnicos en IA que posicionan a Tech and Solve como referente en el mercado en el que compite.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: posicionamiento como referente en su mercado y paso de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
     </div>
     <div class="row c3 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
       <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3 style="font-size:1.55cqw">Gestión y gobierno de IA</h3><p>Apoya al cliente a establecer su gobierno de IA, operarlo y llevarla a su organización.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: un nuevo servicio y una relación más estratégica.</p><p class="fine" style="margin-top:.5cqw">Sección Gestión y gobierno de IA</p></div>
@@ -428,7 +428,7 @@ B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
     <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Arquitectura agéntica <span class="hl">como servicio</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
     <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: posicionar a Tech and Solve en IA</p>
-    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Ser reconocidos como expertos técnicos en IA</li><li><span class="hl">2</span>&nbsp; Pasar de proveedor a asesor estratégico</li></ul>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Ser referentes técnicos en IA en el mercado</li><li><span class="hl">2</span>&nbsp; Pasar de proveedor a asesor estratégico</li></ul>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
@@ -443,7 +443,7 @@ f'''    <div class="cg" style="grid-template-columns:1fr 3.2cqw 1.5fr">
     </div>
     <div class="row c2 r" style="--d:1.7s;margin-top:1.4cqw">
       <div class="card win"><div class="t">Qué recibe el cliente</div><ul class="sm"><li>Decisiones mejor sustentadas</li><li>Menos riesgo en la arquitectura</li><li>Criterio experto sin contratar ese perfil</li></ul></div>
-      <div class="card hot"><div class="t">Qué gana Tech and Solve</div><ul class="sm"><li>Reconocimiento como expertos técnicos</li><li>Conocimiento estratégico del cliente y de hacia dónde se mueve</li><li>Identificación proactiva de servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
+      <div class="card hot"><div class="t">Qué gana Tech and Solve</div><ul class="sm"><li>Posicionamiento como referente técnico en IA</li><li>Conocimiento estratégico del cliente y de hacia dónde se mueve</li><li>Identificación proactiva de servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
     </div>
     <p class="fine r" style="--d:2.4s"> {H}</p>'''))
 
@@ -455,7 +455,7 @@ CASES["aa"] = tour([
  ("Se ponen expertos a su disposición","Personas certificadas en IA acompañan al cliente. Puede ser por horas, por sesiones de revisión o como acompañamiento continuo durante un proyecto.",[0,1],1,[0]),
  ("Se trabaja la arquitectura","El servicio deja entregables: una recomendación de arquitectura, un registro de decisiones y un diseño refinado.",[0,1],1,[0]),
  ("El cliente decide con respaldo","Decisiones mejor sustentadas, menos riesgo en la arquitectura y criterio experto sin tener que contratar ese perfil.",[0],0,[]),
- ("De proveedor a asesor estratégico","El cliente ve al equipo como experto técnico en IA y lo suma a sus decisiones.",[0,1],1,[0])],
+ ("De proveedor a asesor estratégico","El cliente ve al equipo como referente técnico en IA y lo suma a sus decisiones.",[0,1],1,[0])],
  note="")
 B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento <em>al asesor estratégico</em>", CASES["aa"]))
 

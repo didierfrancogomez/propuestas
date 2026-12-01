@@ -360,3 +360,7 @@ Correcciones aplicadas a las 28 slides: la fecha de las portadas pasa a "Diciemb
 También se define "harness" en la slide 5 (herramienta con los lineamientos, las buenas prácticas, el ambiente y el contexto del servicio); la opción A de "Cómo arrancamos" ahora habla de liberar a personas de otros proyectos, en lugar de "talento disponible", para no contradecir la slide 2; y la slide 16 afirma una TRM de referencia de $3.170.
 
 Propósito 3 reformulado: "Expertos que crean con IA", con personas certificadas que saben de IA y crean soluciones basadas en ella (antes hablaba de reconocimiento). Se acortaron los títulos de la slide 5 para que quepan en una línea. Siguen pendientes de decisión: el cierre en formato antes y después, el solapamiento de la slide 28 con la 5 y la 8, y de dónde sale el propio equipo transversal.
+
+## Posicionamiento: referentes técnicos en IA (slide 5)
+
+El propósito 3 se redacta así: Tech and Solve cuenta con referentes técnicos en materia de IA que la posicionan y la vuelven referente en el mercado en el que compite. Título de la tarjeta: "Referentes técnicos en IA". Beneficio: posicionamiento como referente en su mercado y paso de proveedor a asesor estratégico. Se alinea también la sección de arquitectura: el objetivo dice "Ser referentes técnicos en IA en el mercado", la slide 20 habla de "Posicionamiento como referente técnico en IA" y la 21 de "referente técnico".

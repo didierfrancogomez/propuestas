@@ -542,3 +542,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Regla de redacción: la empresa es Tech and Solve (no "Tecansol"). Revisión gramatical de todo el deck v7 aplicada (expertise, concordancias, términos coloquiales). Slide 5 con "Qué gana Tech and Solve" por propósito.
 
 - v7: ajuste general tras auditoría (fecha, rótulos, voz en tercera persona, títulos de conocimiento, harness definido, opción A de arranque, TRM de referencia) y propósito 3 reformulado como "Expertos que crean con IA".
+
+- v7, propósito 3 (Posicionamiento) reformulado como "Referentes técnicos en IA" que posicionan a Tech and Solve como referente en su mercado; alineadas las slides 19, 20 y 21.
