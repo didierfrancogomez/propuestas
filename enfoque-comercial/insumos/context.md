@@ -520,3 +520,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Sección Conocimiento del cliente (slide 17): objetivo reformulado como resultado ("vender con precisión a clientes que ya conocemos") en lugar del mecanismo. Regenerar con `python3 -I v6/generador/gen_modelo_operativo_v6.py <html_con_logos> v6` (ej. un HTML de propuesta de Viva con `cover-logo`).
 
 - Gobierno y adopción de IA separado en dos secciones (deck de 27 slides): "Uso de la IA en talento tech" (interno: capacitar en Claude, MCP, skills, harness y preparar harness) y "Gestión y gobierno de IA como servicio" (modelo de gobierno, operación, IA en toda la organización). Propósitos ahora son 6.
+
+- Se quitó la slide 27 (anexo Dojos y harness); el deck queda en 26 slides.

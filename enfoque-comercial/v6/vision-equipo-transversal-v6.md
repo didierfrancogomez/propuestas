@@ -299,3 +299,7 @@ La sección única se divide en dos temas distintos (el deck pasa a 27 slides, l
 2. **Gestión y gobierno de IA como servicio** (slides 22 a 24, hacia el cliente). Apoya al cliente a establecer su modelo de gobierno, operarlo y llevar la IA a su organización desde todos los puntos de vista (estrategia y negocio, personas y cultura, tecnología, datos y riesgos). Incluye su slide "Qué falta definir · Gobierno" (alcance, relación con arquitectura agéntica, marcos de referencia citados desde fuente oficial, modalidades y precio, capacidad, medición).
 
 Propósitos pasan de 5 a 6: 4 Talento, 5 Gobierno (servicio), 6 Preventa. "Gobierno como servicio" sale de la tabla general de definiciones (ya es servicio) y entra "Talento con IA". La tabla de secciones dice "cinco".
+
+## Se quita el anexo "Dojos y harness"
+
+Se elimina la última slide (Reconformación · Dojos y harness, selector de modelos de harness). El deck queda en 26 slides y termina en "Qué falta definir".

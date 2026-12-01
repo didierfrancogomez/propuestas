@@ -565,7 +565,6 @@ f'''    <table class="tb r" style="--d:.5s">
     </table>'''))
 
 def _f(t): return next(x for x in B if t in x)
-_dj = _f(">Qué hace el equipo<").replace(">Qué hace el equipo<",">Reconformación · Dojos y harness<")
 _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace(">Costo mensual<", ">Costo del servicio · mensual<").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Reducción de costo</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
@@ -619,7 +618,7 @@ B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósito
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
      _f("<!-- Sección: Uso de la IA en talento tech -->"), _f(">Talento · Uso de la IA<"),
      _f("<!-- Sección: Gestión y gobierno de IA como servicio -->"), _f(">Gobierno · Servicio<"), _f(">Qué falta definir · Gobierno<"),
-     _f(">Qué gana cada parte<"), _f(">Qué falta definir<"), _dj]
+     _f(">Qué gana cada parte<"), _f(">Qué falta definir<")]
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
