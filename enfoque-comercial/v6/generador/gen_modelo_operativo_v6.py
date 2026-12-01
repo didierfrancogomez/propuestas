@@ -124,7 +124,7 @@ CASES["ej"] = tour([
 ],[
  ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado, sin doble cobro.",[0],0,[]),
  ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura (dos servicios en AWS que identifican y cobran) y la propuesta técnica para el cliente.",[0,1],1,[0]),
- ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA. Con las tarifas del ejercicio de costos: "+_m(_R5)+" al mes frente a "+_m(_R2)+".",[1,2],2,[1]),
+ ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA.",[1,2],2,[1]),
  ("El cliente acepta la propuesta","Una vez la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
  ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
@@ -132,7 +132,7 @@ CASES["ej"] = tour([
  ("Implementa con menos preocupaciones","El software engineer y el QA iteran su solución con el harness. El equipo transversal aclara qué se vendió y qué no, y revisa la adopción del harness para detectar gaps de conocimiento.",[1,2],2,[1]),
  ("El conocimiento alimenta el RAG interno","Todo lo aprendido del cliente en esta propuesta pasa al RAG interno del equipo transversal: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
  ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el RAG le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
- note="Caso real de Viva; el equipo y los costos son propuesta.", tags=O+" "+H+" "+P)
+ note="Caso real de Viva; el equipo planteado es propuesta.", tags=O+" "+H)
 
 TOUR_CSS = r'''
 .hx .card{padding:1.3cqw 1.5cqw}.hx .card h3{font-size:1.5cqw;margin-bottom:.5cqw}.hx li,.hx p{font-size:1.15cqw;line-height:1.4}.hx li{margin-bottom:.4cqw}

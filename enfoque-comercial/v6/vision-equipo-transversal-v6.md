@@ -222,3 +222,5 @@ Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`)
 ## 29. Costos del ejemplo (slide 8) [Didier]
 
 Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`): un mes de trabajo, equipo de 5 ($55.170.072) frente a equipo compacto ($37.268.000), $17.902.072 menos al mes (32,4 %). Va después del ejemplo de Viva, dentro de reconformación. Se toma del mismo generador, así que se actualiza sola si cambian las tarifas, que siguen por validar. El deck tiene 23 slides.
+
+**Ajuste (Didier):** en la slide 7 (ejemplo de Viva) se quitaron los indicadores de costo del paso 3 y la etiqueta "Por validar" del pie. Los costos quedan en las slides 5 y 8.
