@@ -119,7 +119,7 @@ CASES[5] = tour([
 
 CASES["ej"] = tour([
  ("Cliente · Viva","Quiere cobrar la TUA de sus reservas de forma programada",["cl"],[("Pago programado de la TUA",1,9),("Propuesta aceptada",4,10)]),
- ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura de la solución",2,7),("Propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx",6,9),("Skills + LocalStack",6,9),("Conocimiento centralizado",9,10)]),
+ ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Arquitectura y propuesta técnica",2,7),("Harness base",5,9),("Fargate + serverless",6,9),("Monorepo Nx · Skills · LocalStack",6,9),("Conocimiento centralizado",9,10)]),
  ("Operaciones · desarrollo","Equipo de desarrollo",["gh@3-3","gh@3-3","gh@3-3","gh@3-3","gh@3-3","mx@3-9","mx@3-9"],[("Software engineer + QA",3,10),("Harness con contexto completo",7,10)]),
 ],[
  ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado, sin doble cobro.",[0],0,[]),
@@ -153,7 +153,9 @@ TOUR_CSS = r'''
 .pf span{display:block;font-size:1.05cqw;line-height:1.35;margin-bottom:.25cqw}
 .tr-c.hl2{border-color:var(--c);color:var(--c);background:rgba(34,208,255,.1)}
 .pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
-.tour{margin-top:.2cqw}
+.grow:has(.tour){justify-content:flex-start}
+.tour{margin-top:.4cqw}
+.tr-p{height:4.2cqw}
 .tr-row{display:grid;align-items:stretch}
 .tr-z{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1.2cqw;padding:1.3cqw 1.2cqw 1.1cqw;text-align:center;opacity:.5;transition:all .45s;display:flex;flex-direction:column;align-items:center}
 .tr-z.on{opacity:1;border-color:var(--c);background:rgba(34,208,255,.12);transform:translateY(-.4cqw)}
@@ -168,13 +170,13 @@ TOUR_CSS = r'''
 .pp.db{width:3.6cqw;color:var(--c)}
 .tr-ps{display:none;align-items:flex-end}.tr-ps.on{display:flex}.pp.gh{width:2.1cqw;color:var(--mut);opacity:.7}
 .tr-cap{width:100%;text-align:center;border:0!important;background:none!important;color:var(--mut)!important;font-weight:500;padding:0}
-.tr-cs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center;margin-top:.5cqw;min-height:1.9cqw}
-.tr-bw{position:relative;height:12.6cqw;margin-top:1.2cqw}
+.tr-cs{display:flex;flex-wrap:wrap;gap:.3cqw;justify-content:center;margin-top:.4cqw;min-height:1.7cqw}
+.tr-bw{position:relative;height:10.6cqw;margin-top:.8cqw}
 .tr-bub{position:absolute;top:.9cqw;width:46cqw;background:rgba(34,208,255,.14);border:1px solid var(--c);border-radius:1cqw;padding:1cqw 1.3cqw;transition:left .5s cubic-bezier(.4,0,.2,1)}
 .tr-bub h4{font-size:1.45cqw;font-weight:700;color:#fff;margin-bottom:.2cqw}
 .tr-bub p{font-size:1.15cqw;color:var(--l);line-height:1.4}
 .tr-ptr{position:absolute;top:-.55cqw;width:1cqw;height:1cqw;background:#2a1a73;border-left:1px solid var(--c);border-top:1px solid var(--c);transform:rotate(45deg);margin-left:-.5cqw;transition:left .5s}
-.tr-nav{display:flex;align-items:center;gap:.7cqw;margin-top:.4cqw}
+.tr-nav{display:flex;align-items:center;gap:.7cqw;margin-top:.2cqw}
 .tr-nav button{width:2.4cqw;height:2.4cqw;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.5cqw;line-height:1;cursor:pointer}
 .tr-nav button:hover{border-color:var(--c)}
 .tr-d{display:flex;gap:.5cqw}

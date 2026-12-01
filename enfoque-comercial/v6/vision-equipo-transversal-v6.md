@@ -228,3 +228,5 @@ Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`)
 ## 30. Lenguaje: conocimiento centralizado en vez de RAG [Didier]
 
 En el deck ya no se usa el término RAG. Se habla de conocimiento del cliente centralizado en las herramientas de conocimiento de Tech and Solve, que el equipo transversal consulta en cada propuesta. En este documento, las menciones anteriores a RAG se leen con ese sentido. Cuál es la herramienta concreta queda por definir (pregunta "Catálogo" en las definiciones pendientes).
+
+**Ajuste de diseño (Didier):** en los recorridos, el contenido se alinea desde arriba para no subir sobre el título, y la slide 7 (Viva) agrupa los chips para que el pie no choque con la ayuda de navegación. Se verificó cada paso de cada recorrido contra el título, el pie y la ayuda.
