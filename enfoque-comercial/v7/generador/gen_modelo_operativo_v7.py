@@ -682,20 +682,20 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
     <div class="card hot r" style="--d:1.7s;margin-top:1.3cqw"><h3 style="margin:0">El harness no sustituye el conocimiento de las personas: sustituye la carga de tener que recordarlo todo.</h3></div>'''))
 
 
-# ---------- Perfiles y competencias por servicio ----------
-B.append(slide("Perfiles y competencias", "Cada servicio tiene <em>su perfil</em>",
-f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:0.4s"><div class="t">Desarrollo con IA</div><h3>Equipos compactos de roles mixtos</h3>
-        <p><b>Perfil:</b> software engineer y QA con IA</p>
-        <ul><li>Asistentes de codificación: Claude, MCP y skills</li><li>Trabajo apoyado en el harness</li><li>Criterio de calidad y de pruebas</li></ul></div>
-      <div class="card win r" style="--d:0.7s"><div class="t">Sistemas agénticos</div><h3>Construir soluciones agénticas</h3>
-        <p><b>Perfil:</b> arquitecto y desarrollador con IA</p>
-        <ul><li>Diseño de agentes y su orquestación</li><li>Evaluación y control de los agentes</li><li>Integración con los sistemas del cliente</li></ul></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">Arquitectura con IA</div><h3>Acompañar decisiones de arquitectura</h3>
-        <p><b>Perfil:</b> expertos certificados en IA</p>
-        <ul><li>Definición y refinamiento de arquitecturas agénticas</li><li>Decisiones estratégicas y su registro</li><li>Criterio para gobernar a los agentes</li></ul></div>
-    </div>
-    <div class="card hot r" style="--d:1.5s;margin-top:1.3cqw"><div class="t">Qué hace el equipo transversal</div><h3 style="margin:0">Define el perfil de cada servicio y orienta cómo se reúnen esas competencias: formación del talento actual, certificaciones o talento nuevo.</h3></div>'''))
+# ---------- Perfiles y competencias: el equipo los define ----------
+PF = tour([
+ ("Servicios con IA","Cada uno exige algo distinto",["cl"],[("Desarrollo con IA",1,6),("Sistemas agénticos",1,6),("Arquitectura con IA",1,6)]),
+ ("Equipo transversal","Define los perfiles y orienta la conformación",["tx","tx"],[("Perfil por servicio",2,6),("Competencias",2,6),("Conformación del equipo",3,6)]),
+ ("Operaciones","Conforma los equipos de servicio",["mx","mx","mx"],[("Competencias reunidas",4,6),("Equipo con el perfil adecuado",5,6)]),
+],[
+ ("Cada servicio exige algo distinto","Desarrollar con IA, construir sistemas agénticos o apoyar el diseño de arquitecturas con IA requieren perfiles y competencias diferentes.",[0],0,[]),
+ ("El equipo transversal define el perfil","Para cada tipo de servicio define el perfil adecuado y las competencias que debe reunir quien lo preste.",[0,1],1,[0]),
+ ("Orienta la conformación del equipo","Qué roles, cuántas personas y qué mezcla de perfiles necesita cada servicio, apoyados en el harness.",[1],1,[]),
+ ("Orienta cómo se reúnen las competencias","Con formación del talento actual, certificaciones o talento nuevo, según lo que cada servicio requiera.",[1,2],2,[1]),
+ ("Operaciones conforma el equipo","Con el perfil claro, conforma el equipo de cada servicio con las personas y las competencias adecuadas.",[1,2],2,[1]),
+ ("Se ajusta con lo que se aprende","Con lo que ve en los proyectos, el equipo transversal actualiza los perfiles y las competencias de cada servicio.",[1,2],1,[1])],
+ note="")
+B.append(slide("Perfiles y competencias", "El equipo define <em>los perfiles</em>", PF))
 
 B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f('">Lo que cambia</p>'), _f('">Lo que cambia · Beneficios</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f('">Perfiles y competencias</p>'), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
