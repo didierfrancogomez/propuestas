@@ -88,7 +88,7 @@ CASES[3] = tour([
  ("Se establece el modelo de gobierno","Roles, decisiones, lineamientos y criterios sobre cómo se usa y se aprueba la IA en la organización.",[1],1,[]),
  ("Se define cómo operarlo","Quién lo opera, con qué rituales e indicadores, y cómo evoluciona con el tiempo.",[0,1],1,[0]),
  ("La IA llega a toda la organización","Se acompaña desde todos los puntos de vista: estrategia y negocio, personas y cultura, tecnología, datos y riesgos.",[1,2],2,[1]),
- ("El cliente opera y nosotros aprendemos","El gobierno queda funcionando en el cliente y lo aprendido suma a su conocimiento y a las próximas propuestas.",[0,1,2],1,[0,1])],
+ ("El cliente opera y el equipo aprende","El gobierno queda funcionando en el cliente y lo aprendido suma a su conocimiento y a las próximas propuestas.",[0,1,2],1,[0,1])],
  note="")
 
 CASES[4] = tour([
@@ -132,7 +132,7 @@ CASES["ej"] = tour([
  ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
  ("Implementa con menos preocupaciones","El software engineer y el QA iteran su solución con el harness. El equipo transversal aclara qué se vendió y qué no, y revisa la adopción del harness para detectar gaps de conocimiento.",[1,2],2,[1]),
  ("El conocimiento queda centralizado","Todo lo aprendido del cliente en esta propuesta se guarda en las herramientas de conocimiento de Tech and Solve: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
- ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el conocimiento centralizado da al equipo transversal opciones para ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de Viva.",[0,1],1,[0])],
+ ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el conocimiento centralizado da al equipo transversal opciones para ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya se conocen de Viva.",[0,1],1,[0])],
  note="Caso real de Viva.", tags=O+" "+H)
 
 TOUR_CSS = r'''
@@ -267,7 +267,7 @@ B.append('''<!-- 1. Portada -->
     <div class="bar2 r" style="--d:1s"></div>
     <p class="sub r" style="--d:1.3s">Tiempo dedicado para llevar la IA a la operación y a los clientes</p>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
@@ -289,16 +289,16 @@ B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equil
 
 B.append(slide("Propósitos", "Para qué existe y <em>qué gana Tech and Solve</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3 style="font-size:1.55cqw">Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: costo competitivo y calidad homogénea.</p><p class="fine" style="margin-top:.5cqw">Sección Reconformación de equipos</p></div>
-      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que usa la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: talento con expertise en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en talento tech</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: reconocimiento como experto técnico; de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
+      <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3 style="font-size:1.55cqw">Operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: costo competitivo y calidad homogénea.</p><p class="fine" style="margin-top:.5cqw">Sección Reconformación de equipos</p></div>
+      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que usa la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: talento con expertise en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en el talento tech</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Expertos que crean con IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas que saben de IA y crean soluciones basadas en ella.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: reconocimiento como experto técnico; de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
     </div>
     <div class="row c3 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
-      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3 style="font-size:1.55cqw">Gestión y gobierno de IA</h3><p>Apoya al cliente a establecer su gobierno de IA, operarlo y llevarla a su organización.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: un servicio más y una relación más estratégica.</p><p class="fine" style="margin-top:.5cqw">Sección Gestión y gobierno de IA</p></div>
+      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3 style="font-size:1.55cqw">Gestión y gobierno de IA</h3><p>Apoya al cliente a establecer su gobierno de IA, operarlo y llevarla a su organización.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: un nuevo servicio y una relación más estratégica.</p><p class="fine" style="margin-top:.5cqw">Sección Gestión y gobierno de IA</p></div>
       <div class="card win r" style="--d:1.6s"><div class="t">5 · Conocimiento</div><h3 style="font-size:1.55cqw">Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza en cada propuesta.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: propuestas más rápidas y a la medida, y servicios antes de que los pidan.</p><p class="fine" style="margin-top:.5cqw">Sección Conocimiento del cliente</p></div>
       <div class="card win " style="--d:1.9s"><div class="t">6 · Preventa</div><h3 style="font-size:1.55cqw">Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: propuestas más sólidas; comercial promete lo que operaciones entrega.</p><p class="fine" style="margin-top:.5cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
     </div>
-    <p class="fine r" style="--d:2.4s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
+    <p class="fine r" style="--d:2.4s">Harness: herramienta con los lineamientos, las buenas prácticas, el ambiente y el contexto del servicio. {H}</p>'''))
 
 B.append(slide("Qué hace el equipo", "Dojos y harness: <em>lo que el equipo entrega</em>",
 f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap:1.6cqw">
@@ -347,12 +347,12 @@ B.append('''<!-- Sección: Reconformación de equipos -->
 <section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
   <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
   <div class="grow" style="justify-content:center">
-    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Primer alcance</p>
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Reconformación</p>
     <h1 class="r" style="--d:.6s;font-size:5.6cqw;line-height:1.3;font-weight:700;max-width:80cqw;margin-bottom:1.6cqw">Reconformación de <span class="hl">equipos</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
     <p class="sub r" style="--d:1.3s">Objetivo: mayor costo-eficiencia, porque los clientes ya no pagan el equipo completo</p>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
@@ -382,8 +382,8 @@ f'''    <div class="cg">
       <div class="card win r" style="--d:1.7s"><div class="t">3 · Arranca con harness</div><h3>El equipo recibe su harness</h3><p>Con el contexto, las buenas prácticas y una breve inducción.</p></div>
     </div>
     <div class="row c2 r" style="--d:2.2s;margin-top:1.4cqw">
-      <div class="card win"><div class="t">Opción A · Talento senior disponible en la compañía</div>
-        <ul class="sm"><li>Ya conoce la compañía y sus prácticas</li><li>Arranca más rápido</li><li>Depende de que haya personas libres, y puede dejar un vacío en otros proyectos</li></ul></div>
+      <div class="card win"><div class="t">Opción A · Talento senior de la compañía</div>
+        <ul class="sm"><li>Ya conoce la compañía y sus prácticas</li><li>Arranca más rápido</li><li>Requiere liberar a personas de otros proyectos, que pueden quedar con un vacío</li></ul></div>
       <div class="card"><div class="t">Opción B · Contratar talento nuevo</div>
         <ul class="sm"><li>Perfil a la medida del servicio</li><li>Amplía la capacidad de la compañía</li><li>Requiere tiempo de contratación, inducción y costo adicional</li></ul></div>
     </div>
@@ -406,7 +406,7 @@ f'''    <table class="tb r" style="--d:.5s">
 
 
 CASES["ck"] = tour([
- ("Cliente","Cada propuesta lo conoce un poco más",["cl"],[("Procesos y sistemas",2,2),("Contrato y restricciones",3,3)]),
+ ("Cliente","Cada propuesta suma conocimiento sobre él",["cl"],[("Procesos y sistemas",2,2),("Contrato y restricciones",3,3)]),
  ("Equipo transversal","Dueño de la preventa técnica",["tx","tx"],[("Perfil del cliente",3,3),("Consulta el conocimiento",6,7),("Alineada a sus restricciones",7,7)]),
  ("Conocimiento centralizado","Herramientas de Tech and Solve",["db"],[("Historial de propuestas",4,7),("Lo entregado",4,7),("Lecciones",4,7)]),
  ("Operaciones","Implementa y aprende",["op","op"],[("Aporta lecciones",5,5)]),
@@ -415,8 +415,8 @@ CASES["ck"] = tour([
  ("Se aprenden sus procesos y sistemas","Qué hace el negocio y con qué sistemas lo hace: por ejemplo, Navitaire, Adyen y SendGrid en Viva.",[0,1],0,[0]),
  ("Se aprenden el contrato y sus restricciones","Qué datos se pueden guardar, qué ambientes hay y qué estándares exige. Además, el perfil: qué soluciones prefiere, cómo le gusta que se presenten las propuestas, qué dolores y presiones de tiempo tiene.",[0,1],1,[0]),
  ("Queda preparado y centralizado","El historial de propuestas (qué se aceptó, qué se rechazó y por qué), lo que se le entregó (arquitectura y harness) y las lecciones de cada caso.",[1,2],2,[1]),
- ("Se mantiene al cierre de cada etapa","Al cerrar cada propuesta y cada proyecto se actualiza. Operaciones aporta lo que aprendió al implementar, y cada dato lleva su fecha.",[1,2,3],2,[1,2]),
- ("La próxima propuesta consulta el conocimiento","Se consulta en las herramientas de Tech and Solve qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya conocemos.",[1,2],1,[1]),
+ ("Se actualiza al cierre de cada etapa","Al cerrar cada propuesta y cada proyecto se actualiza. Operaciones aporta lo que aprendió al implementar, y cada dato lleva su fecha.",[1,2,3],2,[1,2]),
+ ("La próxima propuesta consulta el conocimiento","Se consulta en las herramientas de Tech and Solve qué se le ofreció antes, qué arquitectura prefiere y qué configuraciones y procesos ya se conocen.",[1,2],1,[1]),
  ("Arranca más lejos","El equipo parte de lo que ya sabe de ese cliente y propone más rápido, a su medida y ya alineado a sus restricciones tecnológicas.",[0,1],1,[0])],
  note="Lo que se guarda de cada cliente depende de lo que permita su contrato.")
 
@@ -424,18 +424,18 @@ B.append('''<!-- Sección: Arquitectura agéntica como servicio -->
 <section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
   <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
   <div class="grow" style="justify-content:center">
-    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Servicio</p>
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Arquitectura</p>
     <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Arquitectura agéntica <span class="hl">como servicio</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo del servicio:</p>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: posicionar a Tech and Solve en IA</p>
     <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Ser reconocidos como expertos técnicos en IA</li><li><span class="hl">2</span>&nbsp; Pasar de proveedor a asesor estratégico</li></ul>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
 
-B.append(slide("Cómo lo hacemos", "Expertos certificados <em>para el cliente</em>",
+B.append(slide("Cómo lo logramos · Servicio", "Expertos certificados <em>para el cliente</em>",
 f'''    <div class="cg" style="grid-template-columns:1fr 3.2cqw 1.5fr">
       <div class="card win r" style="--d:.5s"><div class="t">1 · Personas certificadas</div><div class="tr-p" style="height:4.2cqw">{person("tx")}{person("tx")}{person("tx")}</div><h3>Certificadas en áreas de conocimiento de IA</h3></div>
       <div class="ar r" style="--d:.9s">%%ARROW%%</div>
@@ -443,7 +443,7 @@ f'''    <div class="cg" style="grid-template-columns:1fr 3.2cqw 1.5fr">
     </div>
     <div class="row c2 r" style="--d:1.7s;margin-top:1.4cqw">
       <div class="card win"><div class="t">Qué recibe el cliente</div><ul class="sm"><li>Decisiones mejor sustentadas</li><li>Menos riesgo en la arquitectura</li><li>Criterio experto sin contratar ese perfil</li></ul></div>
-      <div class="card hot"><div class="t">Qué gana Tech and Solve</div><ul class="sm"><li>Nos reconocen como expertos técnicos</li><li>Conocemos al cliente de forma estratégica y hacia dónde se mueve</li><li>Identificamos proactivamente servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
+      <div class="card hot"><div class="t">Qué gana Tech and Solve</div><ul class="sm"><li>Reconocimiento como expertos técnicos</li><li>Conocimiento estratégico del cliente y de hacia dónde se mueve</li><li>Identificación proactiva de servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
     </div>
     <p class="fine r" style="--d:2.4s"> {H}</p>'''))
 
@@ -455,7 +455,7 @@ CASES["aa"] = tour([
  ("Se ponen expertos a su disposición","Personas certificadas en IA acompañan al cliente. Puede ser por horas, por sesiones de revisión o como acompañamiento continuo durante un proyecto.",[0,1],1,[0]),
  ("Se trabaja la arquitectura","El servicio deja entregables: una recomendación de arquitectura, un registro de decisiones y un diseño refinado.",[0,1],1,[0]),
  ("El cliente decide con respaldo","Decisiones mejor sustentadas, menos riesgo en la arquitectura y criterio experto sin tener que contratar ese perfil.",[0],0,[]),
- ("De proveedor a asesor estratégico","El cliente nos ve como expertos técnicos en IA y nos suma a sus decisiones.",[0,1],1,[0])],
+ ("De proveedor a asesor estratégico","El cliente ve al equipo como experto técnico en IA y lo suma a sus decisiones.",[0,1],1,[0])],
  note="")
 B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento <em>al asesor estratégico</em>", CASES["aa"]))
 
@@ -466,25 +466,25 @@ CASES["ex"] = tour([
  ("Conocimiento centralizado","Herramientas de Tech and Solve",["db"],[("Contexto técnico y de negocio",3,7)]),
 ],[
  ("SURA necesita agilizar la atención","Un nuevo sistema para procesar solicitudes de autorización, con agentes que toman decisiones para atender más rápido a sus clientes.",[0],0,[]),
- ("Empezamos con una consultoría","Expertos certificados en IA dan consultoría en arquitectura agéntica: dónde está la solución, qué se decide ahora y cómo se gobiernan los agentes.",[0,1],1,[0]),
- ("Entregamos notas de arquitectura","El cliente decide con respaldo sobre la arquitectura agéntica y sobre cómo medir y controlar a los agentes.",[0,1],1,[0]),
- ("Aprendemos mucho de SURA","Su negocio, sus lineamientos y sus restricciones técnicas quedan centralizados en las herramientas de conocimiento de Tech and Solve.",[1,3],3,[2]),
- ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedirnos apoyo en la implementación de las soluciones.",[0,2],2,[1]),
- ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones involucradas.",[1,2],1,[1]),
+ ("Empieza con una consultoría","Expertos certificados en IA dan consultoría en arquitectura agéntica: dónde está la solución, qué se decide ahora y cómo se gobiernan los agentes.",[0,1],1,[0]),
+ ("Se entregan notas de arquitectura","El cliente decide con respaldo sobre la arquitectura agéntica y sobre cómo medir y controlar a los agentes.",[0,1],1,[0]),
+ ("Se aprende mucho de SURA","Su negocio, sus lineamientos y sus restricciones técnicas quedan centralizados en las herramientas de conocimiento de Tech and Solve.",[1,3],3,[2]),
+ ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedir apoyo en la implementación de las soluciones.",[0,2],2,[1]),
+ ("Y la arquitectura transversal","Se aporta la arquitectura transversal entre todas las soluciones involucradas.",[1,2],1,[1]),
  ("Del consejo a un servicio mayor","El servicio de arquitectura abrió la puerta a la ejecución, con el conocimiento del cliente ya preparado.",[0,1,2,3],1,[0,1])],
  note="Caso real de SURA; los pasos 2 y 3 se resumen de las notas de arquitectura.", tags=O+" "+H)
 B.append(slide("Ejemplo · SURA", "De la consultoría <em>a la ejecución</em>", CASES["ex"]))
 
 CASES["ak"] = tour([
- ("Cliente","Cada servicio nos lo deja más conocido",["cl"],[("Contexto técnico",2,2),("Contexto de negocio",3,3),("Hacia dónde se mueve",4,4)]),
+ ("Cliente","Cada servicio suma conocimiento sobre él",["cl"],[("Contexto técnico",2,2),("Contexto de negocio",3,3),("Hacia dónde se mueve",4,4)]),
  ("Expertos certificados","Acompañan las decisiones del cliente",["tx","tx"],[("Perfil actualizado",5,5),("Consulta el conocimiento",7,7),("Alineada a sus restricciones",7,7)]),
  ("Conocimiento centralizado","Herramientas de Tech and Solve",["db"],[("Arquitectura y decisiones",5,7),("Estrategia y prioridades",5,7),("Lecciones",5,7)]),
  ("Comercial","Recibe lo que se aprende",["co","co"],[("Oportunidades",6,7)]),
 ],[
  ("Se presta el servicio","Los expertos certificados acompañan al cliente en una decisión de arquitectura, de diseño o estratégica.",[0,1],1,[0]),
- ("Aprendemos su contexto técnico","Su arquitectura actual, sus sistemas, sus restricciones y estándares, y qué soluciones prefiere.",[0,1],1,[0]),
- ("Aprendemos su contexto de negocio","Sus procesos, sus dolores, sus presiones de tiempo y cómo toma decisiones.",[0,1],1,[0]),
- ("Entendemos hacia dónde se mueve","Al estar en las decisiones estratégicas, vemos sus prioridades y su rumbo, más allá del proyecto puntual.",[0,1],1,[0]),
+ ("Se aprende su contexto técnico","Su arquitectura actual, sus sistemas, sus restricciones y estándares, y qué soluciones prefiere.",[0,1],1,[0]),
+ ("Se aprende su contexto de negocio","Sus procesos, sus dolores, sus presiones de tiempo y cómo toma decisiones.",[0,1],1,[0]),
+ ("Se entiende hacia dónde se mueve","Al estar en las decisiones estratégicas, vemos sus prioridades y su rumbo, más allá del proyecto puntual.",[0,1],1,[0]),
  ("Queda preparado y centralizado","La arquitectura y las decisiones tomadas, su estrategia y prioridades, y las lecciones del servicio, cada dato con su fecha.",[1,2],2,[1]),
  ("Comercial recibe lo aprendido","Las oportunidades detectadas pasan a comercial, que ya conoce mejor al cliente.",[2,3],3,[2]),
  ("La próxima propuesta arranca más lejos","El equipo consulta el conocimiento centralizado y propone a la medida. Las propuestas ya salen alineadas a las restricciones tecnológicas del cliente, con más contexto técnico y de negocio que con un proyecto de entrega.",[1,2],1,[1])],
@@ -509,17 +509,17 @@ B.append('''<!-- Sección: Conocimiento del cliente -->
     <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Conocimiento</p>
     <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Conocimiento <span class="hl">del cliente</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: vender con precisión a clientes que ya conocemos</p>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: vender con precisión a clientes ya conocidos</p>
     <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Propuestas ajustadas a las restricciones y al modelo operativo de cada cliente</li><li><span class="hl">2</span>&nbsp; Servicios identificados antes de que el cliente los pida</li><li><span class="hl">3</span>&nbsp; Menos esfuerzo de preventa en cada propuesta nueva</li></ul>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
 
-B.append(slide("Conocimiento · Propuesta", "Cada propuesta <em>deja al cliente conocido</em>", CASES["ck"]))
+B.append(slide("Conocimiento · Propuesta", "Cada propuesta <em>da a conocer mejor al cliente</em>", CASES["ck"]))
 
-B.append(slide("Conocimiento · Servicio", "Cada servicio <em>deja al cliente conocido</em>", CASES["ak"]))
+B.append(slide("Conocimiento · Servicio", "Cada servicio <em>da a conocer mejor al cliente</em>", CASES["ak"]))
 
 B.append('''<!-- Sección: Uso de la IA en talento tech -->
 <section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
@@ -531,7 +531,7 @@ B.append('''<!-- Sección: Uso de la IA en talento tech -->
     <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que el talento tech use la IA con expertise técnica en su día a día</p>
     <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Promover la expertise técnica en la IA como asistente de codificación</li><li><span class="hl">2</span>&nbsp; Capacitar al talento en Claude, MCP, skills y harness</li><li><span class="hl">3</span>&nbsp; Preparar los harness que optimizan su día a día</li></ul>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
@@ -546,7 +546,7 @@ B.append('''<!-- Sección: Gestión y gobierno de IA como servicio -->
     <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: un servicio para que los clientes lleven la IA a su organización con criterio</p>
     <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Establecer su modelo de gobierno de IA</li><li><span class="hl">2</span>&nbsp; Operarlo en el día a día</li><li><span class="hl">3</span>&nbsp; Llevar la IA a la organización desde todos los puntos de vista</li></ul>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
@@ -608,8 +608,8 @@ f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw
         {_tr("Veredicto", _ng("No viable"), _ng("No viable"), ' style="font-weight:800"')}
       </tbody>
     </table>
-    <div class="card hot r" style="--d:1.2s;margin-top:1.1cqw;padding:.8cqw 1.5cqw"><div class="t" style="margin-bottom:.2cqw">Conclusión</div><div style="font-size:1.55cqw;font-weight:800;line-height:1.25">Con este cliente solo encaja un modelo de <span style="color:var(--amb)">staffing</span>, no nuestros servicios de equipo</div><p style="font-size:1.1cqw;margin-top:.3cqw;color:var(--l)">Un servicio de equipo exige costo, harness y gestión, y el precio no alcanza ni para el equipo compacto.</p></div>
-    <p class="fine r" style="--d:1.6s;margin-top:.7cqw">Precio fijo de US$10.000 por equipo al mes, a TRM $3.170 (TRM de hoy por confirmar). Costo = tarifa por rol, sin harness. {O} {H} {P}</p>''')
+    <div class="card hot r" style="--d:1.2s;margin-top:1.1cqw;padding:.8cqw 1.5cqw"><div class="t" style="margin-bottom:.2cqw">Conclusión</div><div style="font-size:1.55cqw;font-weight:800;line-height:1.25">Con este cliente solo encaja un modelo de <span style="color:var(--amb)">staffing</span>, no los servicios de equipo de Tech and Solve</div><p style="font-size:1.1cqw;margin-top:.3cqw;color:var(--l)">Un servicio de equipo exige costo, harness y gestión, y el precio no alcanza ni para el equipo compacto.</p></div>
+    <p class="fine r" style="--d:1.6s;margin-top:.7cqw">Precio fijo de US$10.000 por equipo al mes, a una TRM de referencia de $3.170. Costo = tarifa por rol, sin harness. {O} {H} {P}</p>''')
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 
@@ -641,7 +641,7 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
 B.append(slide("Servicios del equipo", "Qué ofrece el equipo <em>a cada cliente</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:0.4s"><div class="t">Cliente interno</div><h3>Área comercial</h3>
-        <ul><li><b>Preventa técnica:</b> propuestas a la medida de cada cliente</li><li><b>Servicios proactivos:</b> identificados desde lo que ya sabemos del cliente</li><li><b>Conocimiento del cliente:</b> reutilizado en cada propuesta</li><li><b>Costo competitivo:</b> alcance, tiempo y costo con equipos compactos</li></ul>
+        <ul><li><b>Preventa técnica:</b> propuestas a la medida de cada cliente</li><li><b>Servicios proactivos:</b> identificados desde lo que ya se sabe del cliente</li><li><b>Conocimiento del cliente:</b> reutilizado en cada propuesta</li><li><b>Costo competitivo:</b> propuestas con equipos compactos</li></ul>
         <p class="fine" style="margin-top:.6cqw">Primera interacción y Conocimiento del cliente</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">Cliente interno</div><h3>Área de operaciones</h3>
         <ul><li><b>Reconformación de equipos:</b> perfiles, competencias y tamaño de cada servicio</li><li><b>Paquete por proyecto:</b> diseño de solución, harness e inducción</li><li><b>Claridad de alcance:</b> qué se vendió y qué no</li><li><b>Talento con IA:</b> capacitación y harness a medida</li><li><b>Calidad homogénea:</b> lineamientos en el harness y revisión de su adopción</li></ul>
@@ -701,7 +701,7 @@ B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta
      _f('">Lo que cambia</p>'), _f('">Lo que cambia · Beneficios</p>'),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f('">Perfiles y competencias</p>'), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
      _f("<!-- Sección: Uso de la IA en talento tech -->"), _f(">Talento · Uso de la IA<"),
-     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
+     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo logramos · Servicio<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Gestión y gobierno de IA como servicio -->"), _f(">Gobierno · Servicio<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
      _f(">Qué gana cada parte<")]

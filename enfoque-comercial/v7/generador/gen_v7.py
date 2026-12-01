@@ -158,7 +158,7 @@ input[type=range]::-moz-range-thumb{width:2.2cqw;height:2.2cqw;border-radius:50%
     <div class="bar2 r" style="--d:1s"></div>
     <p class="sub r" style="--d:1.3s">Cuatro formas de ser competitivos cuando todos ya trabajan con IA</p>
   </div>
-  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Enfoque comercial<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Enfoque comercial<br>Documento de uso interno</span><span style="text-align:right">Diciembre de 2026<br>Confidencial</span></div>
 </section>
 
 <section class="s">

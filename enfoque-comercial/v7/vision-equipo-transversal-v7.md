@@ -352,3 +352,11 @@ La empresa es **Tech and Solve** (nunca "Tecansol", que viene del dictado). Se c
 ## Coherencia en Talento: usa la IA, no "domina"
 
 El propósito de Talento y su sección hablan de talento que **usa** la IA con expertise como asistente de codificación, no de talento que "domina" la IA. Se ajustan el título del propósito 2 (slide 5: "Talento que usa la IA"), el título de la slide 18 ("El talento tech usa la IA con expertise") y el paso 2 del recorrido.
+
+## Ajuste general de la presentación (auditoría)
+
+Correcciones aplicadas a las 28 slides: la fecha de las portadas pasa a "Diciembre de 2026"; los rótulos de sección quedan alineados con su nombre (Reconformación y Arquitectura, en lugar de "Primer alcance" y "Servicio"); la slide 20 pasa a "Cómo lo logramos · Servicio", igual que la 10; el pie de la slide 5 usa el nombre exacto de la sección de talento; la voz del deck pasa a tercera persona ("el equipo", "se aprende") en lugar de primera persona plural, salvo en la slide 2, donde el equipo narra su propio problema; los títulos de las slides 26 y 27 pasan a "da a conocer mejor al cliente"; "Se actualiza al cierre de cada etapa"; "un nuevo servicio" en el propósito de gobierno; y el objetivo de la sección de arquitectura queda como "Objetivo: posicionar a Tech and Solve en IA".
+
+También se define "harness" en la slide 5 (herramienta con los lineamientos, las buenas prácticas, el ambiente y el contexto del servicio); la opción A de "Cómo arrancamos" ahora habla de liberar a personas de otros proyectos, en lugar de "talento disponible", para no contradecir la slide 2; y la slide 16 afirma una TRM de referencia de $3.170.
+
+Propósito 3 reformulado: "Expertos que crean con IA", con personas certificadas que saben de IA y crean soluciones basadas en ella (antes hablaba de reconocimiento). Se acortaron los títulos de la slide 5 para que quepan en una línea. Siguen pendientes de decisión: el cierre en formato antes y después, el solapamiento de la slide 28 con la 5 y la 8, y de dónde sale el propio equipo transversal.

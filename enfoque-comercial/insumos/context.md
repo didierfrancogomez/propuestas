@@ -540,3 +540,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - v7, slide 5 enriquecida: "Para qué existe y qué gana Tecansol", con una línea de beneficio por propósito. Pendiente opcional: cierre antes/después.
 
 - Regla de redacción: la empresa es Tech and Solve (no "Tecansol"). Revisión gramatical de todo el deck v7 aplicada (expertise, concordancias, términos coloquiales). Slide 5 con "Qué gana Tech and Solve" por propósito.
+
+- v7: ajuste general tras auditoría (fecha, rótulos, voz en tercera persona, títulos de conocimiento, harness definido, opción A de arranque, TRM de referencia) y propósito 3 reformulado como "Expertos que crean con IA".
