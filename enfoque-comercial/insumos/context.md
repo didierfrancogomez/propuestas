@@ -536,3 +536,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - v7 (28 slides): nueva slide 11 "Perfiles y competencias": el equipo transversal define los perfiles para conformar los equipos de cada tipo de servicio (sin listar los perfiles) y orienta cómo se reúnen las competencias. Reflejado en "Cómo lo logramos", servicios a operaciones y "Qué gana cada parte".
 
 - v7: reordenado el hilo conductor (inicio: problema, equipo, primera interacción, propósitos, servicios, harness y beneficios) y las secciones (Reconformación, Talento, Arquitectura, Gobierno, Conocimiento); propósitos renumerados; subtítulo de portada ajustado. 28 slides.
+
+- v7, slide 5 enriquecida: "Para qué existe y qué gana Tecansol", con una línea de beneficio por propósito. Pendiente opcional: cierre antes/después.
