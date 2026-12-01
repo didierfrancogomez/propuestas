@@ -186,21 +186,19 @@ TOUR_CSS = r'''
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
 '''
 ES_JS = r'''<script>
-(function(){var r=document.getElementById('esl');if(!r)return;var g=document.getElementById('esgl'),q=document.getElementById('esql');var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
+(function(){var q=document.getElementById('esql');if(!q)return;var r=document.getElementById('esl'),g=document.getElementById('esgl');var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
 function cop(n){return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('es-CO')}
 function pc(x){return x.toFixed(1).replace('.',',')+' %'}
 function set(i,t){document.getElementById(i).textContent=t}
-function upd(){var n=+r.value,m=+g.value/100,f=+q.value/100;
- var list=T5/(1-m),P=list*f,g5=P-T5,g2=P-T2,minf=T2/T5;
- set('esn',n);set('esg',g.value+' %');set('esq',q.value+' %');
- set('eg5',cop(Math.abs(g5)<1?0:g5*n));set('eg5p','Al mes · margen bruto '+pc(Math.abs(g5)<1?0:g5/P*100));
- document.getElementById('eg5').style.color=g5<0?'#FF6B6B':'#fff';
- set('eg2',cop(g2*n));set('eg2p','Al mes · margen bruto '+pc(g2/P*100));
- set('ega',pc((1-minf)*100));set('egap','Margen de '+g.value+' % hasta un precio del '+pc(minf*100)+' del de lista');
- set('esp5',cop(P*n));set('est5',cop(T5*n));set('est2',cop(T2*n));
- var mx=Math.max(P,T5);
- document.getElementById('esb0').style.width=(P/mx*100)+'%';document.getElementById('esb5').style.width=(T5/mx*100)+'%';document.getElementById('esb2').style.width=(T2/mx*100)+'%'}
-[r,g,q].forEach(function(e){e.addEventListener('input',upd)});upd()})();
+function col(i,v){document.getElementById(i).style.color=v}
+function upd(){var P=+q.value*1e6,n=+r.value,m=+g.value/100,g5=P-T5,g2=P-T2;
+ set('espr',cop(P));set('esn',n);set('esg',g.value+' %');
+ set('eg5',cop(g5));set('eg5p','Utilidad al mes · margen '+pc(g5/P*100));col('eg5',g5<0?'#FF6B6B':'#fff');
+ set('eg2',cop(g2));set('eg2p','Utilidad al mes · margen '+pc(g2/P*100));col('eg2',g2<0?'#FF6B6B':'#22D0FF');
+ set('emi2',cop(T2/(1-m)));set('emi5',cop(T5/(1-m)));
+ set('etot',cop(g2*n)+' al mes');
+ set('esm2','Costo compacto '+cop(T2));set('esm5','Costo equipo completo '+cop(T5))}
+[q,r,g].forEach(function(e){e.addEventListener('input',upd)});upd()})();
 </script>
 '''
 HX_JS = r'''<script>
@@ -526,22 +524,23 @@ _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) 
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace(">Costo mensual<", ">Costo del servicio · mensual<").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Reducción de costo</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
 _es = slide("Ejemplo · Presión de precio", "Precio presionado, <em>margen protegido</em>",
 f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%">
-      <div class="row c3 r" style="--d:.4s;gap:1.4cqw">
+      <div style="display:grid;grid-template-columns:1.1fr 1.6fr;gap:2cqw;align-items:center;margin-top:1.4cqw" class="r">
+        <div class="card hot" style="padding:1.2cqw 1.6cqw"><div class="t">Precio al cliente · por equipo, al mes</div><div class="big" style="font-size:4.2cqw;color:var(--amb);line-height:1.1" id="espr">-</div><p class="fine" style="margin-top:.3cqw">Lo que paga el cliente por cada equipo</p></div>
+        <div>
+          <div class="sl-l">Mueve el precio que acepta el cliente</div><input type="range" id="esql" min="30" max="80" step="1" value="45">
+          <div style="display:flex;justify-content:space-between;font-size:1.05cqw;color:var(--mut);margin-top:.5cqw"><span>$30 M</span><span id="esm2">Costo compacto $37,3 M</span><span id="esm5">Costo equipo completo $55,2 M</span><span>$80 M</span></div>
+        </div>
+      </div>
+      <div class="row c3 r" style="--d:.8s;margin-top:1.3cqw">
+        <div class="card"><div class="t">Equipo completo · 5 personas</div><div class="big" style="font-size:2.8cqw" id="eg5">-</div><p class="fine" style="margin-top:.3cqw" id="eg5p">-</p></div>
+        <div class="card win"><div class="t">Equipo compacto · 2 personas</div><div class="big" style="font-size:2.8cqw;color:var(--c)" id="eg2">-</div><p class="fine" style="margin-top:.3cqw" id="eg2p">-</p></div>
+        <div class="card"><div class="t">Precio mínimo · margen <b id="esg" style="color:var(--c)">30 %</b></div><div class="big" style="font-size:1.9cqw;line-height:1.3"><span style="color:var(--c)" id="emi2">-</span> compacto<br><span id="emi5">-</span> completo</div><input type="range" id="esgl" min="10" max="50" step="5" value="30" style="margin-top:.6cqw"></div>
+      </div>
+      <div class="row c2 r" style="--d:1.1s;margin-top:.9cqw;align-items:center">
         <div><div class="sl-l">Equipos de servicio: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
-        <div><div class="sl-l">Margen bruto objetivo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30"></div>
-        <div><div class="sl-l">Precio que acepta el cliente: <b id="esq" style="color:var(--amb)">70 %</b></div><input type="range" id="esql" min="50" max="100" step="5" value="70"></div>
+        <div class="card" style="padding:.9cqw 1.4cqw"><div class="t">Utilidad bruta mensual total · compacto</div><div class="big" style="font-size:2.2cqw;color:var(--c)" id="etot">-</div></div>
       </div>
-      <div class="row c3 r" style="--d:.8s;margin-top:1.2cqw">
-        <div class="card"><div class="t">Equipo completo · utilidad bruta</div><div class="big" style="font-size:3cqw" id="eg5">-</div><p class="fine" style="margin-top:.3cqw" id="eg5p">-</p></div>
-        <div class="card win"><div class="t">Compacto · utilidad bruta</div><div class="big" style="font-size:3cqw;color:var(--c)" id="eg2">-</div><p class="fine" style="margin-top:.3cqw" id="eg2p">-</p></div>
-        <div class="card hot"><div class="t">Descuento que absorbe</div><div class="big" style="font-size:3cqw;color:var(--amb)" id="ega">-</div><p class="fine" style="margin-top:.3cqw" id="egap">-</p></div>
-      </div>
-      <div class="r" style="--d:1.2s;margin-top:1.4cqw">
-        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.5cqw"><span style="font-size:1.15cqw">Ingresos mensuales</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="esb0" style="height:100%;border-radius:99cqw;background:var(--amb);width:100%"></div></div><b id="esp5" style="text-align:right;font-size:1.3cqw;color:var(--amb)">-</b></div>
-        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.5cqw"><span style="font-size:1.15cqw">Costo equipo completo</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="esb5" style="height:100%;border-radius:99cqw;background:var(--mut);width:100%"></div></div><b id="est5" style="text-align:right;font-size:1.3cqw">-</b></div>
-        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw"><span style="font-size:1.15cqw">Costo compacto</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="esb2" style="height:100%;border-radius:99cqw;background:var(--c);width:100%"></div></div><b id="est2" style="text-align:right;font-size:1.3cqw;color:var(--c)">-</b></div>
-      </div>
-      <p class="fine r" style="--d:1.6s;margin-top:1cqw">Mensual, sumando todos los equipos. El 100 % es el precio del equipo completo con el margen bruto objetivo; el margen se calcula sobre ingresos. Los clientes, como Viva, ya piden precios cercanos al del equipo reducido. Costo del servicio igual a la tarifa por rol; sin el costo de los harness. {O} {H} {P}</p>
+      <p class="fine r" style="--d:1.6s;margin-top:1cqw">Utilidad bruta = precio menos costo del servicio (tarifa por rol, sin harness); margen bruto = utilidad sobre el precio. Precio inicial supuesto: falta el precio real de Viva, que pide valores cercanos al equipo reducido. {O} {H} {P}</p>
     </div>''')
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")

@@ -508,3 +508,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Slides 8 y 9: léxico financiero (ingresos, costo del servicio, utilidad bruta, margen bruto sobre ingresos). Sección 33 de `v6/vision-equipo-transversal-v6.md`. El deck de IA conserva el recargo sobre el costo.
 
 - Dato clave: los clientes (Viva) presionan el precio hasta el nivel del equipo reducido y piden más descuento. Slide 9 rehecha como "Precio presionado, margen protegido". Sección 34 de `v6/vision-equipo-transversal-v6.md`.
+
+- Slide 9: precio al cliente explícito en pesos como indicador principal (precio inicial supuesto de $45 M por equipo; falta el precio real de Viva). Sección 35 de `v6/vision-equipo-transversal-v6.md`.
