@@ -512,3 +512,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Slide 9: precio al cliente explícito en pesos como indicador principal (precio inicial supuesto de $45 M por equipo; falta el precio real de Viva). Sección 35 de `v6/vision-equipo-transversal-v6.md`.
 
 - Precio real que acepta el cliente: US$10.000/mes por equipo (interpretación por validar) = $31,7 M a TRM $3.170 (TRM de hoy por confirmar). Slide 9 actualizada; ni el compacto cubre su costo. Sección 36 de `v6/vision-equipo-transversal-v6.md`.
+
+- Slides 9 y 10 del modelo operativo (25 slides): modelo de economía de escala (cobrando lo mismo) y caso real de Viva (precio fijo de US$10.000). Sección 37 de `v6/vision-equipo-transversal-v6.md`.

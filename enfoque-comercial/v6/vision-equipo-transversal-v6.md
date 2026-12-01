@@ -268,3 +268,11 @@ El cliente está dispuesto a pagar "10 usd al mes". Se interpretó como **US$10.
 Resultado a ese precio: el equipo completo pierde $23.470.072 por equipo al mes (margen -74,0 %) y el compacto pierde $5.568.000 (margen -17,6 %). Para un margen bruto de 30 % el compacto necesitaría $53,24 M, o US$16.795 a la misma TRM. La slide 9 pasó a "Con el precio real, el costo decide" porque ya no se puede decir que el compacto protege el margen a ese precio. Implicación: con un precio así, el costo de $37,3 M del compacto sigue siendo mayor que el precio; la conversación sube a bajar más el costo, subir el alcance o el precio.
 
 **Ajuste (Didier):** el precio es un dato fijo, no dinámico: el cliente solo está dispuesto a pagar US$10.000 al mes por equipo ($31.700.000 a TRM $3.170). En la slide 9 se quitó el deslizador del precio; quedan los de margen bruto objetivo y número de equipos. Confirmado: US$10.000 (no 10 dólares).
+
+## 37. Dos slides: el modelo y el caso real [Didier]
+
+Se separó el análisis financiero en dos slides, que ahora son las 9 y 10 (el deck tiene 25):
+- **9. Modelo · Economía de escala ("Si lo replicamos, la utilidad escala"):** el planteamiento original. Premisa: se cobra lo mismo que hoy (ingresos constantes). Deslizadores de equipos y margen bruto objetivo. Con 5 equipos y 30 %: utilidad bruta de hoy $118,2 M, compacto $207,7 M y utilidad adicional anual de $1.074 M.
+- **10. Caso real · Viva ("Con el precio real, el costo decide"):** el cliente paga un precio fijo de US$10.000 al mes por equipo ($31,7 M a TRM $3.170). A ese precio ni el equipo completo ni el compacto cubren su costo.
+
+Las dos cuentas usan el mismo costo, pero cambian la premisa de ingresos: en el modelo, los ingresos son los de hoy; en el caso real, lo que Viva acepta pagar. Conviene presentarlas en ese orden y decir que la distancia entre ambas es la presión de precio.
