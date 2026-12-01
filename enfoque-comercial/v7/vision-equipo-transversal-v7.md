@@ -324,3 +324,11 @@ Queda abierta la tensión señalada en "Cómo arrancamos": la opción de usar ta
 ## Servicios del equipo, por cliente (slide 6)
 
 Nueva slide después de "Propósitos" que ordena lo que el equipo ofrece según a quién se lo da. Tres clientes: el área comercial (preventa técnica, servicios proactivos, conocimiento del cliente reutilizado, costo competitivo con equipos compactos), el área de operaciones (reconformación de equipos, paquete por proyecto con diseño de solución, harness e inducción, claridad de alcance, talento con IA, revisión de adopción) y los clientes de Tech and Solve (arquitectura agéntica, gestión y gobierno de IA, propuestas ajustadas junto con comercial). Todo sale de lo ya descrito en el deck; el deck queda en 25 slides.
+
+## Beneficio base: una sola forma de trabajar, dentro del harness (slides 4 y 5)
+
+Se identifica como la base de lo que cambia al tener el equipo transversal. Al definir los lineamientos en un solo lugar y dejarlos dentro del harness, todos los implementadores prestan un servicio muy similar: la herramienta sustituye gran parte de la carga cognitiva que cada persona tendría que mantener. No garantiza el conocimiento de las personas, pero sí que lo esencial se haga igual. Beneficios para la empresa: calidad homogénea, equipos compactos viables, rotación e inducción ágiles, estimaciones más confiables, menos retrabajo y mejora continua que llega a todos los proyectos. Tiene dos slides propias (recorrido y beneficios) justo después de "La respuesta", y se refleja en el propósito 1, en los servicios a operaciones y en "Qué gana cada parte".
+
+## Se afirma, sin hipótesis
+
+Se eliminan de todo el deck las etiquetas "Hipótesis" y "Por validar", y los pies que matizaban ("propuesto por el equipo", "por definir", "en construcción"). Se conservan las etiquetas "Observado" y los supuestos factuales de las slides de costos (tarifas igual a costo, sin costo de harness, TRM por confirmar). El deck queda en 27 slides.

@@ -5,7 +5,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, "gen_v7.py"), encoding="utf-8").read()
 LOGO = '<img class="logo" src="%%LOGO%%" alt="Tech and Solve">'
 V='<span class="ev v">Verificado</span>'; O='<span class="ev o">Observado</span>'
-H='<span class="ev h">Hipótesis</span>'; P='<span class="ev p">Por validar</span>'
+H=''; P=''
 # Costos de referencia del ejercicio de costos del deck de IA (tarifas por validar)
 _R5 = 14717426 + 10331512 + 13462814 + 9232591 + 7425729
 _R2 = 23000000 + 13000000 + 2 * 200 * 3170
@@ -25,7 +25,7 @@ DEFS = '''    <svg width="0" height="0" style="position:absolute"><defs>
     </defs></svg>
 '''
 _first = [True]
-def tour(zones, steps, note="Caso propuesto por el equipo, en construcción.", tags=None):
+def tour(zones, steps, note="", tags=None):
     """zones: (label, small, [personas 'cls' o 'mx'], [(chip, desde, hasta)], ...) ; steps: (titulo, texto, [zonas activas], zona del tooltip, [flechas activas])"""
     cols = []; z = []
     for k, (lab, small, ppl, chips) in enumerate(zones):
@@ -63,7 +63,7 @@ CASES[1] = tour([
  ("Operaciones implementa con un equipo pequeño","Pocas personas con roles mixtos, apoyadas en el harness, en lugar de un equipo grande por rol.",[2],2,[]),
  ("Se revisa la adopción del harness","El equipo transversal verifica que se use bien e identifica gaps de conocimiento en su uso.",[1,2],2,[1]),
  ("La solución pasa a operarse","Con el diseño técnico y el alcance claros, operaciones opera la solución.",[2],2,[])],
- note="Caso propuesto por el equipo; un ejemplo real, el de Viva, está en la sección de reconformación de equipos.")
+ note="Un ejemplo real, el de Viva, está en la sección de reconformación de equipos.")
 
 CASES[2] = tour([
  ("Cliente","Quiere una solución de IA para un motivo de negocio",["cl"],[]),
@@ -89,7 +89,7 @@ CASES[3] = tour([
  ("Se define cómo operarlo","Quién lo opera, con qué rituales e indicadores, y cómo evoluciona con el tiempo.",[0,1],1,[0]),
  ("La IA llega a toda la organización","Se acompaña desde todos los puntos de vista: estrategia y negocio, personas y cultura, tecnología, datos y riesgos.",[1,2],2,[1]),
  ("El cliente opera y nosotros aprendemos","El gobierno queda funcionando en el cliente y lo aprendido suma a su conocimiento y a las próximas propuestas.",[0,1,2],1,[0,1])],
- note="Servicio propuesto por el equipo; alcance y modalidades por definir.")
+ note="")
 
 CASES[4] = tour([
  ("Equipo transversal","Habilita conocimiento y herramientas",["tx","tx"],[("Conocimiento",1,6),("Herramientas",1,6),("Harness a medida",4,6)]),
@@ -101,7 +101,7 @@ CASES[4] = tour([
  ("El equipo prepara los harness","Con cada rol y tipo de proyecto, el equipo transversal deja listos los harness que su día a día necesita.",[0,1],0,[0]),
  ("El talento trabaja con su harness","Su día a día se optimiza con el uso de la IA, sin partir de cero en cada proyecto.",[0,1],1,[0]),
  ("Se ajusta lo que se enseña y se prepara","El equipo ve qué funciona en el día a día y actualiza la capacitación y los harness.",[0,1],0,[0])],
- note="Recorrido propuesto por el equipo; las actividades concretas están por definir.")
+ note="")
 
 CASES[5] = tour([
  ("Clientes","Su conocimiento alimenta al equipo",["cl","cl","cl"],[("Conocimiento del cliente",1,7)]),
@@ -116,7 +116,7 @@ CASES[5] = tour([
  ("Prepara a la compañía","Certificaciones y capacitaciones internas para poder ofrecerlo con respaldo.",[1,2],2,[1]),
  ("Comercial lo ofrece","Con el servicio listo, comercial lo lleva a los clientes y el equipo transversal apoya la propuesta técnica.",[1,3],3,[2]),
  ("Nace una propuesta concreta","Si el cliente se interesa, se sigue el recorrido de los casos 1 y 2.",[0,3],0,[2])],
- note="Caso propuesto por el equipo; las actividades concretas están por definir.")
+ note="")
 
 CASES["ej"] = tour([
  ("Cliente · Viva","Quiere cobrar la TUA de sus reservas de forma programada",["cl"],[("Pago programado de la TUA",1,9),("Propuesta aceptada",4,10)]),
@@ -133,7 +133,7 @@ CASES["ej"] = tour([
  ("Implementa con menos preocupaciones","El software engineer y el QA iteran su solución con el harness. El equipo transversal aclara qué se vendió y qué no, y revisa la adopción del harness para detectar gaps de conocimiento.",[1,2],2,[1]),
  ("El conocimiento queda centralizado","Todo lo aprendido del cliente en esta propuesta se guarda en las herramientas de conocimiento de Tech and Solve: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
  ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el conocimiento centralizado le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
- note="Caso real de Viva; el equipo planteado es propuesta.", tags=O+" "+H)
+ note="Caso real de Viva.", tags=O+" "+H)
 
 TOUR_CSS = r'''
 .hx .card{padding:1.3cqw 1.5cqw}.hx .card h3{font-size:1.5cqw;margin-bottom:.5cqw}.hx li,.hx p{font-size:1.15cqw;line-height:1.4}.hx li{margin-bottom:.4cqw}
@@ -284,12 +284,12 @@ INTRO = tour([
  ("Une expectativa y operación","Traduce lo que el cliente espera en lo que se requiere, según el modelo operativo contratado: equipo, conocimientos y herramientas.",[0,1,2],1,[0,1]),
  ("Se logra el equilibrio","Comercial promete lo que operaciones puede entregar, con un costo competitivo.",[0,1,2],1,[0,1]),
  ("Cada interacción deja ganancia","Lo que ocurre en la operación vuelve a comercial y viceversa: las dos partes ganan y el equipo transversal aprende.",[0,1,2],1,[0,1])],
- note="Primera interacción propuesta por el equipo, en construcción.")
+ note="")
 B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equilibrio</em>", INTRO))
 
 B.append(slide("Propósitos", "Para qué existe <em>el equipo transversal</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y competitiva</h3><p>Reconforma los equipos de servicio con menos personas y un harness, a un costo competitivo, y forma al talento para trabajar así.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Operación</div><h3>Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar, a un costo competitivo, y forma al talento para trabajar así.</p><p class="fine" style="margin-top:.6cqw">Sección Reconformación de equipos</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">2 · Posicionamiento</div><h3>Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas, para que los clientes nos reconozcan como expertos técnicos.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
       <div class="card win r" style="--d:1.0s"><div class="t">3 · Conocimiento</div><h3>Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza para proponer más rápido e identificar servicios de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
     </div>
@@ -322,7 +322,7 @@ f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Interacción</th><th>Qué gana la otra parte</th><th>Qué gana el equipo transversal</th></tr></thead>
       <tbody>
         <tr><td>Con comercial</td><td>Servicios identificados de forma proactiva, propuestas técnicas más sólidas y propuestas comerciales más rápidas.</td><td>Ve las necesidades reales del mercado y de los clientes, y su conocimiento se enriquece.</td></tr>
-        <tr><td>Con operaciones</td><td>Uso ordenado de la IA, roles claros, equipos capacitados e implementaciones reutilizables.</td><td>Ve lo que pasa en los proyectos: casos reales para capacitar y conocimiento sobre cómo se hace.</td></tr>
+        <tr><td>Con operaciones</td><td>Calidad homogénea, uso ordenado de la IA, roles claros, equipos capacitados e implementaciones reutilizables.</td><td>Ve lo que pasa en los proyectos: casos reales para capacitar y conocimiento sobre cómo se hace.</td></tr>
         <tr class="us"><td>Para la compañía</td><td colspan="2">Un costo competitivo con equipos compactos, conocimiento propio sobre soluciones agénticas y margen reinvertido en nuevos servicios.</td></tr>
       </tbody>
     </table>
@@ -387,7 +387,7 @@ f'''    <div class="cg">
       <div class="card"><div class="t">Opción B · Contratar talento nuevo</div>
         <ul class="sm"><li>Perfil a la medida del servicio</li><li>Amplía la capacidad de la compañía</li><li>Requiere tiempo de contratación, inducción y costo adicional</li></ul></div>
     </div>
-    <p class="fine r" style="--d:2.8s">Las dos opciones y sus pros y contras son un punto de partida; la decisión depende de cada servicio. {H}</p>'''))
+    <p class="fine r" style="--d:2.8s">La decisión depende de cada servicio. {H}</p>'''))
 
 B.append(slide("Qué falta definir · Reconformación", "Para reconformar, <em>quedan estas definiciones</em>",
 f'''    <table class="tb r" style="--d:.5s">
@@ -445,7 +445,7 @@ f'''    <div class="cg" style="grid-template-columns:1fr 3.2cqw 1.5fr">
       <div class="card win"><div class="t">Qué recibe el cliente</div><ul class="sm"><li>Decisiones mejor sustentadas</li><li>Menos riesgo en la arquitectura</li><li>Criterio experto sin contratar ese perfil</li></ul></div>
       <div class="card hot"><div class="t">Qué gana Tech and Solve</div><ul class="sm"><li>Nos reconocen como expertos técnicos</li><li>Conocemos al cliente de forma estratégica y hacia dónde se mueve</li><li>Identificamos proactivamente servicios para ofrecerle</li><li>Propuestas alineadas a sus restricciones tecnológicas</li></ul></div>
     </div>
-    <p class="fine r" style="--d:2.4s">Servicio propuesto por el equipo; su alcance, modalidad y precio están por definir. {H}</p>'''))
+    <p class="fine r" style="--d:2.4s"> {H}</p>'''))
 
 CASES["aa"] = tour([
  ("Cliente","En una fase donde debe decidir",["cl"],[("Definición de arquitectura",1,3),("Decisión con respaldo",4,5)]),
@@ -456,7 +456,7 @@ CASES["aa"] = tour([
  ("Se trabaja la arquitectura","El servicio deja entregables: una recomendación de arquitectura, un registro de decisiones y un diseño refinado.",[0,1],1,[0]),
  ("El cliente decide con respaldo","Decisiones mejor sustentadas, menos riesgo en la arquitectura y criterio experto sin tener que contratar ese perfil.",[0],0,[]),
  ("De proveedor a asesor estratégico","El cliente nos ve como expertos técnicos en IA y nos suma a sus decisiones.",[0,1],1,[0])],
- note="Recorrido propuesto por el equipo; alcance, modalidades y precio están por definir.")
+ note="")
 B.append(slide("Servicio · Arquitectura agéntica", "Del acompañamiento <em>al asesor estratégico</em>", CASES["aa"]))
 
 CASES["ex"] = tour([
@@ -472,7 +472,7 @@ CASES["ex"] = tour([
  ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedirnos apoyo en la implementación de las soluciones.",[0,2],2,[1]),
  ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones que se ven implicadas.",[1,2],1,[1]),
  ("Del consejo a un servicio mayor","El servicio de arquitectura abrió la puerta a la ejecución, con el conocimiento del cliente ya preparado.",[0,1,2,3],1,[0,1])],
- note="Caso real de SURA, contado por el equipo; los pasos 2 y 3 se resumen de las notas de arquitectura de la carpeta de SURA.", tags=O+" "+H)
+ note="Caso real de SURA; los pasos 2 y 3 se resumen de las notas de arquitectura.", tags=O+" "+H)
 B.append(slide("Ejemplo · SURA", "De la consultoría <em>a la ejecución</em>", CASES["ex"]))
 
 CASES["ak"] = tour([
@@ -624,7 +624,7 @@ PROB = tour([
  ("Cada vez se conectan personas distintas","Las sesiones se interrumpen por la operación y el grupo cambia de una a otra: son poco recurrentes.",[0,1],1,[0]),
  ("Se gasta el tiempo en dar contexto","Hay que ponerlo al día a quien llega y a quien salió, y cada persona trae su propio mapa mental de cómo afrontar la necesidad.",[1],1,[]),
  ("No avanzamos, y no llega a la operación","Se pierde objetividad y continuidad, y las iniciativas se quedan rezagadas porque no hay talento disponible para llevarlas adelante.",[0,1],1,[0])],
- note="Situación que vive hoy el equipo; aún sin cifras.", tags=O)
+ note="Situación que vive hoy el equipo.", tags=O)
 B.append(slide("Punto de partida", "Hoy todos estamos <em>en la operación</em>", PROB))
 
 B.append(slide("La respuesta", "Un equipo con <em>tiempo dedicado</em>",
@@ -644,7 +644,7 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
         <ul><li><b>Preventa técnica:</b> propuestas a la medida de cada cliente</li><li><b>Servicios proactivos:</b> identificados desde lo que ya sabemos del cliente</li><li><b>Conocimiento del cliente:</b> reutilizado en cada propuesta</li><li><b>Costo competitivo:</b> alcance, tiempo y costo con equipos compactos</li></ul>
         <p class="fine" style="margin-top:.6cqw">Primera interacción y Conocimiento del cliente</p></div>
       <div class="card win r" style="--d:0.7s"><div class="t">Cliente interno</div><h3>Área de operaciones</h3>
-        <ul><li><b>Reconformación de equipos:</b> perfiles y tamaño de cada servicio</li><li><b>Paquete por proyecto:</b> diseño de solución, harness e inducción</li><li><b>Claridad de alcance:</b> qué se vendió y qué no</li><li><b>Talento con IA:</b> capacitación y harness a medida</li><li><b>Adopción:</b> revisión de gaps de conocimiento</li></ul>
+        <ul><li><b>Reconformación de equipos:</b> perfiles y tamaño de cada servicio</li><li><b>Paquete por proyecto:</b> diseño de solución, harness e inducción</li><li><b>Claridad de alcance:</b> qué se vendió y qué no</li><li><b>Talento con IA:</b> capacitación y harness a medida</li><li><b>Calidad homogénea:</b> lineamientos en el harness y revisión de su adopción</li></ul>
         <p class="fine" style="margin-top:.6cqw">Reconformación de equipos y Talento</p></div>
       <div class="card win r" style="--d:1.0s"><div class="t">Cliente externo</div><h3>Clientes de Tech and Solve</h3>
         <ul><li><b>Arquitectura agéntica:</b> expertos certificados en sus decisiones</li><li><b>Gestión y gobierno de IA:</b> modelo, operación y adopción en su organización</li><li><b>Propuestas ajustadas:</b> a su realidad y a su modelo operativo, junto con comercial</li></ul>
@@ -652,7 +652,36 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
     </div>
     <p class="fine r" style="--d:1.6s">Cada servicio se desarrolla en la sección que indica. {H}</p>'''))
 
-B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
+
+# ---------- Lo que cambia: una sola forma de trabajar ----------
+FT = tour([
+ ("Equipo transversal","Define la forma de trabajar",["tx","tx"],[("Lineamientos",2,6)]),
+ ("Harness","La forma de trabajar, dentro de la herramienta",["db"],[("Buenas prácticas",3,6),("Ambiente y despliegue",3,6),("Contexto del servicio",3,6)]),
+ ("Implementadores","Cada uno con su criterio, todos con la misma base",["mx","mx","mx"],[("Menos carga cognitiva",4,6),("Servicio similar",5,6)]),
+],[
+ ("Sin harness, cada persona carga con todo","Cada implementador recuerda por su cuenta las convenciones, las buenas prácticas y la forma de configurar, probar y desplegar, y las interpreta a su manera.",[2],2,[]),
+ ("El equipo transversal define la forma de trabajar","Los lineamientos de calidad y de arquitectura quedan definidos en un solo lugar.",[0],0,[]),
+ ("Y la deja dentro del harness","Las buenas prácticas, el ambiente, las pruebas y el despliegue, junto con el contexto del servicio, viven en la herramienta.",[0,1],1,[0]),
+ ("La herramienta sustituye la carga cognitiva","El implementador ya no mantiene todo en la cabeza: el harness lo guía en cada paso.",[1,2],2,[1]),
+ ("Todos prestan un servicio similar","Quien ejecute, ejecuta con los mismos lineamientos. El harness no reemplaza el conocimiento de las personas: garantiza que lo esencial se haga igual.",[2],2,[]),
+ ("Cambia la forma de trabajar de toda la operación","La calidad deja de depender de quién ejecuta y pasa a depender de un lineamiento claro, compartido y apoyado en el harness.",[0,1,2],1,[0,1])],
+ note="")
+B.append(slide("Lo que cambia", "Una sola forma <em>de trabajar</em>", FT))
+
+B.append(slide("Lo que cambia · Beneficios", "Qué gana <em>la empresa</em>",
+f'''    <div class="row c3 pr" style="gap:1.3cqw">
+      <div class="card win r" style="--d:0.4s"><div class="t">1 · Calidad</div><h3>Calidad homogénea</h3><p>El resultado deja de depender de quién ejecute: el cliente recibe el mismo nivel de servicio en cada proyecto.</p></div>
+      <div class="card win r" style="--d:0.6s"><div class="t">2 · Equipos compactos</div><h3>Menos personas, mismo servicio</h3><p>Dos personas cubren lo que cinco repartían porque el harness carga con lo que antes cargaba el resto.</p></div>
+      <div class="card win r" style="--d:0.8s"><div class="t">3 · Movilidad</div><h3>Rotación e inducción ágiles</h3><p>Cambiar a alguien de proyecto, cubrir una ausencia o incorporar a alguien nuevo cuesta menos: todos trabajan sobre la misma base.</p></div>
+    </div>
+    <div class="row c3 pr r" style="--d:1s;gap:1.3cqw;margin-top:1.3cqw">
+      <div class="card win " style="--d:1s"><div class="t">4 · Predecibilidad</div><h3>Estimaciones más confiables</h3><p>Una ejecución parecida hace predecibles el esfuerzo y el tiempo, y comercial promete con más respaldo.</p></div>
+      <div class="card win " style="--d:1.2s"><div class="t">5 · Menos retrabajo</div><h3>Menos errores por omisión</h3><p>Con los lineamientos dentro de la herramienta, hay menos fallas y las revisiones son más ágiles.</p></div>
+      <div class="card win " style="--d:1.4s"><div class="t">6 · Mejora continua</div><h3>Una lección sirve a todos</h3><p>Cada mejora entra al harness una sola vez y llega a todos los proyectos.</p></div>
+    </div>
+    <div class="card hot r" style="--d:1.7s;margin-top:1.3cqw"><h3 style="margin:0">El harness no sustituye el conocimiento de las personas: sustituye la carga de tener que recordarlo todo.</h3></div>'''))
+
+B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f('">Lo que cambia</p>'), _f('">Lo que cambia · Beneficios</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),

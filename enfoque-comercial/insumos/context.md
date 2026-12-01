@@ -530,3 +530,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Versión 7 actualizada (24 slides): se parte del problema. Nuevas slides 2 y 3: "Punto de partida" (talento inmerso en la operación, sesiones de IA con asistentes variables, contexto repetido, sin continuidad) y "La respuesta" (equipo transversal, con tiempo dedicado y sin liderar proyectos de clientes). El resto del deck no cambia. La versión 8 se descartó y se eliminó.
 
 - v7, slide 6 nueva "Servicios del equipo": qué ofrece el equipo a sus tres clientes (comercial, operaciones y clientes de Tech and Solve). Deck de 25 slides.
+
+- v7 (27 slides): se agrega el beneficio base "Una sola forma de trabajar, dentro del harness" (slides 4 y 5, tras "La respuesta") y se refleja en propósito 1, servicios a operaciones y "Qué gana cada parte". Se eliminan las etiquetas Hipótesis y Por validar y los pies hedged; el deck afirma.
