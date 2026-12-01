@@ -96,7 +96,7 @@ CASES[4] = tour([
  ("Talento tech","Usa la IA como asistente de codificación",["dv","dv","dv"],[("Expertise técnica",2,6),("Claude y MCP",3,6),("Skills y harness",3,6)]),
 ],[
  ("El equipo habilita conocimiento y herramientas","El equipo transversal pone a disposición del talento lo que necesita para usar la IA en su día a día.",[0],0,[]),
- ("Se promueve la expertise técnica","La meta es que cada persona domine la IA como asistente de codificación, no solo que la use.",[0,1],1,[0]),
+ ("Se promueve la expertise técnica","La meta es que cada persona use la IA como asistente de codificación con expertise técnica, no solo que la tenga disponible.",[0,1],1,[0]),
  ("Se capacita al talento","Formación en Claude, MCP, skills, harness y demás herramientas que usa el talento.",[0,1],1,[0]),
  ("El equipo prepara los harness","Con cada rol y tipo de proyecto, el equipo transversal deja listos los harness que su día a día necesita.",[0,1],0,[0]),
  ("El talento trabaja con su harness","Su día a día se optimiza con el uso de la IA, sin partir de cero en cada proyecto.",[0,1],1,[0]),
@@ -290,7 +290,7 @@ B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equil
 B.append(slide("Propósitos", "Para qué existe y <em>qué gana Tech and Solve</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3 style="font-size:1.55cqw">Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: costo competitivo y calidad homogénea.</p><p class="fine" style="margin-top:.5cqw">Sección Reconformación de equipos</p></div>
-      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que domina la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: talento con expertise en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en talento tech</p></div>
+      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que usa la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: talento con expertise en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en talento tech</p></div>
       <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: reconocimiento como experto técnico; de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
     </div>
     <div class="row c3 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
@@ -314,7 +314,7 @@ f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap
 B.append(slide("Caso 1 · Equipos de desarrollo con IA", "Del cliente a la operación, <em>paso a paso</em>", CASES[1]))
 B.append(slide("Caso 2 · IA como solución", "Un cliente pide <em>una solución de IA</em>", CASES[2]))
 B.append(slide("Gobierno · Servicio", "Llevamos la IA a la organización <em>del cliente</em>", CASES[3]))
-B.append(slide("Talento · Uso de la IA", "El talento tech <em>domina la IA</em>", CASES[4]))
+B.append(slide("Talento · Uso de la IA", "El talento tech <em>usa la IA con expertise</em>", CASES[4]))
 B.append(slide("Caso 5 · Hacia afuera", "Un servicio nuevo, <em>antes de que lo pidan</em>", CASES[5]))
 
 B.append(slide("Qué gana cada parte", "Cada interacción <em>beneficia a ambas partes</em>",
@@ -336,7 +336,7 @@ f'''    <table class="tb r" style="--d:.5s">
         <tr><td>Integrantes</td><td>¿Cuántas personas y con qué perfiles forman el equipo?</td><td>{P}</td></tr>
         <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA y preventa técnica, a quién reporta y qué escala?</td><td>{P}</td></tr>
         <tr><td>Roles con IA</td><td>¿Quién define los roles y conocimientos: este equipo u operaciones con su insumo?</td><td>{P}</td></tr>
-        <tr><td>Talento con IA</td><td>¿Quién imparte la capacitación y cómo medimos que el talento domina la IA?</td><td>{P}</td></tr>
+        <tr><td>Talento con IA</td><td>¿Quién imparte la capacitación y cómo medimos que el talento usa bien la IA?</td><td>{P}</td></tr>
         <tr><td>Catálogo</td><td>¿Qué harness, skills, soluciones agénticas y arquitecturas ya tenemos y dónde se documentan?</td><td>{P}</td></tr>
         <tr><td>Medición</td><td>¿Cómo se miden las ganancias de cada parte?</td><td>{P}</td></tr>
         <tr><td>Datos del cliente</td><td>¿Qué se puede capturar y reutilizar de cada cliente según su contrato?</td><td>{P}</td></tr>

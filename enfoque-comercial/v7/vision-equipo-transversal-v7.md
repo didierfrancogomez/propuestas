@@ -348,3 +348,7 @@ La slide de propósitos pasa a llamarse "Para qué existe y qué gana Tecansol".
 ## Nombre de la empresa y revisión gramatical
 
 La empresa es **Tech and Solve** (nunca "Tecansol", que viene del dictado). Se corrige en toda la presentación, incluida la slide 5. Revisión gramatical de las 28 slides: "expertiz" pasa a "expertise" (la expertise técnica); "poner al día a quien llega" (sin "lo" ambiguo); "las iniciativas no llegan a la operación" (concordancia); "una vez que la acepta"; "involucradas" en lugar de "implicadas"; "se pierde dinero" en lugar de "se pierde plata"; "Talento senior de la compañía" en lugar de "de Tech", que era ambiguo; los textos de beneficio tras los dos puntos van en minúscula; y se quita el pie "Las ganancias se describen en términos cualitativos". El título de la slide 28 pasa a "Cada interacción beneficia a ambas partes".
+
+## Coherencia en Talento: usa la IA, no "domina"
+
+El propósito de Talento y su sección hablan de talento que **usa** la IA con expertise como asistente de codificación, no de talento que "domina" la IA. Se ajustan el título del propósito 2 (slide 5: "Talento que usa la IA"), el título de la slide 18 ("El talento tech usa la IA con expertise") y el paso 2 del recorrido.
