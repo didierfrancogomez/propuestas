@@ -230,3 +230,9 @@ Se reutilizó la slide de costos del deck de IA (`presentacion-ia-tech-v6.html`)
 En el deck ya no se usa el término RAG. Se habla de conocimiento del cliente centralizado en las herramientas de conocimiento de Tech and Solve, que el equipo transversal consulta en cada propuesta. En este documento, las menciones anteriores a RAG se leen con ese sentido. Cuál es la herramienta concreta queda por definir (pregunta "Catálogo" en las definiciones pendientes).
 
 **Ajuste de diseño (Didier):** en los recorridos, el contenido se alinea desde arriba para no subir sobre el título, y la slide 7 (Viva) agrupa los chips para que el pie no choque con la ayuda de navegación. Se verificó cada paso de cada recorrido contra el título, el pie y la ayuda.
+
+## 31. Economía de escala (slide 9) [Didier + Claude]
+
+Slide interactiva con un deslizador de 1 a 20 equipos de servicio con el modelo compacto. Muestra personas (de 5 a 2 por equipo), ahorro mensual, ahorro anual y las barras de costo hoy frente a compacto. La base es el ahorro por equipo del ejemplo de Viva ($17.902.072 al mes, 32,4 %).
+
+**Límite importante:** el cálculo es lineal (el mismo ahorro por equipo). La economía de escala real vendría de reutilizar los harness entre equipos, pero no hay cifras de cuánto cuesta crear y mantener cada harness, y por eso la slide lo declara como no incluido y por validar. Con ese dato se podría mostrar el ahorro neto y el punto de equilibrio.

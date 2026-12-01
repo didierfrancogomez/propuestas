@@ -185,6 +185,20 @@ TOUR_CSS = r'''
 .tr-d button.done{border-color:var(--c);color:var(--c)}
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
 '''
+ES_JS = r'''<script>
+(function(){var r=document.getElementById('esl');if(!r)return;var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
+function cop(n){return '$'+Math.round(n).toLocaleString('es-CO')}
+function upd(){var n=+r.value,m=(T5-T2)*n;
+ document.getElementById('esn').textContent=n;
+ document.getElementById('esp').textContent=(5*n)+' \u2192 '+(2*n);
+ document.getElementById('esm').textContent=cop(m);
+ document.getElementById('esmp').textContent=((T5-T2)/T5*100).toFixed(1).replace('.',',')+' % menos por equipo';
+ document.getElementById('esa').textContent=cop(m*12);
+ document.getElementById('est5').textContent=cop(T5*n);document.getElementById('est2').textContent=cop(T2*n);
+ document.getElementById('esb2').style.width=(T2/T5*100)+'%'}
+r.addEventListener('input',upd);upd()})();
+</script>
+'''
 HX_JS = r'''<script>
 (function(){var bs=[].slice.call(document.querySelectorAll('.hb'));if(!bs.length)return;
 function pick(b){bs.forEach(function(x){x.classList.toggle('on',x===b)});
@@ -506,9 +520,23 @@ _dj = _f(">Qué hace el equipo<").replace(">Qué hace el equipo<",">Reconformaci
 _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Ahorro mensual</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
+_es = slide("Ejemplo · Economía de escala", "Si lo replicamos, <em>el ahorro escala</em>",
+f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%">
+      <div class="r" style="--d:.4s;max-width:46cqw"><div class="sl-l">Equipos de servicio con el modelo compacto: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
+      <div class="row c3 r" style="--d:.8s;margin-top:1.4cqw">
+        <div class="card"><div class="t">Personas</div><div class="big" style="font-size:3.2cqw" id="esp">-</div><p class="fine" style="margin-top:.3cqw">de 5 por equipo a 2 por equipo</p></div>
+        <div class="card win"><div class="t">Ahorro mensual</div><div class="big" style="font-size:3.2cqw;color:var(--c)" id="esm">-</div><p class="fine" style="margin-top:.3cqw" id="esmp">-</p></div>
+        <div class="card hot"><div class="t">Ahorro anual</div><div class="big" style="font-size:3.2cqw;color:var(--amb)" id="esa">-</div><p class="fine" style="margin-top:.3cqw">12 meses, con los mismos equipos</p></div>
+      </div>
+      <div class="r" style="--d:1.2s;margin-top:1.6cqw">
+        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.6cqw"><span style="font-size:1.15cqw">Costo mensual hoy</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.6cqw"><div id="esb5" style="height:100%;border-radius:99cqw;background:var(--mut);width:100%"></div></div><b id="est5" style="text-align:right;font-size:1.3cqw">-</b></div>
+        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw"><span style="font-size:1.15cqw">Costo mensual compacto</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.6cqw"><div id="esb2" style="height:100%;border-radius:99cqw;background:var(--c);width:100%"></div></div><b id="est2" style="text-align:right;font-size:1.3cqw;color:var(--c)">-</b></div>
+      </div>
+      <p class="fine r" style="--d:1.6s;margin-top:1.2cqw">Ejercicio con las tarifas del ejemplo de Viva: supone el mismo ahorro en cada equipo. No incluye el costo de crear y mantener los harness, que se reutilizan entre equipos. {H} {P}</p>
+    </div>''')
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
-     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _dj, _f(">Qué falta definir · Reconformación<"),
+     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _es, _dj, _f(">Qué falta definir · Reconformación<"),
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"), _f(">Qué falta definir · Servicio<"),
      _f("<!-- Sección: Gobierno y adopción de IA -->"), _g3, _g4,
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
@@ -520,7 +548,7 @@ a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")
 out = out[:a] + out[b:]
 out = out.replace("</style>", TOUR_CSS + "</style>", 1)
 out = out.replace('<div class="hint">', DEFS + '<div class="hint">', 1)
-out = out.replace("</body>", TOUR_JS + HX_JS + "</body>", 1)
+out = out.replace("</body>", TOUR_JS + HX_JS + ES_JS + "</body>", 1)
 out = out.replace("button,input,.card'", "button,input,.card,.tour'")
 out = out.replace("<title>Tech and Solve - Enfoque comercial v6</title>", "<title>Tech and Solve - Modelo operativo v6</title>")
 out = out.replace('"presentacion-ia-tech-v6.html"', '"modelo-operativo-v6.html"')
