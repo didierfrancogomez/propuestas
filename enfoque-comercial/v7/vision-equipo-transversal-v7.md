@@ -320,3 +320,7 @@ La v7 añade dos slides al inicio, sin tocar lo que hace el equipo:
 - **La respuesta · "Un equipo con tiempo dedicado"**. Tres rasgos: transversal entre comercial y operaciones; con tiempo dedicado y fuera de la operación; y con el norte claro, sin liderar proyectos puntuales de clientes (así se conservan la estructura del equipo y la objetividad). Lo que cambia frente a hoy: las mismas personas con el mismo contexto, con continuidad.
 
 Queda abierta la tensión señalada en "Cómo arrancamos": la opción de usar talento senior disponible choca con que ese talento está en la operación.
+
+## Servicios del equipo, por cliente (slide 6)
+
+Nueva slide después de "Propósitos" que ordena lo que el equipo ofrece según a quién se lo da. Tres clientes: el área comercial (preventa técnica, servicios proactivos, conocimiento del cliente reutilizado, costo competitivo con equipos compactos), el área de operaciones (reconformación de equipos, paquete por proyecto con diseño de solución, harness e inducción, claridad de alcance, talento con IA, revisión de adopción) y los clientes de Tech and Solve (arquitectura agéntica, gestión y gobierno de IA, propuestas ajustadas junto con comercial). Todo sale de lo ya descrito en el deck; el deck queda en 25 slides.

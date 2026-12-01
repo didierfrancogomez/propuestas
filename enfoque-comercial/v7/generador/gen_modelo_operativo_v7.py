@@ -636,7 +636,23 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
     <div class="card hot r" style="--d:1.4s;margin-top:1.3cqw"><div class="t">Lo que cambia frente a hoy</div><h3>Las mismas personas, con el mismo contexto</h3><p>Sin reconstruir el contexto en cada sesión: las iniciativas avanzan con continuidad y llegan a la operación.</p></div>
     <p class="fine r" style="--d:1.8s">Lo que hace el equipo se detalla en las secciones siguientes. {H}</p>'''))
 
-B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f(">La primera interacción<"), _f(">Propósitos<"),
+
+# ---------- Servicios del equipo, por cliente ----------
+B.append(slide("Servicios del equipo", "Qué ofrece el equipo <em>a cada cliente</em>",
+f'''    <div class="row c3 pr" style="gap:1.3cqw">
+      <div class="card win r" style="--d:0.4s"><div class="t">Cliente interno</div><h3>Área comercial</h3>
+        <ul><li><b>Preventa técnica:</b> propuestas a la medida de cada cliente</li><li><b>Servicios proactivos:</b> identificados desde lo que ya sabemos del cliente</li><li><b>Conocimiento del cliente:</b> reutilizado en cada propuesta</li><li><b>Costo competitivo:</b> alcance, tiempo y costo con equipos compactos</li></ul>
+        <p class="fine" style="margin-top:.6cqw">Primera interacción y Conocimiento del cliente</p></div>
+      <div class="card win r" style="--d:0.7s"><div class="t">Cliente interno</div><h3>Área de operaciones</h3>
+        <ul><li><b>Reconformación de equipos:</b> perfiles y tamaño de cada servicio</li><li><b>Paquete por proyecto:</b> diseño de solución, harness e inducción</li><li><b>Claridad de alcance:</b> qué se vendió y qué no</li><li><b>Talento con IA:</b> capacitación y harness a medida</li><li><b>Adopción:</b> revisión de gaps de conocimiento</li></ul>
+        <p class="fine" style="margin-top:.6cqw">Reconformación de equipos y Talento</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">Cliente externo</div><h3>Clientes de Tech and Solve</h3>
+        <ul><li><b>Arquitectura agéntica:</b> expertos certificados en sus decisiones</li><li><b>Gestión y gobierno de IA:</b> modelo, operación y adopción en su organización</li><li><b>Propuestas ajustadas:</b> a su realidad y a su modelo operativo, junto con comercial</li></ul>
+        <p class="fine" style="margin-top:.6cqw">Arquitectura agéntica, Conocimiento y Gobierno</p></div>
+    </div>
+    <p class="fine r" style="--d:1.6s">Cada servicio se desarrolla en la sección que indica. {H}</p>'''))
+
+B = [_f("<!-- 1. Portada -->"), _f('">Punto de partida</p>'), _f('">La respuesta</p>'), _f(">La primera interacción<"), _f(">Propósitos<"), _f('">Servicios del equipo</p>'),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
