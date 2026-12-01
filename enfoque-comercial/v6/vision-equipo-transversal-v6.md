@@ -276,3 +276,9 @@ Se separó el análisis financiero en dos slides, que ahora son las 9 y 10 (el d
 - **10. Caso real · Viva ("Con el precio real, el costo decide"):** el cliente paga un precio fijo de US$10.000 al mes por equipo ($31,7 M a TRM $3.170). A ese precio ni el equipo completo ni el compacto cubren su costo.
 
 Las dos cuentas usan el mismo costo, pero cambian la premisa de ingresos: en el modelo, los ingresos son los de hoy; en el caso real, lo que Viva acepta pagar. Conviene presentarlas en ese orden y decir que la distancia entre ambas es la presión de precio.
+
+## 38. Slide 10: veredicto sobre el caso real [Didier]
+
+La slide 10 se reorganizó como un veredicto: "A este precio, ningún equipo es viable". Arriba, un aviso rojo: Viva acepta US$10.000 al mes ($31,7 M) por equipo y eso no cubre el costo ni del equipo completo ni del compacto. En el centro, la evidencia por equipo y por mes: precio, costo ($55,2 M y $37,3 M), utilidad bruta (-$23,5 M y -$5,6 M), margen bruto (-74,0 % y -17,6 %), cuánto del costo cubre el precio (57,5 % y 85,1 %) y el precio necesario para un margen de 30 % ($78,8 M, US$24.863, y $53,2 M, US$16.795), con el veredicto "No viable" en las dos columnas. Abajo, la conclusión: con este cliente solo encaja un modelo de staffing, no nuestros servicios de equipo. Se quitaron los deslizadores porque el precio es un dato fijo.
+
+**Por validar:** que staffing sea viable a ese precio. La slide no calcula el margen de staffing (faltan las tarifas por persona); es una conclusión de Didier, marcada como hipótesis.

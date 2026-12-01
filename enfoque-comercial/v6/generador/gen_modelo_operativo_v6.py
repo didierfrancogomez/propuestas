@@ -152,7 +152,7 @@ TOUR_CSS = r'''
 .pf b{display:block;font-size:1.05cqw;color:var(--c);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3cqw}
 .pf span{display:block;font-size:1.05cqw;line-height:1.35;margin-bottom:.25cqw}
 .tr-c.hl2{border-color:var(--c);color:var(--c);background:rgba(34,208,255,.1)}
-.es th,.es td{padding:.38cqw .9cqw!important;white-space:nowrap;font-size:1.25cqw!important}.es th{font-size:1cqw!important}
+.es th,.es td{padding:.3cqw .9cqw!important;white-space:nowrap;font-size:1.25cqw!important}.es th{font-size:1cqw!important}
 .esc .card{padding:.6cqw 1.3cqw}.esc .card .big{line-height:1.1}
 .grow:has(.esc){justify-content:flex-start}
 .pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
@@ -560,31 +560,29 @@ f'''    <div class="eas" data-t5="%%T5%%" data-t2="%%T2%%">
       <p class="fine r" style="--d:1.6s;margin-top:1cqw">Mensual, sumando todos los equipos. Premisas: ingresos constantes (mismo precio al cliente que hoy), margen bruto sobre ingresos y costo del servicio igual a la tarifa por rol. No incluye el costo de los harness. {H} {P}</p>
     </div>''')
 
-_es = slide("Caso real · Viva", "Con el precio real, <em>el costo decide</em>",
-f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%" data-trm="3170" data-usd="10000">
-      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:2cqw;align-items:center">
-        <div class="card hot" style="padding:.9cqw 1.5cqw"><div class="t" style="margin-bottom:.1cqw">Lo que el cliente está dispuesto a pagar</div><div style="display:flex;align-items:baseline;gap:.8cqw"><span class="big" style="font-size:3.4cqw;color:var(--amb);line-height:1.1" id="espr">-</span><span style="font-size:1.1cqw;color:var(--mut)">por equipo, al mes</span></div><div style="font-size:1.15cqw;color:var(--mut);margin-top:.1cqw">US$10.000 al mes × TRM $3.170 · valor fijo</div></div>
-        <div>
-          <div class="sl-l" style="margin-bottom:.4cqw">Margen bruto objetivo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30">
-          <div class="sl-l" style="margin:.9cqw 0 .4cqw">Equipos de servicio: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5">
-        </div>
-      </div>
-      <table class="tb es" style="margin-top:.9cqw">
-        <thead><tr><th>Por equipo, al mes</th><th style="text-align:right">Equipo completo · 5 personas</th><th style="text-align:right;color:var(--c)">Equipo compacto · 2 personas</th></tr></thead>
-        <tbody>
-          <tr><td>Precio al cliente</td><td style="text-align:right;color:var(--amb)" id="t1a">-</td><td style="text-align:right;color:var(--amb);background:rgba(34,208,255,.1)" id="t1b">-</td></tr>
-          <tr><td>Costo del servicio</td><td style="text-align:right" id="t2a">-</td><td style="text-align:right;background:rgba(34,208,255,.1)" id="t2b">-</td></tr>
-          <tr><td>Utilidad bruta</td><td style="text-align:right;font-weight:800" id="t3a">-</td><td style="text-align:right;font-weight:800;background:rgba(34,208,255,.1)" id="t3b">-</td></tr>
-          <tr><td>Margen bruto</td><td style="text-align:right" id="t4a">-</td><td style="text-align:right;background:rgba(34,208,255,.1)" id="t4b">-</td></tr>
-          <tr><td>Precio mínimo (margen objetivo)</td><td style="text-align:right" id="t5a">-</td><td style="text-align:right;background:rgba(34,208,255,.1)" id="t5b">-</td></tr>
-        </tbody>
-      </table>
-      <div class="row c2" style="margin-top:.9cqw">
-        <div class="card"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos completos</div><div class="big" style="font-size:2.1cqw" id="etotA">-</div></div>
-        <div class="card win"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos compactos</div><div class="big" style="font-size:2.1cqw;color:var(--c)" id="etotB">-</div></div>
-      </div>
-      <p class="fine" style="margin-top:.7cqw">Precio fijo: US$10.000 al mes por equipo, a TRM $3.170 (TRM de hoy por confirmar). Costo = tarifa por rol, sin harness. {O} {H} {P}</p>
-    </div>''')
+_P, _TRM = 31700000, 3170
+_c = lambda n: ("-" if n < 0 else "") + "$" + f"{abs(round(n)):,}".replace(",", ".")
+_u = lambda n: "US$" + f"{round(n/_TRM):,}".replace(",", ".")
+_pc = lambda x: f"{x:.1f}".replace(".", ",") + " %"
+_ng = lambda txt: f'<span style="color:var(--red);font-weight:800">{txt}</span>'
+_tr = lambda lab, a, b, w="": f'<tr><td{w}>{lab}</td><td style="text-align:right">{a}</td><td style="text-align:right;background:rgba(34,208,255,.08)">{b}</td></tr>'
+_X = '<svg viewBox="0 0 24 24" style="width:2.6cqw;height:2.6cqw;flex:none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/></svg>'
+_es = slide("Caso real · Viva", "A este precio, <em>ningún equipo es viable</em>",
+f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw;border:1px solid var(--red);background:rgba(255,107,107,.12);border-radius:1.2cqw;padding:.8cqw 1.5cqw;color:var(--red)">{_X}<div style="color:#fff"><div style="font-size:1.7cqw;font-weight:800;line-height:1.2">Viva acepta pagar <span style="color:var(--amb)">US$10.000 al mes ({_c(_P)})</span> por equipo</div><div style="font-size:1.2cqw;color:var(--l)">Ese valor no cubre el costo del equipo completo ni el del compacto: se pierde plata con cualquiera de los dos.</div></div></div>
+    <table class="tb es r" style="--d:.7s;margin-top:1.1cqw">
+      <thead><tr><th>Por equipo, al mes</th><th style="text-align:right">Equipo completo · 5 personas</th><th style="text-align:right;color:var(--c)">Equipo compacto · 2 personas</th></tr></thead>
+      <tbody>
+        {_tr("Precio que paga el cliente", f'<span style="color:var(--amb)">{_c(_P)}</span>', f'<span style="color:var(--amb)">{_c(_P)}</span>')}
+        {_tr("Costo del servicio", _c(_R5), _c(_R2))}
+        {_tr("Utilidad bruta", _ng(_c(_P-_R5)), _ng(_c(_P-_R2)), ' style="font-weight:800"')}
+        {_tr("Margen bruto", _ng(_pc((_P-_R5)/_P*100)), _ng(_pc((_P-_R2)/_P*100)))}
+        {_tr("El precio cubre este porcentaje del costo", _ng(_pc(_P/_R5*100)), _ng(_pc(_P/_R2*100)))}
+        {_tr("Precio necesario para un margen bruto de 30 %", f"{_c(_R5/0.7)} · {_u(_R5/0.7)}", f"{_c(_R2/0.7)} · {_u(_R2/0.7)}")}
+        {_tr("Veredicto", _ng("No viable"), _ng("No viable"), ' style="font-weight:800"')}
+      </tbody>
+    </table>
+    <div class="card hot r" style="--d:1.2s;margin-top:1.1cqw;padding:.8cqw 1.5cqw"><div class="t" style="margin-bottom:.2cqw">Conclusión</div><div style="font-size:1.55cqw;font-weight:800;line-height:1.25">Con este cliente solo encaja un modelo de <span style="color:var(--amb)">staffing</span>, no nuestros servicios de equipo</div><p style="font-size:1.1cqw;margin-top:.3cqw;color:var(--l)">Un servicio de equipo exige costo, harness y gestión, y el precio no alcanza ni para el equipo compacto.</p></div>
+    <p class="fine r" style="--d:1.6s;margin-top:.7cqw">Precio fijo de US$10.000 por equipo al mes, a TRM $3.170 (TRM de hoy por confirmar). Costo = tarifa por rol, sin harness. {O} {H} {P}</p>''')
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
