@@ -93,10 +93,10 @@ CASES[3] = tour([
 
 CASES[4] = tour([
  ("Equipo transversal","Habilita conocimiento y herramientas",["tx","tx"],[("Conocimiento",1,6),("Herramientas",1,6),("Harness a medida",4,6)]),
- ("Talento tech","Usa la IA como asistente de codificación",["dv","dv","dv"],[("Expertiz técnica",2,6),("Claude y MCP",3,6),("Skills y harness",3,6)]),
+ ("Talento tech","Usa la IA como asistente de codificación",["dv","dv","dv"],[("Expertise técnica",2,6),("Claude y MCP",3,6),("Skills y harness",3,6)]),
 ],[
  ("El equipo habilita conocimiento y herramientas","El equipo transversal pone a disposición del talento lo que necesita para usar la IA en su día a día.",[0],0,[]),
- ("Se promueve la expertiz técnica","La meta es que cada persona domine la IA como asistente de codificación, no solo que la use.",[0,1],1,[0]),
+ ("Se promueve la expertise técnica","La meta es que cada persona domine la IA como asistente de codificación, no solo que la use.",[0,1],1,[0]),
  ("Se capacita al talento","Formación en Claude, MCP, skills, harness y demás herramientas que usa el talento.",[0,1],1,[0]),
  ("El equipo prepara los harness","Con cada rol y tipo de proyecto, el equipo transversal deja listos los harness que su día a día necesita.",[0,1],0,[0]),
  ("El talento trabaja con su harness","Su día a día se optimiza con el uso de la IA, sin partir de cero en cada proyecto.",[0,1],1,[0]),
@@ -126,13 +126,13 @@ CASES["ej"] = tour([
  ("Viva necesita el pago programado de la TUA","Una solución de integración que cobra de forma automática la Tarifa de Uso de Aeropuerto de las reservas con pago programado. Viva presiona el precio: pide un valor al nivel de un equipo reducido y, aun así, más descuento.",[0],0,[]),
  ("El equipo transversal hace la propuesta","Como dueño de la preventa técnica, diseña la arquitectura (dos servicios en AWS que identifican y cobran) y la propuesta técnica para el cliente.",[0,1],1,[0]),
  ("De cinco roles a dos personas","En lugar de un equipo con devops AWS, QA, developer, líder técnico y scrum master, propone un software engineer y un QA.",[1,2],2,[1]),
- ("El cliente acepta la propuesta","Una vez la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
+ ("El cliente acepta la propuesta","Una vez que la acepta, el equipo transversal empieza a preparar el harness base.",[0,1],1,[0]),
  ("Se prepara el harness base","Ya trae el contexto completo de la necesidad y la solución, los lineamientos de buenas prácticas, y las herramientas y lenguajes a utilizar.",[1],1,[]),
  ("Arquitectura híbrida, harness en Nx","Con Fargate y serverless, el harness es una solución Nx: un monorepo con todo lo necesario, skills para levantar el servicio en local con LocalStack y buenas prácticas para implementar cada feature.",[1],1,[]),
  ("El equipo de desarrollo recibe el harness","Con todo el contexto de la solución desde el primer día.",[1,2],2,[1]),
  ("Implementa con menos preocupaciones","El software engineer y el QA iteran su solución con el harness. El equipo transversal aclara qué se vendió y qué no, y revisa la adopción del harness para detectar gaps de conocimiento.",[1,2],2,[1]),
  ("El conocimiento queda centralizado","Todo lo aprendido del cliente en esta propuesta se guarda en las herramientas de conocimiento de Tech and Solve: su contexto, configuraciones y procesos de negocio.",[1,2],1,[1]),
- ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el conocimiento centralizado le da opciones al equipo transversal de cómo ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de ellos.",[0,1],1,[0])],
+ ("La próxima propuesta parte de lo que ya sabemos","Si Viva pide otra propuesta, el conocimiento centralizado da al equipo transversal opciones para ofrecer la arquitectura y le recuerda qué configuraciones y procesos de negocio ya conocemos de Viva.",[0,1],1,[0])],
  note="Caso real de Viva.", tags=O+" "+H)
 
 TOUR_CSS = r'''
@@ -287,16 +287,16 @@ INTRO = tour([
  note="")
 B.append(slide("La primera interacción", "Comercial y operaciones, <em>en equilibrio</em>", INTRO))
 
-B.append(slide("Propósitos", "Para qué existe y <em>qué gana Tecansol</em>",
+B.append(slide("Propósitos", "Para qué existe y <em>qué gana Tech and Solve</em>",
 f'''    <div class="row c3 pr" style="gap:1.3cqw">
-      <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3 style="font-size:1.55cqw">Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tecansol: Costo competitivo y calidad homogénea.</p><p class="fine" style="margin-top:.5cqw">Sección Reconformación de equipos</p></div>
-      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que domina la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tecansol: Talento con expertiz en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en talento tech</p></div>
-      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tecansol: Reconocimiento como experto técnico; de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
+      <div class="card win r" style="--d:.4s"><div class="t">1 · Operación</div><h3 style="font-size:1.55cqw">Una operación ligera y homogénea</h3><p>Reconforma los equipos con menos personas y un harness que unifica la forma de trabajar.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: costo competitivo y calidad homogénea.</p><p class="fine" style="margin-top:.5cqw">Sección Reconformación de equipos</p></div>
+      <div class="card win " style="--d:.7s"><div class="t">2 · Talento</div><h3 style="font-size:1.55cqw">Talento que domina la IA</h3><p>Capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: talento con expertise en IA y herramientas listas.</p><p class="fine" style="margin-top:.5cqw">Sección Uso de la IA en talento tech</p></div>
+      <div class="card win r" style="--d:1.0s"><div class="t">3 · Posicionamiento</div><h3 style="font-size:1.55cqw">Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: reconocimiento como experto técnico; de proveedor a asesor estratégico.</p><p class="fine" style="margin-top:.5cqw">Sección Arquitectura agéntica como servicio</p></div>
     </div>
     <div class="row c3 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
-      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3 style="font-size:1.55cqw">Gestión y gobierno de IA</h3><p>Apoya al cliente a establecer su gobierno de IA, operarlo y llevarla a su organización.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tecansol: Un servicio más y una relación más estratégica.</p><p class="fine" style="margin-top:.5cqw">Sección Gestión y gobierno de IA</p></div>
-      <div class="card win r" style="--d:1.6s"><div class="t">5 · Conocimiento</div><h3 style="font-size:1.55cqw">Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza en cada propuesta.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tecansol: Propuestas más rápidas y a la medida, y servicios antes de que los pidan.</p><p class="fine" style="margin-top:.5cqw">Sección Conocimiento del cliente</p></div>
-      <div class="card win " style="--d:1.9s"><div class="t">6 · Preventa</div><h3 style="font-size:1.55cqw">Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tecansol: Propuestas más sólidas; comercial promete lo que operaciones entrega.</p><p class="fine" style="margin-top:.5cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
+      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3 style="font-size:1.55cqw">Gestión y gobierno de IA</h3><p>Apoya al cliente a establecer su gobierno de IA, operarlo y llevarla a su organización.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: un servicio más y una relación más estratégica.</p><p class="fine" style="margin-top:.5cqw">Sección Gestión y gobierno de IA</p></div>
+      <div class="card win r" style="--d:1.6s"><div class="t">5 · Conocimiento</div><h3 style="font-size:1.55cqw">Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza en cada propuesta.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: propuestas más rápidas y a la medida, y servicios antes de que los pidan.</p><p class="fine" style="margin-top:.5cqw">Sección Conocimiento del cliente</p></div>
+      <div class="card win " style="--d:1.9s"><div class="t">6 · Preventa</div><h3 style="font-size:1.55cqw">Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo.</p><p style="margin-top:.5cqw;color:var(--amb);font-weight:600">Qué gana Tech and Solve: propuestas más sólidas; comercial promete lo que operaciones entrega.</p><p class="fine" style="margin-top:.5cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
     </div>
     <p class="fine r" style="--d:2.4s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
 
@@ -317,7 +317,7 @@ B.append(slide("Gobierno · Servicio", "Llevamos la IA a la organización <em>de
 B.append(slide("Talento · Uso de la IA", "El talento tech <em>domina la IA</em>", CASES[4]))
 B.append(slide("Caso 5 · Hacia afuera", "Un servicio nuevo, <em>antes de que lo pidan</em>", CASES[5]))
 
-B.append(slide("Qué gana cada parte", "Cada interacción <em>deja ganancia a las dos partes</em>",
+B.append(slide("Qué gana cada parte", "Cada interacción <em>beneficia a ambas partes</em>",
 f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Interacción</th><th>Qué gana la otra parte</th><th>Qué gana el equipo transversal</th></tr></thead>
       <tbody>
@@ -326,7 +326,7 @@ f'''    <table class="tb r" style="--d:.5s">
         <tr class="us"><td>Para la compañía</td><td colspan="2">Un costo competitivo con equipos compactos, conocimiento propio sobre soluciones agénticas y margen reinvertido en nuevos servicios.</td></tr>
       </tbody>
     </table>
-    <p class="fine r" style="--d:1.2s">Las ganancias se describen en términos cualitativos. {H}</p>'''))
+    <p class="fine r" style="--d:1.2s"> {H}</p>'''))
 
 B.append(slide("Qué falta definir", "Para empezar a operarlo, <em>quedan estas definiciones</em>",
 f'''    <table class="tb r" style="--d:.5s">
@@ -377,12 +377,12 @@ B.append(slide("Cómo arrancamos", "Ofrecer el servicio <em>con menos personas</
 f'''    <div class="cg">
       <div class="card r" style="--d:.5s"><div class="t">1 · Se define el servicio</div><h3>Un servicio con menos personas</h3><p>El equipo transversal define el perfil y los conocimientos que exige.</p></div>
       <div class="ar r" style="--d:.9s">%%ARROW%%</div>
-      <div class="card hot r" style="--d:1.1s"><div class="t">2 · Se elige cómo conformarlo</div><h3>Talento senior de Tech o talento nuevo</h3><p>Según disponibilidad, perfil requerido, tiempo y costo.</p></div>
+      <div class="card hot r" style="--d:1.1s"><div class="t">2 · Se elige cómo conformarlo</div><h3>Talento senior de la compañía o talento nuevo</h3><p>Según disponibilidad, perfil requerido, tiempo y costo.</p></div>
       <div class="ar r" style="--d:1.5s">%%ARROW%%</div>
       <div class="card win r" style="--d:1.7s"><div class="t">3 · Arranca con harness</div><h3>El equipo recibe su harness</h3><p>Con el contexto, las buenas prácticas y una breve inducción.</p></div>
     </div>
     <div class="row c2 r" style="--d:2.2s;margin-top:1.4cqw">
-      <div class="card win"><div class="t">Opción A · Talento senior disponible en Tech</div>
+      <div class="card win"><div class="t">Opción A · Talento senior disponible en la compañía</div>
         <ul class="sm"><li>Ya conoce la compañía y sus prácticas</li><li>Arranca más rápido</li><li>Depende de que haya personas libres, y puede dejar un vacío en otros proyectos</li></ul></div>
       <div class="card"><div class="t">Opción B · Contratar talento nuevo</div>
         <ul class="sm"><li>Perfil a la medida del servicio</li><li>Amplía la capacidad de la compañía</li><li>Requiere tiempo de contratación, inducción y costo adicional</li></ul></div>
@@ -470,7 +470,7 @@ CASES["ex"] = tour([
  ("Entregamos notas de arquitectura","El cliente decide con respaldo sobre la arquitectura agéntica y sobre cómo medir y controlar a los agentes.",[0,1],1,[0]),
  ("Aprendemos mucho de SURA","Su negocio, sus lineamientos y sus restricciones técnicas quedan centralizados en las herramientas de conocimiento de Tech and Solve.",[1,3],3,[2]),
  ("El cliente pide apoyar la ejecución","De la consultoría pasa a pedirnos apoyo en la implementación de las soluciones.",[0,2],2,[1]),
- ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones que se ven implicadas.",[1,2],1,[1]),
+ ("Y la arquitectura transversal","Aportamos la arquitectura transversal entre todas las soluciones involucradas.",[1,2],1,[1]),
  ("Del consejo a un servicio mayor","El servicio de arquitectura abrió la puerta a la ejecución, con el conocimiento del cliente ya preparado.",[0,1,2,3],1,[0,1])],
  note="Caso real de SURA; los pasos 2 y 3 se resumen de las notas de arquitectura.", tags=O+" "+H)
 B.append(slide("Ejemplo · SURA", "De la consultoría <em>a la ejecución</em>", CASES["ex"]))
@@ -528,8 +528,8 @@ B.append('''<!-- Sección: Uso de la IA en talento tech -->
     <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Talento</p>
     <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Uso de la IA <span class="hl">en el talento tech</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que el talento tech use la IA con expertiz técnica en su día a día</p>
-    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Promover la expertiz técnica en la IA como asistente de codificación</li><li><span class="hl">2</span>&nbsp; Capacitar al talento en Claude, MCP, skills y harness</li><li><span class="hl">3</span>&nbsp; Preparar los harness que optimizan su día a día</li></ul>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que el talento tech use la IA con expertise técnica en su día a día</p>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Promover la expertise técnica en la IA como asistente de codificación</li><li><span class="hl">2</span>&nbsp; Capacitar al talento en Claude, MCP, skills y harness</li><li><span class="hl">3</span>&nbsp; Preparar los harness que optimizan su día a día</li></ul>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
 </section>
@@ -595,7 +595,7 @@ _ng = lambda txt: f'<span style="color:var(--red);font-weight:800">{txt}</span>'
 _tr = lambda lab, a, b, w="": f'<tr><td{w}>{lab}</td><td style="text-align:right">{a}</td><td style="text-align:right;background:rgba(34,208,255,.08)">{b}</td></tr>'
 _X = '<svg viewBox="0 0 24 24" style="width:2.6cqw;height:2.6cqw;flex:none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 8l8 8M16 8l-8 8"/></svg>'
 _es = slide("Caso real · Viva", "A este precio, <em>ningún equipo es viable</em>",
-f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw;border:1px solid var(--red);background:rgba(255,107,107,.12);border-radius:1.2cqw;padding:.8cqw 1.5cqw;color:var(--red)">{_X}<div style="color:#fff"><div style="font-size:1.7cqw;font-weight:800;line-height:1.2">Viva acepta pagar <span style="color:var(--amb)">US$10.000 al mes ({_c(_P)})</span> por equipo</div><div style="font-size:1.2cqw;color:var(--l)">Ese valor no cubre el costo del equipo completo ni el del compacto: se pierde plata con cualquiera de los dos.</div></div></div>
+f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw;border:1px solid var(--red);background:rgba(255,107,107,.12);border-radius:1.2cqw;padding:.8cqw 1.5cqw;color:var(--red)">{_X}<div style="color:#fff"><div style="font-size:1.7cqw;font-weight:800;line-height:1.2">Viva acepta pagar <span style="color:var(--amb)">US$10.000 al mes ({_c(_P)})</span> por equipo</div><div style="font-size:1.2cqw;color:var(--l)">Ese valor no cubre el costo del equipo completo ni el del compacto: se pierde dinero con cualquiera de los dos.</div></div></div>
     <table class="tb es r" style="--d:.7s;margin-top:1.1cqw">
       <thead><tr><th>Por equipo, al mes</th><th style="text-align:right">Equipo completo · 5 personas</th><th style="text-align:right;color:var(--c)">Equipo compacto · 2 personas</th></tr></thead>
       <tbody>
@@ -621,9 +621,9 @@ PROB = tour([
  ("Todos estamos en la operación","El talento técnico especializado implementa soluciones para clientes. Es lo que nos mantiene ocupados.",[0],0,[]),
  ("Queremos estar a la vanguardia con la IA","Modernizarnos, tener buenos servicios y, por ejemplo, un modelo de gobierno interno. Pero la operación no deja tiempo.",[0,1],1,[0]),
  ("Se convocan sesiones para sacar las iniciativas","Se intenta avanzar con quien pueda conectarse en ese momento.",[1],1,[]),
- ("Cada vez se conectan personas distintas","Las sesiones se interrumpen por la operación y el grupo cambia de una a otra: son poco recurrentes.",[0,1],1,[0]),
- ("Se gasta el tiempo en dar contexto","Hay que ponerlo al día a quien llega y a quien salió, y cada persona trae su propio mapa mental de cómo afrontar la necesidad.",[1],1,[]),
- ("No avanzamos, y no llega a la operación","Se pierde objetividad y continuidad, y las iniciativas se quedan rezagadas porque no hay talento disponible para llevarlas adelante.",[0,1],1,[0])],
+ ("Cada vez se conectan personas distintas","Las sesiones se interrumpen por la operación y el grupo cambia de una sesión a otra, con poca recurrencia.",[0,1],1,[0]),
+ ("Se gasta el tiempo en dar contexto","Hay que poner al día a quien llega y a quien salió, y cada persona trae su propio mapa mental de cómo afrontar la necesidad.",[1],1,[]),
+ ("No avanzamos y las iniciativas no llegan a la operación","Se pierde objetividad y continuidad, y las iniciativas se quedan rezagadas porque no hay talento disponible para llevarlas adelante.",[0,1],1,[0])],
  note="Situación que vive hoy el equipo.", tags=O)
 B.append(slide("Punto de partida", "Hoy todos estamos <em>en la operación</em>", PROB))
 
@@ -663,8 +663,8 @@ FT = tour([
  ("El equipo transversal define la forma de trabajar","Los lineamientos de calidad y de arquitectura quedan definidos en un solo lugar.",[0],0,[]),
  ("Y la deja dentro del harness","Las buenas prácticas, el ambiente, las pruebas y el despliegue, junto con el contexto del servicio, viven en la herramienta.",[0,1],1,[0]),
  ("La herramienta sustituye la carga cognitiva","El implementador ya no mantiene todo en la cabeza: el harness lo guía en cada paso.",[1,2],2,[1]),
- ("Todos prestan un servicio similar","Quien ejecute, ejecuta con los mismos lineamientos. El harness no reemplaza el conocimiento de las personas: garantiza que lo esencial se haga igual.",[2],2,[]),
- ("Cambia la forma de trabajar de toda la operación","La calidad deja de depender de quién ejecuta y pasa a depender de un lineamiento claro, compartido y apoyado en el harness.",[0,1,2],1,[0,1])],
+ ("Todos prestan un servicio similar","Quien ejecute el servicio lo hace con los mismos lineamientos. El harness no reemplaza el conocimiento de las personas: garantiza que lo esencial se haga igual.",[2],2,[]),
+ ("Cambia la forma de trabajar de toda la operación","La calidad deja de depender de quién ejecuta y pasa a depender de lineamientos claros y compartidos, apoyados en el harness.",[0,1,2],1,[0,1])],
  note="")
 B.append(slide("Lo que cambia", "Una sola forma <em>de trabajar</em>", FT))
 

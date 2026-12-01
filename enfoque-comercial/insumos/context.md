@@ -538,3 +538,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - v7: reordenado el hilo conductor (inicio: problema, equipo, primera interacción, propósitos, servicios, harness y beneficios) y las secciones (Reconformación, Talento, Arquitectura, Gobierno, Conocimiento); propósitos renumerados; subtítulo de portada ajustado. 28 slides.
 
 - v7, slide 5 enriquecida: "Para qué existe y qué gana Tecansol", con una línea de beneficio por propósito. Pendiente opcional: cierre antes/después.
+
+- Regla de redacción: la empresa es Tech and Solve (no "Tecansol"). Revisión gramatical de todo el deck v7 aplicada (expertise, concordancias, términos coloquiales). Slide 5 con "Qué gana Tech and Solve" por propósito.
