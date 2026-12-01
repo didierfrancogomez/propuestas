@@ -504,3 +504,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Slide 9 del modelo operativo (24 slides): economía de escala con deslizador de equipos. Cálculo lineal; falta el costo de crear y mantener los harness para mostrar el ahorro neto. Ver sección 31 de `v6/vision-equipo-transversal-v6.md`.
 
 - Slide 9: economía de escala con margen de ganancia (deslizadores de equipos y margen). Sección 32 de `v6/vision-equipo-transversal-v6.md`.
+
+- Slides 8 y 9: léxico financiero (ingresos, costo del servicio, utilidad bruta, margen bruto sobre ingresos). Sección 33 de `v6/vision-equipo-transversal-v6.md`. El deck de IA conserva el recargo sobre el costo.

@@ -240,3 +240,7 @@ Slide interactiva con un deslizador de 1 a 20 equipos de servicio con el modelo 
 ## 32. Economía de escala con margen de ganancia [Didier]
 
 La slide 9 pasó a "Si lo replicamos, la ganancia escala", con dos deslizadores: equipos (1 a 20) y margen de ganancia sobre el costo (10 a 50 %, por defecto 30 %). Muestra la ganancia mensual hoy, la ganancia mensual con el modelo compacto cobrando lo mismo, la ganancia adicional al año y las barras de precio, costo hoy y costo compacto. Mismas premisas del deck de IA: tarifa igual a costo, margen sobre el costo, mismo precio al cliente que hoy. La ganancia adicional no depende del margen (es igual al ahorro de costo), pero la ganancia total y su proporción sobre el costo sí.
+
+## 33. Léxico financiero y margen sobre ingresos [Didier]
+
+Las slides 8 y 9 hablan como un C level: ingresos, costo del servicio, utilidad bruta y margen bruto. El margen se calcula sobre los ingresos (ingresos = costo / (1 - margen)), no como recargo sobre el costo. Con 30 %, el equipo de hoy genera una utilidad bruta de $23,6 M al mes por equipo y el compacto, cobrando lo mismo, $41,5 M (margen bruto de 52,7 %). La reducción de costo ($17,9 M, 32,4 %) es igual a la utilidad adicional. Pendiente por validar: que las tarifas por rol sean el costo del servicio y que los ingresos de hoy se calculen con ese margen. Esto difiere del ejercicio del deck de IA (recargo sobre el costo), que no se tocó.
