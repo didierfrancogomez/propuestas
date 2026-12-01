@@ -516,3 +516,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Slides 9 y 10 del modelo operativo (25 slides): modelo de economía de escala (cobrando lo mismo) y caso real de Viva (precio fijo de US$10.000). Sección 37 de `v6/vision-equipo-transversal-v6.md`.
 
 - Slide 10 reorganizada como veredicto: a US$10.000 por equipo al mes ningún equipo es viable; solo encaja staffing (conclusión por validar, sin tarifas de staffing). Sección 38 de `v6/vision-equipo-transversal-v6.md`.
+
+- Sección Conocimiento del cliente (slide 17): objetivo reformulado como resultado ("vender con precisión a clientes que ya conocemos") en lugar del mecanismo. Regenerar con `python3 -I v6/generador/gen_modelo_operativo_v6.py <html_con_logos> v6` (ej. un HTML de propuesta de Viva con `cover-logo`).
