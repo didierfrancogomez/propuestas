@@ -522,3 +522,5 @@ Agregado por Claude como propuesta inicial (marcado Hipótesis en el deck): qué
 - Gobierno y adopción de IA separado en dos secciones (deck de 27 slides): "Uso de la IA en talento tech" (interno: capacitar en Claude, MCP, skills, harness y preparar harness) y "Gestión y gobierno de IA como servicio" (modelo de gobierno, operación, IA en toda la organización). Propósitos ahora son 6.
 
 - Se quitó la slide 27 (anexo Dojos y harness); el deck queda en 26 slides.
+
+- Se quitaron las cuatro slides "Qué falta definir"; el deck queda en 22 slides. Las preguntas abiertas quedan registradas en vision-equipo-transversal-v6.md.

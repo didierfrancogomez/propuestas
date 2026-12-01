@@ -303,3 +303,7 @@ Propósitos pasan de 5 a 6: 4 Talento, 5 Gobierno (servicio), 6 Preventa. "Gobie
 ## Se quita el anexo "Dojos y harness"
 
 Se elimina la última slide (Reconformación · Dojos y harness, selector de modelos de harness). El deck queda en 26 slides y termina en "Qué falta definir".
+
+## Se quitan todas las slides "Qué falta definir"
+
+Se eliminan las cuatro tablas de definiciones pendientes (Reconformación, Servicio de arquitectura, Gobierno y la general). El deck queda en 22 slides y termina en "Qué gana cada parte". Las preguntas abiertas siguen vigentes como lista de trabajo interna; sus temas principales: tarifas reales y TRM, costo de harness, perfiles y tamaño por servicio, certificaciones y capacidad, modalidades y precio de los servicios, mandato e integrantes del equipo, medición y datos del cliente según contrato.

@@ -326,7 +326,7 @@ f'''    <table class="tb r" style="--d:.5s">
         <tr class="us"><td>Para la compañía</td><td colspan="2">Un costo competitivo con equipos compactos, conocimiento propio sobre soluciones agénticas y margen reinvertido en nuevos servicios.</td></tr>
       </tbody>
     </table>
-    <p class="fine r" style="--d:1.2s">Las ganancias se describen en términos cualitativos; cómo se miden se define más adelante. {H}</p>'''))
+    <p class="fine r" style="--d:1.2s">Las ganancias se describen en términos cualitativos. {H}</p>'''))
 
 B.append(slide("Qué falta definir", "Para empezar a operarlo, <em>quedan estas definiciones</em>",
 f'''    <table class="tb r" style="--d:.5s">
@@ -613,12 +613,12 @@ f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
-     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es, _f(">Qué falta definir · Reconformación<"),
-     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"), _f(">Qué falta definir · Servicio<"),
+     _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es,
+     _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
      _f("<!-- Sección: Uso de la IA en talento tech -->"), _f(">Talento · Uso de la IA<"),
-     _f("<!-- Sección: Gestión y gobierno de IA como servicio -->"), _f(">Gobierno · Servicio<"), _f(">Qué falta definir · Gobierno<"),
-     _f(">Qué gana cada parte<"), _f(">Qué falta definir<")]
+     _f("<!-- Sección: Gestión y gobierno de IA como servicio -->"), _f(">Gobierno · Servicio<"),
+     _f(">Qué gana cada parte<")]
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')
 out = src[:i] + "".join(B) + src[j:]
