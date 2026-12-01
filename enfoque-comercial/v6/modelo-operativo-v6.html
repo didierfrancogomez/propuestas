@@ -130,8 +130,8 @@ input[type=range]::-moz-range-thumb{width:2.2cqw;height:2.2cqw;border-radius:50%
 .pf b{display:block;font-size:1.05cqw;color:var(--c);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3cqw}
 .pf span{display:block;font-size:1.05cqw;line-height:1.35;margin-bottom:.25cqw}
 .tr-c.hl2{border-color:var(--c);color:var(--c);background:rgba(34,208,255,.1)}
-.es th,.es td{padding:.5cqw .9cqw!important;white-space:nowrap;font-size:1.25cqw!important}.es th{font-size:1cqw!important}
-.esc .card{padding:.8cqw 1.3cqw}.esc .card .big{line-height:1.1}
+.es th,.es td{padding:.38cqw .9cqw!important;white-space:nowrap;font-size:1.25cqw!important}.es th{font-size:1cqw!important}
+.esc .card{padding:.6cqw 1.3cqw}.esc .card .big{line-height:1.1}
 .grow:has(.esc){justify-content:flex-start}
 .pr .card{padding:1.1cqw 1.3cqw}.pr .card h3{font-size:1.5cqw;line-height:1.25;margin-bottom:.3cqw}.pr .card p{font-size:1.1cqw;line-height:1.4}.pr .card .fine{font-size:.95cqw;color:var(--c)}
 .grow:has(.tour){justify-content:flex-start}
@@ -320,12 +320,15 @@ input[type=range]::-moz-range-thumb{width:2.2cqw;height:2.2cqw;border-radius:50%
   <h2 class="r" style="--d:.15s">Precio presionado, <em>margen protegido</em></h2>
   <div class="grow">
     <div class="esc" data-t5="55170072" data-t2="37268000">
-      <div class="row c3" style="gap:1.6cqw;margin-top:.2cqw">
-        <div><div class="sl-l">Precio por equipo, al mes: <b id="espr" style="color:var(--amb)">-</b></div><input type="range" id="esql" min="30" max="80" step="1" value="45"></div>
-        <div><div class="sl-l">Margen bruto objetivo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30"></div>
-        <div><div class="sl-l">Equipos de servicio: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:1.8cqw;align-items:center">
+        <div class="card hot" style="padding:.7cqw 1.4cqw"><div class="t" style="margin-bottom:.1cqw">Lo que el cliente está dispuesto a pagar</div><div style="display:flex;align-items:baseline;gap:.8cqw"><span class="big" style="font-size:3.3cqw;color:var(--amb);line-height:1.1" id="espr">-</span><span style="font-size:1.1cqw;color:var(--mut)">por equipo, al mes</span></div></div>
+        <div><input type="range" id="esql" min="30" max="80" step="1" value="45"><div style="display:flex;justify-content:space-between;font-size:1cqw;color:var(--mut);margin-top:.4cqw"><span>$30 M</span><span id="esm2">-</span><span id="esm5">-</span><span>$80 M</span></div></div>
       </div>
-      <table class="tb es" style="margin-top:1.4cqw">
+      <div class="row c2" style="gap:1.8cqw;margin-top:1.1cqw">
+        <div><div class="sl-l" style="margin-bottom:.4cqw">Margen bruto objetivo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30"></div>
+        <div><div class="sl-l" style="margin-bottom:.4cqw">Equipos de servicio: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
+      </div>
+      <table class="tb es" style="margin-top:.9cqw">
         <thead><tr><th>Por equipo, al mes</th><th style="text-align:right">Equipo completo · 5 personas</th><th style="text-align:right;color:var(--c)">Equipo compacto · 2 personas</th></tr></thead>
         <tbody>
           <tr><td>Precio al cliente</td><td style="text-align:right;color:var(--amb)" id="t1a">-</td><td style="text-align:right;color:var(--amb);background:rgba(34,208,255,.1)" id="t1b">-</td></tr>
@@ -335,11 +338,11 @@ input[type=range]::-moz-range-thumb{width:2.2cqw;height:2.2cqw;border-radius:50%
           <tr><td>Precio mínimo (margen objetivo)</td><td style="text-align:right" id="t5a">-</td><td style="text-align:right;background:rgba(34,208,255,.1)" id="t5b">-</td></tr>
         </tbody>
       </table>
-      <div class="row c2" style="margin-top:1.4cqw">
-        <div class="card"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos completos</div><div class="big" style="font-size:2.4cqw" id="etotA">-</div></div>
-        <div class="card win"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos compactos</div><div class="big" style="font-size:2.4cqw;color:var(--c)" id="etotB">-</div></div>
+      <div class="row c2" style="margin-top:.9cqw">
+        <div class="card"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos completos</div><div class="big" style="font-size:2.1cqw" id="etotA">-</div></div>
+        <div class="card win"><div class="t">Utilidad bruta mensual · <span class="en">5</span> equipos compactos</div><div class="big" style="font-size:2.1cqw;color:var(--c)" id="etotB">-</div></div>
       </div>
-      <p class="fine" style="margin-top:1cqw">Utilidad = precio menos costo del servicio (tarifa por rol, sin harness); margen = utilidad sobre el precio. Precio inicial supuesto: falta el precio real de Viva. <span class="ev o">Observado</span> <span class="ev h">Hipótesis</span> <span class="ev p">Por validar</span></p>
+      <p class="fine" style="margin-top:.7cqw">Precio inicial supuesto: falta el precio real de Viva. Costo = tarifa por rol, sin harness. <span class="ev o">Observado</span> <span class="ev h">Hipótesis</span> <span class="ev p">Por validar</span></p>
     </div>
   </div>
 </section>
@@ -690,7 +693,7 @@ function pc(x){return x.toFixed(1).replace('.',',')+' %'}
 function set(i,t){document.getElementById(i).textContent=t}
 function col(i,v){document.getElementById(i).style.color=v}
 function upd(){var P=+q.value*1e6,n=+r.value,m=+g.value/100,g5=P-T5,g2=P-T2;
- set('espr',cop(P));set('esg',g.value+' %');set('esn',n);
+ set('espr',cop(P));set('esg',g.value+' %');set('esn',n);set('esm2','Costo compacto '+cop(T2));set('esm5','Costo completo '+cop(T5));
  [].forEach.call(document.querySelectorAll('.en'),function(e){e.textContent=n});
  set('t1a',cop(P));set('t1b',cop(P));set('t2a',cop(T5));set('t2b',cop(T2));
  set('t3a',cop(g5));set('t3b',cop(g2));col('t3a',g5<0?'#FF6B6B':'#fff');col('t3b',g2<0?'#FF6B6B':'#22D0FF');
