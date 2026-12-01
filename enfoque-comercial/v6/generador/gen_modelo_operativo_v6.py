@@ -79,28 +79,29 @@ CASES[2] = tour([
  ("La solución pasa a operarse","Operaciones la opera, y lo aprendido queda listo para reutilizarse con otros clientes.",[1,2],2,[1])])
 
 CASES[3] = tour([
- ("Cliente","Desarrolla con IA sin un modelo de gobierno",["cl","cl"],[]),
- ("Comercial + equipo transversal","Diagnostican y proponen el gobierno de IA",["tx","tx","co"],[("Diagnóstico",2,2),("Modelo de gobierno",3,6)]),
- ("Equipos del cliente","Adoptan el modelo con capacitación y práctica",["dv","dv","dv"],[("Capacitación",4,6),("Dojos",4,6),("Buenas prácticas",4,6)]),
+ ("Cliente","Quiere llevar la IA a toda su organización",["cl","cl"],[("Punto de partida",1,2)]),
+ ("Equipo transversal","Expertos que apoyan el gobierno de IA",["tx","tx"],[("Diagnóstico",2,6),("Modelo de gobierno",3,6),("Cómo operarlo",4,6)]),
+ ("Organización del cliente","La IA llega a todas las áreas",["op","op","op"],[("Estrategia y negocio",5,6),("Personas y cultura",5,6),("Tecnología, datos y riesgos",5,6)]),
 ],[
- ("El cliente no sabe cómo gobernar la IA","Desarrolla con IA, pero no tiene un modelo de gobierno sobre lo que se construye.",[0],0,[]),
- ("Se diagnostica cómo la usan hoy","El equipo transversal, con comercial, entiende qué herramientas y prácticas hay en el cliente.",[0,1],1,[0]),
- ("Propuesta de gobierno de IA","Un modelo de gobierno y de adopción, con alcance, tiempo y costo.",[0,1],1,[0]),
- ("Capacitación y dojos","Los equipos del cliente aprenden y practican las buenas prácticas con casos reales.",[1,2],2,[1]),
- ("Se revisa la adopción","El equipo transversal identifica gaps de conocimiento y ajusta el acompañamiento.",[1,2],2,[1]),
- ("El cliente opera con su gobierno","El modelo queda funcionando en el cliente y suma conocimiento para otras propuestas.",[0,2],2,[])])
+ ("El cliente quiere llevar la IA a su organización","Necesita un modelo de gobierno y saber cómo operarlo, no solo herramientas.",[0],0,[]),
+ ("Se diagnostica su punto de partida","Cómo usa hoy la IA, quién decide y qué riesgos asume, desde lo estratégico hasta lo técnico.",[0,1],1,[0]),
+ ("Se establece el modelo de gobierno","Roles, decisiones, lineamientos y criterios sobre cómo se usa y se aprueba la IA en la organización.",[1],1,[]),
+ ("Se define cómo operarlo","Quién lo opera, con qué rituales e indicadores, y cómo evoluciona con el tiempo.",[0,1],1,[0]),
+ ("La IA llega a toda la organización","Se acompaña desde todos los puntos de vista: estrategia y negocio, personas y cultura, tecnología, datos y riesgos.",[1,2],2,[1]),
+ ("El cliente opera y nosotros aprendemos","El gobierno queda funcionando en el cliente y lo aprendido suma a su conocimiento y a las próximas propuestas.",[0,1,2],1,[0,1])],
+ note="Servicio propuesto por el equipo; alcance y modalidades por definir.")
 
 CASES[4] = tour([
- ("Equipo transversal","Dueño de la IA en Tech and Solve",["tx","tx"],[("Lineamientos por rol",1,6),("Modelo de adopción",2,6)]),
- ("Equipos de desarrollo","Equipos pequeños de roles mixtos",["mx","mx","mx"],[("Capacitación",3,6),("Dojos",3,6),("Harness",4,6)]),
- ("Proyectos","Los proyectos de los clientes",["op","op"],[]),
+ ("Equipo transversal","Habilita conocimiento y herramientas",["tx","tx"],[("Conocimiento",1,6),("Herramientas",1,6),("Harness a medida",4,6)]),
+ ("Talento tech","Usa la IA como asistente de codificación",["dv","dv","dv"],[("Expertiz técnica",2,6),("Claude y MCP",3,6),("Skills y harness",3,6)]),
 ],[
- ("Lineamientos de uso de IA por rol","El equipo transversal define cómo se trabaja bien con IA en el día a día de cada rol de servicio, con harness y buenas prácticas.",[0],0,[]),
- ("Modelo de adopción por etapas","Define qué se espera de cada equipo en cada nivel y con qué datos del cliente se puede trabajar.",[0,1],0,[0]),
- ("Capacitación y dojos","Formación y práctica guiada con casos reales para los distintos roles.",[0,1],1,[0]),
- ("Los equipos aplican el harness","Los equipos de desarrollo trabajan con el harness en los proyectos.",[1,2],1,[1]),
- ("Se mide la adopción","El equipo transversal revisa cómo se usa y detecta gaps de conocimiento.",[0,1],0,[0]),
- ("Se ajustan roles y conocimientos","Con lo que aprende, ajusta la definición de los roles y lo que cada uno debe saber para ofrecer servicios con IA.",[0,1],1,[0])])
+ ("El equipo habilita conocimiento y herramientas","El equipo transversal pone a disposición del talento lo que necesita para usar la IA en su día a día.",[0],0,[]),
+ ("Se promueve la expertiz técnica","La meta es que cada persona domine la IA como asistente de codificación, no solo que la use.",[0,1],1,[0]),
+ ("Se capacita al talento","Formación en Claude, MCP, skills, harness y demás herramientas que usa el talento.",[0,1],1,[0]),
+ ("El equipo prepara los harness","Con cada rol y tipo de proyecto, el equipo transversal deja listos los harness que su día a día necesita.",[0,1],0,[0]),
+ ("El talento trabaja con su harness","Su día a día se optimiza con el uso de la IA, sin partir de cero en cada proyecto.",[0,1],1,[0]),
+ ("Se ajusta lo que se enseña y se prepara","El equipo ve qué funciona en el día a día y actualiza la capacitación y los harness.",[0,1],0,[0])],
+ note="Recorrido propuesto por el equipo; las actividades concretas están por definir.")
 
 CASES[5] = tour([
  ("Clientes","Su conocimiento alimenta al equipo",["cl","cl","cl"],[("Conocimiento del cliente",1,7)]),
@@ -292,16 +293,17 @@ f'''    <div class="row c3 pr" style="gap:1.3cqw">
       <div class="card win r" style="--d:0.7s"><div class="t">2 · Posicionamiento</div><h3>Expertos reconocidos en IA</h3><p>Lleva a la compañía a un modelo de madurez en IA, con personas certificadas, para que los clientes nos reconozcan como expertos técnicos.</p><p class="fine" style="margin-top:.6cqw">Sección Arquitectura agéntica como servicio</p></div>
       <div class="card win r" style="--d:1.0s"><div class="t">3 · Conocimiento</div><h3>Conocimiento que se reutiliza</h3><p>Aprende de cada cliente, guarda lo aprendido y lo reutiliza para proponer más rápido e identificar servicios de forma proactiva.</p><p class="fine" style="margin-top:.6cqw">Sección Conocimiento del cliente</p></div>
     </div>
-    <div class="row c2 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
-      <div class="card win " style="--d:1.3s"><div class="t">4 · Gobierno</div><h3>Gobierno de IA y buenas prácticas</h3><p>Define cómo usar la IA con criterio en Tech and Solve y acompaña a los clientes que no saben cómo gobernarla.</p><p class="fine" style="margin-top:.6cqw">Sección Gobierno y adopción de IA</p></div>
-      <div class="card win " style="--d:1.6s"><div class="t">5 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
+    <div class="row c3 pr r" style="--d:1.3s;gap:1.3cqw;margin-top:1.3cqw">
+      <div class="card win " style="--d:1.3s"><div class="t">4 · Talento</div><h3>Talento que domina la IA</h3><p>Habilita conocimiento y herramientas: capacita al talento en Claude, MCP, skills y harness, y le prepara los harness de su día a día.</p><p class="fine" style="margin-top:.6cqw">Sección Uso de la IA en talento tech</p></div>
+      <div class="card win " style="--d:1.6s"><div class="t">5 · Gobierno</div><h3>Gestión y gobierno de IA</h3><p>Apoya a los clientes a establecer su modelo de gobierno, operarlo y llevar la IA a toda su organización.</p><p class="fine" style="margin-top:.6cqw">Sección Gestión y gobierno de IA</p></div>
+      <div class="card win " style="--d:1.9s"><div class="t">6 · Preventa</div><h3>Dueño de la preventa técnica</h3><p>Con comercial, arma propuestas a la medida de cada cliente y de su modelo operativo contratado.</p><p class="fine" style="margin-top:.6cqw">Primera interacción y ejemplos de Viva y SURA</p></div>
     </div>
-    <p class="fine r" style="--d:2.2s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
+    <p class="fine r" style="--d:2.4s">Cada propósito se desarrolla en la sección que indica. {H}</p>'''))
 
 B.append(slide("Qué hace el equipo", "Dojos y harness: <em>lo que el equipo entrega</em>",
 f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap:1.6cqw">
       <div class="card win r" style="--d:.5s"><div class="t">Dojos de uso de la IA</div><h3>Según los propósitos</h3>
-        <ul><li><b>Equipos compactos con IA:</b> trabajar con roles mixtos</li><li><b>Propuestas técnicas:</b> armarlas con IA junto a comercial</li><li><b>Productividad y talento:</b> desarrollar software con IA</li><li><b>Gobierno y buenas prácticas:</b> usarla con criterio</li></ul></div>
+        <ul><li><b>Equipos compactos con IA:</b> trabajar con roles mixtos</li><li><b>Propuestas técnicas:</b> armarlas con IA junto a comercial</li><li><b>Productividad y talento:</b> desarrollar software con IA</li><li><b>Buenas prácticas:</b> usarla con criterio</li></ul></div>
       <div class="card hot r" style="--d:1s"><div class="t">Harness por caso de negocio</div><h3>Elige un caso y mira lo que se entrega</h3>
         <div class="hbs"><button class="hb" data-t="Infraestructura en AWS" data-x="crear la infraestructura en AWS">Infraestructura en AWS</button><button class="hb" data-t="Infraestructura en Azure" data-x="crear la infraestructura en Azure">Infraestructura en Azure</button><button class="hb" data-t="Aplicación web en Next.js" data-x="desarrollar una aplicación web en Next.js">Aplicación web en Next.js</button><button class="hb" data-t="API en NestJS" data-x="desarrollar una aplicación API en NestJS">API en NestJS</button><button class="hb" data-t="Integración cloud native" data-x="desarrollar una integración cloud native">Integración cloud native</button><button class="hb" data-t="Híbrido: Fargate + serverless" data-x="una solución híbrida con Fargate y serverless, en un monorepo Nx que se corre en local con LocalStack">Híbrido: Fargate + serverless</button><span class="hm">y más…</span></div>
         <div class="hp"><div class="hpt" id="hpt"></div><p id="hpx"></p>
@@ -311,8 +313,8 @@ f'''    <div class="hx" style="display:grid;grid-template-columns:1fr 1.45fr;gap
 
 B.append(slide("Caso 1 · Equipos de desarrollo con IA", "Del cliente a la operación, <em>paso a paso</em>", CASES[1]))
 B.append(slide("Caso 2 · IA como solución", "Un cliente pide <em>una solución de IA</em>", CASES[2]))
-B.append(slide("Caso 3 · Gobierno de IA", "Un cliente no sabe <em>cómo gobernar la IA</em>", CASES[3]))
-B.append(slide("Caso 4 · Hacia adentro", "Nuestros equipos <em>adoptan la IA</em>", CASES[4]))
+B.append(slide("Gobierno · Servicio", "Llevamos la IA a la organización <em>del cliente</em>", CASES[3]))
+B.append(slide("Talento · Uso de la IA", "El talento tech <em>domina la IA</em>", CASES[4]))
 B.append(slide("Caso 5 · Hacia afuera", "Un servicio nuevo, <em>antes de que lo pidan</em>", CASES[5]))
 
 B.append(slide("Qué gana cada parte", "Cada interacción <em>deja ganancia a las dos partes</em>",
@@ -330,11 +332,11 @@ B.append(slide("Qué falta definir", "Para empezar a operarlo, <em>quedan estas 
 f'''    <table class="tb r" style="--d:.5s">
       <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
       <tbody>
-        <tr><td>Secciones</td><td>¿Estas cuatro secciones cubren lo que debe hacer el equipo, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
+        <tr><td>Secciones</td><td>¿Estas cinco secciones cubren lo que debe hacer el equipo, y se atienden en paralelo o por etapas?</td><td>{P}</td></tr>
         <tr><td>Integrantes</td><td>¿Cuántas personas y con qué perfiles forman el equipo?</td><td>{P}</td></tr>
         <tr><td>Mandato</td><td>¿Qué decide por sí mismo sobre IA y preventa técnica, a quién reporta y qué escala?</td><td>{P}</td></tr>
         <tr><td>Roles con IA</td><td>¿Quién define los roles y conocimientos: este equipo u operaciones con su insumo?</td><td>{P}</td></tr>
-        <tr><td>Gobierno como servicio</td><td>¿Ofrecemos el gobierno de IA a clientes como servicio propio?</td><td>{P}</td></tr>
+        <tr><td>Talento con IA</td><td>¿Quién imparte la capacitación y cómo medimos que el talento domina la IA?</td><td>{P}</td></tr>
         <tr><td>Catálogo</td><td>¿Qué harness, skills, soluciones agénticas y arquitecturas ya tenemos y dónde se documentan?</td><td>{P}</td></tr>
         <tr><td>Medición</td><td>¿Cómo se miden las ganancias de cada parte?</td><td>{P}</td></tr>
         <tr><td>Datos del cliente</td><td>¿Qué se puede capturar y reutilizar de cada cliente según su contrato?</td><td>{P}</td></tr>
@@ -519,24 +521,50 @@ B.append(slide("Conocimiento · Propuesta", "Cada propuesta <em>deja al cliente 
 
 B.append(slide("Conocimiento · Servicio", "Cada servicio <em>deja al cliente conocido</em>", CASES["ak"]))
 
-B.append('''<!-- Sección: Gobierno y adopción de IA -->
+B.append('''<!-- Sección: Uso de la IA en talento tech -->
 <section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
   <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
   <div class="grow" style="justify-content:center">
-    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Gobierno</p>
-    <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Gobierno y adopción <span class="hl">de la IA</span></h1>
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Talento</p>
+    <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Uso de la IA <span class="hl">en el talento tech</span></h1>
     <div class="bar2 r" style="--d:1s"></div>
-    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que la IA se use con criterio</p>
-    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; En los clientes que no saben cómo gobernarla</li><li><span class="hl">2</span>&nbsp; En nuestros equipos, con lineamientos por rol, capacitación y dojos</li></ul>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: que el talento tech use la IA con expertiz técnica en su día a día</p>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Promover la expertiz técnica en la IA como asistente de codificación</li><li><span class="hl">2</span>&nbsp; Capacitar al talento en Claude, MCP, skills y harness</li><li><span class="hl">3</span>&nbsp; Preparar los harness que optimizan su día a día</li></ul>
   </div>
   <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
 </section>
 
 ''')
 
+B.append('''<!-- Sección: Gestión y gobierno de IA como servicio -->
+<section class="s cover" style="padding:5cqw 6cqw 5.5cqw">
+  <img class="clg r" style="--d:.1s" src="%%LOGO%%" alt="Tech and Solve">
+  <div class="grow" style="justify-content:center">
+    <p class="k r" style="--d:.3s;font-size:1.2cqw">Sección · Gobierno</p>
+    <h1 class="r" style="--d:.6s;font-size:4.4cqw;line-height:1.3;font-weight:700;max-width:88cqw;margin-bottom:1.4cqw">Gestión y gobierno <span class="hl">de la IA</span></h1>
+    <div class="bar2 r" style="--d:1s"></div>
+    <p class="sub r" style="--d:1.3s;margin-bottom:.8cqw">Objetivo: un servicio para que los clientes lleven la IA a su organización con criterio</p>
+    <ul class="r" style="--d:1.6s;list-style:none;font-size:1.8cqw;line-height:1.6;font-weight:600"><li><span class="hl">1</span>&nbsp; Establecer su modelo de gobierno de IA</li><li><span class="hl">2</span>&nbsp; Operarlo en el día a día</li><li><span class="hl">3</span>&nbsp; Llevar la IA a la organización desde todos los puntos de vista</li></ul>
+  </div>
+  <div class="cf r" style="--d:1.7s"><span>Tech and Solve · Modelo operativo<br>Documento de uso interno</span><span style="text-align:right">Noviembre de 2026<br>Confidencial</span></div>
+</section>
+
+''')
+
+B.append(slide("Qué falta definir · Gobierno", "Para ofrecerlo, <em>quedan estas definiciones</em>",
+f'''    <table class="tb r" style="--d:.5s">
+      <thead><tr><th>Definición</th><th>Pregunta</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Alcance</td><td>¿Qué incluye: diagnóstico, modelo de gobierno, operación y acompañamiento?</td><td>{P}</td></tr>
+        <tr><td>Relación con arquitectura agéntica</td><td>¿Es un servicio aparte o parte del acompañamiento de arquitectura?</td><td>{P}</td></tr>
+        <tr><td>Marcos de referencia</td><td>¿En qué marcos y estándares nos apoyamos, citados desde su fuente oficial?</td><td>{P}</td></tr>
+        <tr><td>Modalidades y precio</td><td>¿Por proyecto, por acompañamiento continuo o por horas, y a qué precio?</td><td>{P}</td></tr>
+        <tr><td>Capacidad</td><td>¿Quiénes lo prestan y con qué disponibilidad?</td><td>{P}</td></tr>
+        <tr><td>Medición</td><td>¿Cómo medimos que el cliente gobierna y adopta la IA mejor que antes?</td><td>{P}</td></tr>
+      </tbody>
+    </table>'''))
+
 def _f(t): return next(x for x in B if t in x)
-_g3 = _f(">Caso 3 ·").replace("Caso 3 · Gobierno de IA","Gobierno · Clientes").replace("Caso propuesto por el equipo","Recorrido propuesto por el equipo")
-_g4 = _f(">Caso 4 ·").replace("Caso 4 · Hacia adentro","Gobierno · Nuestros equipos").replace("Caso propuesto por el equipo","Recorrido propuesto por el equipo")
 _dj = _f(">Qué hace el equipo<").replace(">Qué hace el equipo<",">Reconformación · Dojos y harness<")
 _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
@@ -589,7 +617,8 @@ B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósito
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _ea, _es, _f(">Qué falta definir · Reconformación<"),
      _f("<!-- Sección: Arquitectura agéntica como servicio -->"), _f(">Cómo lo hacemos<"), _f(">Servicio · Arquitectura agéntica<"), _f(">Ejemplo · SURA<"), _f(">Qué falta definir · Servicio<"),
      _f("<!-- Sección: Conocimiento del cliente -->"), _f(">Conocimiento · Propuesta<"), _f(">Conocimiento · Servicio<"),
-     _f("<!-- Sección: Gobierno y adopción de IA -->"), _g3, _g4,
+     _f("<!-- Sección: Uso de la IA en talento tech -->"), _f(">Talento · Uso de la IA<"),
+     _f("<!-- Sección: Gestión y gobierno de IA como servicio -->"), _f(">Gobierno · Servicio<"), _f(">Qué falta definir · Gobierno<"),
      _f(">Qué gana cada parte<"), _f(">Qué falta definir<"), _dj]
 
 i = src.index("<!-- 1. Portada -->"); j = src.index('<div class="hint">')

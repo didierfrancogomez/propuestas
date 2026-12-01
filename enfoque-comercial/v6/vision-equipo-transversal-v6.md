@@ -290,3 +290,12 @@ La slide 10 se reorganizó como un veredicto: "A este precio, ningún equipo es 
 ## Ajuste del objetivo de la sección Conocimiento del cliente
 
 El objetivo anterior ("que cada propuesta y cada servicio dejen conocimiento que se reutiliza") describía el mecanismo y repetía el propósito 3. Ahora la sección declara el resultado: **vender con precisión a clientes que ya conocemos**, con tres beneficios: propuestas ajustadas a las restricciones y al modelo operativo de cada cliente, servicios identificados antes de que el cliente los pida, y menos esfuerzo de preventa en cada propuesta nueva.
+
+## Gobierno y adopción de IA se separa en dos secciones
+
+La sección única se divide en dos temas distintos (el deck pasa a 27 slides, las dos al final de las secciones, antes de "Qué gana cada parte"):
+
+1. **Uso de la IA en talento tech** (slides 20 y 21, interno). El equipo habilita conocimiento y herramientas: promueve la expertiz técnica en IA como asistente de codificación, capacita al talento en Claude, MCP, skills y harness, y le prepara los harness que optimizan su día a día.
+2. **Gestión y gobierno de IA como servicio** (slides 22 a 24, hacia el cliente). Apoya al cliente a establecer su modelo de gobierno, operarlo y llevar la IA a su organización desde todos los puntos de vista (estrategia y negocio, personas y cultura, tecnología, datos y riesgos). Incluye su slide "Qué falta definir · Gobierno" (alcance, relación con arquitectura agéntica, marcos de referencia citados desde fuente oficial, modalidades y precio, capacidad, medición).
+
+Propósitos pasan de 5 a 6: 4 Talento, 5 Gobierno (servicio), 6 Preventa. "Gobierno como servicio" sale de la tabla general de definiciones (ya es servicio) y entra "Talento con IA". La tabla de secciones dice "cinco".
