@@ -236,3 +236,7 @@ En el deck ya no se usa el término RAG. Se habla de conocimiento del cliente ce
 Slide interactiva con un deslizador de 1 a 20 equipos de servicio con el modelo compacto. Muestra personas (de 5 a 2 por equipo), ahorro mensual, ahorro anual y las barras de costo hoy frente a compacto. La base es el ahorro por equipo del ejemplo de Viva ($17.902.072 al mes, 32,4 %).
 
 **Límite importante:** el cálculo es lineal (el mismo ahorro por equipo). La economía de escala real vendría de reutilizar los harness entre equipos, pero no hay cifras de cuánto cuesta crear y mantener cada harness, y por eso la slide lo declara como no incluido y por validar. Con ese dato se podría mostrar el ahorro neto y el punto de equilibrio.
+
+## 32. Economía de escala con margen de ganancia [Didier]
+
+La slide 9 pasó a "Si lo replicamos, la ganancia escala", con dos deslizadores: equipos (1 a 20) y margen de ganancia sobre el costo (10 a 50 %, por defecto 30 %). Muestra la ganancia mensual hoy, la ganancia mensual con el modelo compacto cobrando lo mismo, la ganancia adicional al año y las barras de precio, costo hoy y costo compacto. Mismas premisas del deck de IA: tarifa igual a costo, margen sobre el costo, mismo precio al cliente que hoy. La ganancia adicional no depende del margen (es igual al ahorro de costo), pero la ganancia total y su proporción sobre el costo sí.

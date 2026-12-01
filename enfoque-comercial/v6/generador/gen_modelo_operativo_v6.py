@@ -186,17 +186,19 @@ TOUR_CSS = r'''
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
 '''
 ES_JS = r'''<script>
-(function(){var r=document.getElementById('esl');if(!r)return;var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
+(function(){var r=document.getElementById('esl');if(!r)return;var g=document.getElementById('esgl');var root=document.querySelector('.esc');var T5=+root.dataset.t5,T2=+root.dataset.t2;
 function cop(n){return '$'+Math.round(n).toLocaleString('es-CO')}
-function upd(){var n=+r.value,m=(T5-T2)*n;
- document.getElementById('esn').textContent=n;
- document.getElementById('esp').textContent=(5*n)+' \u2192 '+(2*n);
- document.getElementById('esm').textContent=cop(m);
- document.getElementById('esmp').textContent=((T5-T2)/T5*100).toFixed(1).replace('.',',')+' % menos por equipo';
- document.getElementById('esa').textContent=cop(m*12);
- document.getElementById('est5').textContent=cop(T5*n);document.getElementById('est2').textContent=cop(T2*n);
- document.getElementById('esb2').style.width=(T2/T5*100)+'%'}
-r.addEventListener('input',upd);upd()})();
+function pc(x){return x.toFixed(1).replace('.',',')+' %'}
+function set(i,t){document.getElementById(i).textContent=t}
+function upd(){var n=+r.value,m=+g.value/100;
+ var price=T5*(1+m),g5=T5*m,g2=price-T2;
+ set('esn',n);set('esg',g.value+' %');
+ set('eg5',cop(g5*n));set('eg5p',pc(m*100)+' sobre el costo');
+ set('eg2',cop(g2*n));set('eg2p',pc(g2/T2*100)+' sobre el costo');
+ set('ega',cop((g2-g5)*n*12));set('egap',cop((g2-g5)*n)+' más al mes');
+ set('esp5',cop(price*n));set('est5',cop(T5*n));set('est2',cop(T2*n));
+ document.getElementById('esb5').style.width=(T5/price*100)+'%';document.getElementById('esb2').style.width=(T2/price*100)+'%'}
+r.addEventListener('input',upd);g.addEventListener('input',upd);upd()})();
 </script>
 '''
 HX_JS = r'''<script>
@@ -520,20 +522,25 @@ _dj = _f(">Qué hace el equipo<").replace(">Qué hace el equipo<",">Reconformaci
 _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Ahorro mensual</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
-_es = slide("Ejemplo · Economía de escala", "Si lo replicamos, <em>el ahorro escala</em>",
+_es = slide("Ejemplo · Economía de escala", "Si lo replicamos, <em>la ganancia escala</em>",
 f'''    <div class="esc" data-t5="%%T5%%" data-t2="%%T2%%">
-      <div class="r" style="--d:.4s;max-width:46cqw"><div class="sl-l">Equipos de servicio con el modelo compacto: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
-      <div class="row c3 r" style="--d:.8s;margin-top:1.4cqw">
-        <div class="card"><div class="t">Personas</div><div class="big" style="font-size:3.2cqw" id="esp">-</div><p class="fine" style="margin-top:.3cqw">de 5 por equipo a 2 por equipo</p></div>
-        <div class="card win"><div class="t">Ahorro mensual</div><div class="big" style="font-size:3.2cqw;color:var(--c)" id="esm">-</div><p class="fine" style="margin-top:.3cqw" id="esmp">-</p></div>
-        <div class="card hot"><div class="t">Ahorro anual</div><div class="big" style="font-size:3.2cqw;color:var(--amb)" id="esa">-</div><p class="fine" style="margin-top:.3cqw">12 meses, con los mismos equipos</p></div>
+      <div class="row c2 r" style="--d:.4s">
+        <div><div class="sl-l">Equipos de servicio con el modelo compacto: <b id="esn" style="color:var(--c)">5</b></div><input type="range" id="esl" min="1" max="20" step="1" value="5"></div>
+        <div><div class="sl-l">Margen de ganancia sobre el costo: <b id="esg" style="color:var(--c)">30 %</b></div><input type="range" id="esgl" min="10" max="50" step="5" value="30"></div>
       </div>
-      <div class="r" style="--d:1.2s;margin-top:1.6cqw">
-        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.6cqw"><span style="font-size:1.15cqw">Costo mensual hoy</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.6cqw"><div id="esb5" style="height:100%;border-radius:99cqw;background:var(--mut);width:100%"></div></div><b id="est5" style="text-align:right;font-size:1.3cqw">-</b></div>
-        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw"><span style="font-size:1.15cqw">Costo mensual compacto</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.6cqw"><div id="esb2" style="height:100%;border-radius:99cqw;background:var(--c);width:100%"></div></div><b id="est2" style="text-align:right;font-size:1.3cqw;color:var(--c)">-</b></div>
+      <div class="row c3 r" style="--d:.8s;margin-top:1.2cqw">
+        <div class="card"><div class="t">Ganancia mensual hoy</div><div class="big" style="font-size:3cqw" id="eg5">-</div><p class="fine" style="margin-top:.3cqw" id="eg5p">-</p></div>
+        <div class="card win"><div class="t">Ganancia mensual compacto</div><div class="big" style="font-size:3cqw;color:var(--c)" id="eg2">-</div><p class="fine" style="margin-top:.3cqw" id="eg2p">-</p></div>
+        <div class="card hot"><div class="t">Ganancia adicional al año</div><div class="big" style="font-size:3cqw;color:var(--amb)" id="ega">-</div><p class="fine" style="margin-top:.3cqw" id="egap">-</p></div>
       </div>
-      <p class="fine r" style="--d:1.6s;margin-top:1.2cqw">Ejercicio con las tarifas del ejemplo de Viva: supone el mismo ahorro en cada equipo. No incluye el costo de crear y mantener los harness, que se reutilizan entre equipos. {H} {P}</p>
+      <div class="r" style="--d:1.2s;margin-top:1.4cqw">
+        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.5cqw"><span style="font-size:1.15cqw">Precio al cliente</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div style="height:100%;border-radius:99cqw;background:var(--amb);width:100%"></div></div><b id="esp5" style="text-align:right;font-size:1.3cqw;color:var(--amb)">-</b></div>
+        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.5cqw"><span style="font-size:1.15cqw">Costo hoy</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="esb5" style="height:100%;border-radius:99cqw;background:var(--mut);width:100%"></div></div><b id="est5" style="text-align:right;font-size:1.3cqw">-</b></div>
+        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw"><span style="font-size:1.15cqw">Costo compacto</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="esb2" style="height:100%;border-radius:99cqw;background:var(--c);width:100%"></div></div><b id="est2" style="text-align:right;font-size:1.3cqw;color:var(--c)">-</b></div>
+      </div>
+      <p class="fine r" style="--d:1.6s;margin-top:1cqw">Mensual, sumando todos los equipos. Premisas: tarifa igual a costo, margen sobre el costo y el mismo precio al cliente que hoy. No incluye el costo de crear y mantener los harness. {H} {P}</p>
     </div>''')
+
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 B = [_f("<!-- 1. Portada -->"), _f(">La primera interacción<"), _f(">Propósitos<"),
      _f("<!-- Sección: Reconformación de equipos -->"), _f(">Cómo lo logramos<"), _f(">Cómo arrancamos<"), _vi, _co, _es, _dj, _f(">Qué falta definir · Reconformación<"),
