@@ -8,7 +8,7 @@ V='<span class="ev v">Verificado</span>'; O='<span class="ev o">Observado</span>
 H=''; P=''
 # Costos de referencia del ejercicio de costos del deck de IA (tarifas por validar)
 _R5 = 14717426 + 10331512 + 13462814 + 9232591 + 7425729
-_R2 = 23000000 + 13000000 + 2 * 200 * 3170
+_R2 = (23000000 + 13000000 + 2 * 200 * 3170) * 1.2  # incluye 20 % de riesgo
 _m = lambda v: "$" + f"{v/1e6:.1f}".replace(".", ",") + " M"
 def slide(k, title, body):
     return f'<section class="s">\n  {LOGO}\n  <p class="k r">{k}</p>\n  <h2 class="r" style="--d:.15s">{title}</h2>\n  <div class="grow">\n{body}\n  </div>\n</section>\n\n'
@@ -357,7 +357,7 @@ B.append('''<!-- Sección: Reconformación de equipos -->
 
 ''')
 
-COSTO13 = f"Ejemplo mensual con las tarifas del ejercicio de costos: equipo de cinco roles {_m(_R5)} frente a {_m(_R2)} con un arquitecto de software y un QA con IA ({(1-_R2/_R5)*100:.0f} % menos). La cantidad de personas es ilustrativa."
+COSTO13 = f"Ejemplo mensual con las tarifas del ejercicio de costos: equipo de cinco roles {_m(_R5)} frente a {_m(_R2)} con un arquitecto de software y un QA con IA, con 20 % de riesgo ({(1-_R2/_R5)*100:.0f} % menos). La cantidad de personas es ilustrativa."
 B.append(slide("Cómo lo logramos", "Menos personas, <em>con un harness</em>",
 f'''    <div style="display:grid;grid-template-columns:1fr 3.6cqw 1.5fr 3.6cqw 1fr;align-items:stretch">
       <div class="card r" style="--d:.5s;text-align:center"><div class="t">Hoy</div><div class="tr-p" style="height:5.4cqw">{person("cl")}{person("cl")}{person("cl")}{person("cl")}{person("cl")}</div><h3 style="margin-top:.6cqw">Más personas por servicio</h3><p style="font-size:1.15cqw">Un equipo grande, con un rol por persona. El cliente ya no quiere pagar ese costo.</p></div>
@@ -618,7 +618,7 @@ f'''    <div class="r" style="--d:.3s;display:flex;align-items:center;gap:1.2cqw
       </tbody>
     </table>
     <div class="card hot r" style="--d:1.2s;margin-top:1.1cqw;padding:.8cqw 1.5cqw"><div class="t" style="margin-bottom:.2cqw">Conclusión</div><div style="font-size:1.55cqw;font-weight:800;line-height:1.25">Con este cliente solo encaja un modelo de <span style="color:var(--amb)">staffing</span>, no los servicios de equipo de Tech and Solve</div><p style="font-size:1.1cqw;margin-top:.3cqw;color:var(--l)">Un servicio de equipo exige costo, harness y gestión, y el precio no alcanza ni para el equipo compacto.</p></div>
-    <p class="fine r" style="--d:1.6s;margin-top:.7cqw">Precio fijo de US$10.000 por equipo al mes, a una TRM de referencia de $3.170. Costo = tarifa por rol, sin harness. {O} {H} {P}</p>''')
+    <p class="fine r" style="--d:1.6s;margin-top:.7cqw">Precio fijo de US$10.000 por equipo al mes, a una TRM de referencia de $3.170. Costo = tarifa por rol, sin harness; el compacto incluye 20 % de riesgo. {O} {H} {P}</p>''')
 
 _vi = _f(">Ejemplo del caso 1 ·").replace("Ejemplo del caso 1 · Viva schedule-payment","Ejemplo · Viva schedule-payment")
 
