@@ -364,3 +364,5 @@ Propósito 3 reformulado: "Expertos que crean con IA", con personas certificadas
 ## Posicionamiento: referentes técnicos en IA (slide 5)
 
 El propósito 3 se redacta así: personas con conocimiento profundo de IA, los referentes técnicos, posicionan a Tech and Solve en el mercado en el que compite. Se evita repetir "referente" en título, descripción y beneficio. Título de la tarjeta: "Referentes técnicos en IA". Beneficio: mayor reconocimiento en su mercado y paso de proveedor a asesor estratégico. Se alinea también la sección de arquitectura: el objetivo dice "Ser referentes técnicos en IA en el mercado", la slide 20 habla de "Posicionamiento como referente técnico en IA" y la 21 de "referente técnico".
+
+- Riesgo (v7, slides 14 y 15): el equipo compacto lleva un riesgo como sobrecosto sobre su costo. En la 14 es fijo en 20 % (costo compacto $44.721.600, reducción 18,9 %). En la 15 es un slider de 0 a 50 % que arranca en 20 %. La slide 16 (Viva) sigue sin riesgo.

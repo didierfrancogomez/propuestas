@@ -190,18 +190,18 @@ TOUR_CSS = r'''
 .tr-nav em{font-style:normal;font-size:1cqw;color:var(--mut);margin-left:.8cqw}
 '''
 EA_JS = r'''<script>
-(function(){var r=document.getElementById('asl');if(!r)return;var g=document.getElementById('agl');var root=document.querySelector('.eas');var T5=+root.dataset.t5,T2=+root.dataset.t2;
+(function(){var r=document.getElementById('asl');if(!r)return;var g=document.getElementById('agl');var k=document.getElementById('arl');var root=document.querySelector('.eas');var T5=+root.dataset.t5,T2b=+root.dataset.t2,T2=T2b;
 function cop(n){return '$'+Math.round(n).toLocaleString('es-CO')}
 function pc(x){return x.toFixed(1).replace('.',',')+' %'}
 function set(i,t){document.getElementById(i).textContent=t}
-function upd(){var n=+r.value,m=+g.value/100,P=T5/(1-m),g5=P-T5,g2=P-T2;
- set('an',n);set('ag',g.value+' %');
+function upd(){var n=+r.value,m=+g.value/100;T2=T2b*(1+k.value/100);var P=T5/(1-m),g5=P-T5,g2=P-T2;
+ set('an',n);set('ag',g.value+' %');set('arv',k.value+' %');
  set('a5',cop(g5*n));set('a5p','Al mes · margen bruto '+pc(m*100));
  set('a2',cop(g2*n));set('a2p','Al mes · margen bruto '+pc(g2/P*100));
  set('aa',cop((g2-g5)*n*12));set('aap',cop((g2-g5)*n)+' más de utilidad al mes');
  set('ap',cop(P*n));set('ac5',cop(T5*n));set('ac2',cop(T2*n));
  document.getElementById('ab5').style.width=(T5/P*100)+'%';document.getElementById('ab2').style.width=(T2/P*100)+'%'}
-[r,g].forEach(function(e){e.addEventListener('input',upd)});upd()})();
+[r,g,k].forEach(function(e){e.addEventListener('input',upd)});upd()})();
 </script>
 '''
 ES_JS = r'''<script>
@@ -566,13 +566,22 @@ f'''    <table class="tb r" style="--d:.5s">
 
 def _f(t): return next(x for x in B if t in x)
 _ci = src.index("Forma 2 · Cuánto vale cada equipo en un mes")
+
+_RK = 0.20
+_T5v = 14717426 + 10331512 + 13462814 + 9232591 + 7425729
+_T2v = 23000000 + 13000000 + 2 * 200 * 3170
+_fm = lambda n: "$" + f"{round(n):,}".replace(",", ".")
+_T2r = _T2v * (1 + _RK); _NETr = _T5v - _T2r
+_SAVEr = f"{_NETr/_T5v*100:.1f}".replace(".", ",")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace(">Costo mensual<", ">Costo del servicio · mensual<").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Reducción de costo</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
+_co = _co.replace('<p style="margin-top:1.4cqw;font-size:1.2cqw">Desarrollo', '<div style="display:flex;justify-content:space-between;font-size:1.35cqw;padding:.55cqw 0;border-bottom:1px solid rgba(255,255,255,.14)"><span>Riesgo del equipo compacto (20 %)</span><b>' + _fm(_T2v * _RK) + '</b></div><p style="margin-top:1.4cqw;font-size:1.2cqw">Desarrollo', 1).replace("%%T2C%%", _fm(_T2r)).replace("%%SAVEPCTC%%", _SAVEr).replace("%%NETC%%", _fm(_NETr))
 _ea = slide("Modelo · Economía de escala", "Si lo replicamos, <em>la utilidad escala</em>",
 f'''    <div class="eas" data-t5="%%T5%%" data-t2="%%T2%%">
-      <div class="row c2 r" style="--d:.4s;gap:1.8cqw">
-        <div><div class="sl-l">Equipos de servicio con el modelo compacto: <b id="an" style="color:var(--c)">5</b></div><input type="range" id="asl" min="1" max="20" step="1" value="5"></div>
+      <div class="row c3 r" style="--d:.4s;gap:1.8cqw">
+        <div><div class="sl-l">Equipos con el modelo compacto: <b id="an" style="color:var(--c)">5</b></div><input type="range" id="asl" min="1" max="20" step="1" value="5"></div>
         <div><div class="sl-l">Margen bruto objetivo sobre ingresos: <b id="ag" style="color:var(--c)">30 %</b></div><input type="range" id="agl" min="10" max="50" step="5" value="30"></div>
+        <div><div class="sl-l">Riesgo del equipo compacto: <b id="arv" style="color:var(--amb)">20 %</b></div><input type="range" id="arl" min="0" max="50" step="5" value="20"></div>
       </div>
       <div class="row c3 r" style="--d:.8s;margin-top:1.2cqw">
         <div class="card"><div class="t">Utilidad bruta · hoy</div><div class="big" style="font-size:3cqw" id="a5">-</div><p class="fine" style="margin-top:.3cqw" id="a5p">-</p></div>
@@ -582,9 +591,9 @@ f'''    <div class="eas" data-t5="%%T5%%" data-t2="%%T2%%">
       <div class="r" style="--d:1.2s;margin-top:1.4cqw">
         <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.5cqw"><span style="font-size:1.15cqw">Ingresos mensuales</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div style="height:100%;border-radius:99cqw;background:var(--amb);width:100%"></div></div><b id="ap" style="text-align:right;font-size:1.3cqw;color:var(--amb)">-</b></div>
         <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw;margin-bottom:.5cqw"><span style="font-size:1.15cqw">Costo del servicio hoy</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="ab5" style="height:100%;border-radius:99cqw;background:var(--mut)"></div></div><b id="ac5" style="text-align:right;font-size:1.3cqw">-</b></div>
-        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw"><span style="font-size:1.15cqw">Costo del servicio compacto</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="ab2" style="height:100%;border-radius:99cqw;background:var(--c)"></div></div><b id="ac2" style="text-align:right;font-size:1.3cqw;color:var(--c)">-</b></div>
+        <div style="display:grid;grid-template-columns:15cqw 1fr 14cqw;align-items:center;gap:1cqw"><span style="font-size:1.15cqw">Costo del servicio compacto, con riesgo</span><div style="background:rgba(255,255,255,.1);border-radius:99cqw;height:1.4cqw"><div id="ab2" style="height:100%;border-radius:99cqw;background:var(--c)"></div></div><b id="ac2" style="text-align:right;font-size:1.3cqw;color:var(--c)">-</b></div>
       </div>
-      <p class="fine r" style="--d:1.6s;margin-top:1cqw">Mensual, sumando todos los equipos. Premisas: ingresos constantes (mismo precio al cliente que hoy), margen bruto sobre ingresos y costo del servicio igual a la tarifa por rol. No incluye el costo de los harness. {H} {P}</p>
+      <p class="fine r" style="--d:1.6s;margin-top:1cqw">Mensual, sumando todos los equipos. Premisas: ingresos constantes (mismo precio al cliente que hoy), margen bruto sobre ingresos y costo del servicio igual a la tarifa por rol, y el riesgo como sobrecosto sobre el costo del equipo compacto. No incluye el costo de los harness. {H} {P}</p>
     </div>''')
 
 _P, _TRM = 31700000, 3170
