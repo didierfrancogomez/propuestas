@@ -575,7 +575,21 @@ _T2r = _T2v * (1 + _RK); _NETr = _T5v - _T2r
 _SAVEr = f"{_NETr/_T5v*100:.1f}".replace(".", ",")
 _co = src[src.rfind('<section class="s">', 0, _ci):src.index("</section>", _ci) + len("</section>")] + "\n\n"
 _co = _co.replace("Forma 2 · Cuánto vale cada equipo en un mes", "Ejemplo · Cuánto cuesta cada equipo").replace('<p class="fine r" style="--d:2s;text-align:center">Tarifas mensuales por rol aportadas por Tech and Solve, por confirmar si son costo o tarifa al cliente. Premisa de igual alcance. <span class="ev p">Por validar</span></p>', "").replace("equipo de 5 frente a equipo compacto", "5 personas frente a 2").replace(">Costo mensual<", ">Costo del servicio · mensual<").replace('<p class="line r" style="--d:1.6s;text-align:center">El equipo compacto cuesta <em>%%NETC%% menos al mes</em> (%%SAVEPCTC%% %).</p>', "").replace('<div class="card win r" style="--d:1s">', '<div class="card win r" style="--d:1s;position:relative"><div style="position:absolute;bottom:1.5cqw;right:1.5cqw;text-align:right;border:1px solid var(--c);background:rgba(34,208,255,.14);border-radius:1cqw;padding:.5cqw 1cqw"><div style="font-size:.95cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600">Reducción de costo</div><div style="display:flex;align-items:center;justify-content:flex-end;gap:.5cqw;color:var(--c)"><svg viewBox="0 0 24 24" style="width:1.9cqw;height:1.9cqw" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" transform="rotate(180 12 12)"/></svg><span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span></div><div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div></div>', 1)
-_co = _co.replace('<p style="margin-top:1.4cqw;font-size:1.2cqw">Desarrollo', '<div style="display:flex;justify-content:space-between;font-size:1.35cqw;padding:.55cqw 0;border-bottom:1px solid rgba(255,255,255,.14)"><span>Riesgo del equipo compacto (20 %)</span><b>' + _fm(_T2v * _RK) + '</b></div><p style="margin-top:1.4cqw;font-size:1.2cqw">Desarrollo', 1).replace("%%T2C%%", _fm(_T2r)).replace("%%SAVEPCTC%%", _SAVEr).replace("%%NETC%%", _fm(_NETr))
+_row = 'display:flex;justify-content:space-between;font-size:1.35cqw;padding:.55cqw 0;border-bottom:1px solid rgba(255,255,255,.14)'
+_co = _co.replace('<p style="margin-top:1.4cqw;font-size:1.2cqw">Desarrollo', '<div style="' + _row + '"><span>Riesgo del equipo compacto (<span id="crp">20 %</span>)</span><b id="crc">' + _fm(_T2v * _RK) + '</b></div><p style="margin-top:1.4cqw;font-size:1.2cqw">Desarrollo', 1)
+_co = _co.replace('<div class="grow">\n    <div class="row c2">', '<div class="grow cos" data-t5="' + str(_T5v) + '" data-t2="' + str(_T2v) + '">\n    <div class="r" style="--d:.3s;margin-bottom:1.2cqw;max-width:40cqw"><div class="sl-l">Riesgo del equipo compacto: <b id="crv" style="color:var(--amb)">20 %</b></div><input type="range" id="crl" min="0" max="50" step="5" value="20"></div>\n    <div class="row c2">', 1)
+_co = _co.replace('<div class="big" style="font-size:3.6cqw;color:var(--c)">%%T2C%%</div>', '<div class="big" id="ct2" style="font-size:3.6cqw;color:var(--c)">' + _fm(_T2r) + '</div>', 1).replace('<span style="font-size:2.4cqw;font-weight:800;line-height:1.1">%%SAVEPCTC%% %</span>', '<span id="csp" style="font-size:2.4cqw;font-weight:800;line-height:1.1">' + _SAVEr + ' %</span>', 1).replace('<div style="font-size:1.05cqw;font-weight:600">%%NETC%% menos al mes</div>', '<div style="font-size:1.05cqw;font-weight:600"><span id="cnt">' + _fm(_NETr) + '</span> menos al mes</div>', 1)
+CO_JS = r'''<script>
+(function(){var k=document.getElementById('crl');if(!k)return;var root=document.querySelector('.cos'),T5=+root.dataset.t5,T2=+root.dataset.t2;
+function cop(n){return '$'+Math.round(n).toLocaleString('es-CO')}
+function set(i,t){document.getElementById(i).textContent=t}
+function upd(){var r=k.value/100,t=T2*(1+r),n=T5-t;
+ set('crv',k.value+' %');set('crp',k.value+' %');set('crc',cop(T2*r));set('ct2',cop(t));
+ set('csp',(n/T5*100).toFixed(1).replace('.',',')+' %');set('cnt',cop(Math.abs(n)));var m=document.getElementById('cnt').nextSibling;m.textContent=n<0?' más al mes':' menos al mes'}
+k.addEventListener('input',upd);upd()})();
+</script>
+'''
+
 _ea = slide("Modelo · Economía de escala", "Si lo replicamos, <em>la utilidad escala</em>",
 f'''    <div class="eas" data-t5="%%T5%%" data-t2="%%T2%%">
       <div class="row c3 r" style="--d:.4s;gap:1.8cqw">
@@ -721,7 +735,7 @@ a = out.index("// ejercicio de ganancia"); b = out.index("var h=parseInt")
 out = out[:a] + out[b:]
 out = out.replace("</style>", TOUR_CSS + "</style>", 1)
 out = out.replace('<div class="hint">', DEFS + '<div class="hint">', 1)
-out = out.replace("</body>", TOUR_JS + HX_JS + ES_JS + EA_JS + "</body>", 1)
+out = out.replace("</body>", TOUR_JS + HX_JS + ES_JS + EA_JS + CO_JS + "</body>", 1)
 out = out.replace("button,input,.card'", "button,input,.card,.tour'")
 out = out.replace("<title>Tech and Solve - Enfoque comercial v7</title>", "<title>Tech and Solve - Modelo operativo v7</title>")
 out = out.replace('"presentacion-ia-tech-v7.html"', '"modelo-operativo-v7.html"')

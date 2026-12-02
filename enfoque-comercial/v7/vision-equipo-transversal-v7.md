@@ -367,3 +367,4 @@ El propósito 3 se redacta así: personas con conocimiento profundo de IA, los r
 
 - Riesgo (v7, slides 14 y 15): el equipo compacto lleva un riesgo como sobrecosto sobre su costo. En la 14 es fijo en 20 % (costo compacto $44.721.600, reducción 18,9 %). En la 15 es un slider de 0 a 50 % que arranca en 20 %. La slide 16 (Viva) sigue sin riesgo.
 - Riesgo también en la slide 16 (Viva) y en la nota de costo de la slide de ejemplo Viva schedule-payment: el costo compacto incluye 20 % de riesgo ($44.721.600).
+- Slide 14: el riesgo pasó de fijo a slider dinámico (0 a 50 %, inicia en 20 %) que recalcula la fila de riesgo, el costo mensual y la reducción.
